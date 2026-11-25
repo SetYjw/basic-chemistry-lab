@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #0a101d;
+    --bg-surface: #111a2e;
+    --bg-elevated: #17233b;
+    --border-hairline: rgba(148, 163, 184, 0.16);
+    --accent-cyan: #38bdf8;
+    --accent-amber: #f59e0b;
+    --accent-rose: #fb7185;
+    --accent-emerald: #34d399;
+  }
+
+  html {
+    font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: #e2e8f0;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a101d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #243352;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334873;
+}
+
+/* Pulse highlight when jumping from drawer to original formula card */
+@keyframes formulaPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.75);
+    border-color: rgba(56, 189, 248, 0.95);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(56, 189, 248, 0.15);
+    border-color: rgba(56, 189, 248, 0.95);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0);
+  }
+}
+
+.formula-target-pulse {
+  animation: formulaPulse 1.8s ease-out 2;
+}
+
+/* KaTeX dark mode fine tuning */
+.katex {
+  font-size: 1.04em;
+  color: inherit;
+}
+
+.katex-display {
+  margin: 0.55rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 0.15rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .formula-target-pulse {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
