@@ -11,6 +11,7 @@ export const CH2_FORMULAS: Formula[] = [
     tier: 2,
     tierLabel: '核心定律',
     latex: '\\Delta U = Q + W',
+    mapLatex: '\\Delta U = Q + W',
     summary: '封闭系统内能增量等于系统从环境吸收的热量 Q 与环境对系统所做的功 W 之和（IUPAC 符号规定）。',
     conditions: [
       '封闭系统（无物质交换，允许能量交换）',
@@ -48,6 +49,7 @@ export const CH2_FORMULAS: Formula[] = [
     tier: 1,
     tierLabel: '基本定义',
     latex: 'W = -p_{\\text{外}} \\Delta V = -p_{\\text{外}}(V_2 - V_1)',
+    mapLatex: 'W = -p_{\\text{外}}\\Delta V',
     summary: '系统在恒定外压下发生体积变化时与环境交换的功；若无其他非体积功且恒容，则 W = 0。',
     conditions: [
       '外压 p_外 保持恒定（恒外压过程）',
@@ -87,6 +89,7 @@ export const CH2_FORMULAS: Formula[] = [
     tier: 2,
     tierLabel: '核心定律',
     latex: 'Q_V = \\Delta U\\;(\\text{恒容},\\,W\'=0),\\qquad Q_p = \\Delta H\\;(\\text{恒压},\\,W\'=0)',
+    mapLatex: 'Q_V=\\Delta U,\\; Q_p=\\Delta H',
     summary: '把与途径有关的热效应 Q，在“恒容”或“恒压”且无非体积功的条件下，转化为状态函数 ΔU 或 ΔH。',
     conditions: [
       '封闭系统、只做体积功（非体积功 W′ = 0）',
@@ -132,6 +135,7 @@ export const CH2_FORMULAS: Formula[] = [
     tier: 3,
     tierLabel: '推导变体',
     latex: '\\Delta_r H_m^\\ominus = \\Delta_r U_m^\\ominus + \\Delta\\nu_g R T',
+    mapLatex: '\\Delta_r H_m^\\ominus = \\Delta_r U_m^\\ominus + \\Delta\\nu_g RT',
     summary: '在等温化学反应中联系恒压反应热（ΔH）与恒容反应热（ΔU）的核心桥梁。',
     conditions: [
       '等温化学反应（T 恒定）',
@@ -177,6 +181,7 @@ export const CH2_FORMULAS: Formula[] = [
     tier: 2,
     tierLabel: '核心定律',
     latex: '\\Delta_r H_m^\\ominus = \\sum \\nu_B \\Delta_f H_m^\\ominus(B) = \\sum_{\\text{产物}} \\nu \\Delta_f H_m^\\ominus - \\sum_{\\text{反应物}} |\\nu| \\Delta_f H_m^\\ominus',
+    mapLatex: '\\Delta_r H_m^\\ominus = \\sum \\nu_B \\Delta_f H_m^\\ominus',
     summary: '利用状态函数只与始末态有关的性质，通过标准生成焓或燃烧焓（或已知反应热组合）求目标反应热。',
     conditions: [
       '生成焓法：最稳定单质的 Δ_f H_m^⊖ = 0（注意：指定单质的 S_m^⊖ ≠ 0！）',
@@ -214,6 +219,7 @@ export const CH2_FORMULAS: Formula[] = [
     tier: 2,
     tierLabel: '核心定律',
     latex: '\\Delta_r G_m^\\ominus(T) \\approx \\Delta_r H_m^\\ominus(298\\,\\text{K}) - T\\,\\Delta_r S_m^\\ominus(298\\,\\text{K}),\\qquad T_{\\text{转}} \\approx \\frac{\\Delta_r H_m^\\ominus}{\\Delta_r S_m^\\ominus}',
+    mapLatex: '\\Delta_r G_m^\\ominus = \\Delta_r H_m^\\ominus - T\\Delta_r S_m^\\ominus',
     summary: '恒温恒压且只做体积功时判断标准态反应自发性的核心方程，也是计算反应自发方向反转温度 T_转 的工具。',
     conditions: [
       '恒温、恒压、非体积功 W′ = 0；且各物质均处于标准态',
@@ -259,6 +265,7 @@ export const CH2_FORMULAS: Formula[] = [
     tier: 3,
     tierLabel: '推导变体',
     latex: '\\Delta_r G_m = \\Delta_r G_m^\\ominus + R T \\ln J,\\qquad J = \\prod \\left(\\frac{p_B}{p^\\ominus}\\right)^{\\nu_B} \\text{或} \\prod \\left(\\frac{c_B}{c^\\ominus}\\right)^{\\nu_B}',
+    mapLatex: '\\Delta_r G_m = \\Delta_r G_m^\\ominus + RT\\ln J',
     summary: '计算任意非标准态下反应真实自由能变 Δ_r G_m，是判断给定浓度/分压下反应方向的总依据。',
     conditions: [
       '恒温、恒压、只做体积功',
@@ -419,6 +426,8 @@ export const CH2_PROBLEMS: Problem[] = [
   {
     id: 'prob-ch2-1',
     chapterId: 'ch2',
+    sectionId: 'ch2-sec3',
+    angleTag: '临界温度',
     title: '高温自发转折温度计算与单位陷阱',
     domain: 'engineering',
     difficulty: '基础',
@@ -489,6 +498,8 @@ export const CH2_PROBLEMS: Problem[] = [
   {
     id: 'prob-ch2-2',
     chapterId: 'ch2',
+    sectionId: 'ch2-sec1',
+    angleTag: '恒压转恒容',
     title: '热力学第一定律与气体反应 ΔH / ΔU 换算',
     domain: 'general',
     difficulty: '进阶',
@@ -580,6 +591,8 @@ export const CH2_PROBLEMS: Problem[] = [
   {
     id: 'prob-ch2-3',
     chapterId: 'ch2',
+    sectionId: 'ch2-sec3',
+    angleTag: '非标态判向',
     title: '非标准态反应方向判定（等温方程应用）',
     domain: 'medical',
     difficulty: '进阶',
@@ -653,5 +666,387 @@ export const CH2_PROBLEMS: Problem[] = [
       }
     ],
     examSummary: 'Δ_r G_m = -5.72 kJ·mol⁻¹ < 0，原本标准态不自发的反应，因产物浓度低（J = 0.01）成功拉动正向自发进行！'
+  },
+  {
+    id: 'prob-ch2-4',
+    chapterId: 'ch2',
+    sectionId: 'ch2-sec1',
+    angleTag: '恒容转恒压',
+    title: '弹式量热计恒容燃烧热反推标准反应焓变 ΔH°',
+    domain: 'engineering',
+    difficulty: '基础',
+    stem: '298.15 K 时，在弹式量热计中使 1.00 mol 甲烷气体完全燃烧：CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l)，测得放出热量 885.4 kJ。求该反应在 298.15 K 时的标准摩尔反应焓变 Δ_r H_m^⊖（kJ·mol⁻¹）。',
+    stemSegments: [
+      { text: '298.15 K 时，在' },
+      { text: '弹式量热计中使 1.00 mol CH₄(g) 完全燃烧 … 放出热量 885.4 kJ', clueId: 'c1' },
+      { text: '：CH₄(g) + 2O₂(g) → CO₂(g) + ' },
+      { text: '2H₂O(l)', clueId: 'c2' },
+      { text: '。求 Δ_r H_m^⊖（kJ·mol⁻¹）。' }
+    ],
+    clues: [
+      {
+        id: 'c1',
+        phrase: '弹式量热计中使 1.00 mol CH₄(g) 完全燃烧 … 放出热量 885.4 kJ',
+        options: [
+          '弹式量热计是恒容密闭过程，放热取负号：Δ_r U_m^⊖ = Q_V = -885.4 kJ·mol⁻¹',
+          '燃烧热直接就是 Δ_r H_m^⊖ = -885.4 kJ·mol⁻¹',
+          '吸放热取正号 +885.4 kJ·mol⁻¹'
+        ],
+        correctIndex: 0,
+        translation: 'Q_V = Δ_r U_m^⊖ = -885.4 kJ·mol⁻¹',
+        explanation: '弹式量热计为刚性密闭容器，体积不变，测得的热量为恒容热 Q_V = ΔU。'
+      },
+      {
+        id: 'c2',
+        phrase: '2H₂O(l)',
+        options: [
+          '生成的水为液态 (l)，不计入气体计量数变化，故 Δν_g = 1 - (1 + 2) = -2',
+          '把水也算作气体，Δν_g = (1 + 2) - (1 + 2) = 0',
+          'Δν_g = +2'
+        ],
+        correctIndex: 0,
+        translation: 'Δν_g = 1 - 3 = -2（仅统计气态 CO₂、CH₄、O₂）',
+        explanation: '298 K 时水为液态 H₂O(l)，凝聚态体积可忽略，千万别把它计入 Δν_g！'
+      }
+    ],
+    formulaDecision: {
+      prompt: '由恒容燃烧测得的 Δ_r U_m^⊖ 换算为恒压反应焓变 Δ_r H_m^⊖，应选？',
+      correctFormulaId: 'ch2-dh-du',
+      distractors: [
+        {
+          formulaId: 'ch2-hess',
+          whyWrong: '题干未提供各物质生成焓表，需直接进行 ΔU 与 ΔH 换算。'
+        },
+        {
+          formulaId: 'ch2-gibbs',
+          whyWrong: '题目求焓变 ΔH° 而非吉布斯自由能变 ΔG°。'
+        }
+      ],
+      decisionSummary: '使用 Δ_r H_m^⊖ = Δ_r U_m^⊖ + Δν_g RT，注意 Δν_g = -2 且 RT 要乘 10⁻³ 化 kJ。'
+    },
+    answerType: 'numeric',
+    numericAnswer: -890.4,
+    numericTolerance: 0.3,
+    answerUnit: 'kJ·mol⁻¹',
+    solutionSteps: [
+      {
+        title: '确定 Δ_r U_m^⊖ 与气相计量数差 Δν_g',
+        description: '恒容放热 Δ_r U_m^⊖ = -885.4 kJ·mol⁻¹；Δν_g = 1 - (1 + 2) = -2。',
+        calculationLatex: '\\Delta_r H_m^\\ominus = -885.4 + (-2)\\times 8.314\\times 10^{-3}\\times 298.15 = -885.4 - 4.96 = -890.4\\,\\text{kJ}\\cdot\\text{mol}^{-1}',
+        formulaIds: ['ch2-dh-du', 'ch2-enthalpy-qv-qp'],
+        clueIds: ['c1', 'c2']
+      }
+    ],
+    examSummary: '液态水 (l) 不计入 Δν_g 是燃烧热计算的高频扣分点！'
+  },
+  {
+    id: 'prob-ch2-5',
+    chapterId: 'ch2',
+    sectionId: 'ch2-sec1',
+    angleTag: '概念陷阱',
+    title: '真空自由膨胀与热力学第一定律正负号辨析',
+    domain: 'general',
+    difficulty: '基础',
+    stem: '某密闭气缸内的理想气体向真空自由膨胀，体积由 2.0 L 增大到 5.0 L，在此过程中系统从环境吸收了 3.50 kJ 的热量。下列关于该过程体积功 W 与内能变化 ΔU 的说法正确的是？',
+    stemSegments: [
+      { text: '某密闭气缸内的理想气体' },
+      { text: '向真空自由膨胀，体积由 2.0 L 增大到 5.0 L', clueId: 'c1' },
+      { text: '，在此过程中系统' },
+      { text: '从环境吸收了 3.50 kJ 的热量', clueId: 'c2' },
+      { text: '。判断体积功 W 与内能变 ΔU。' }
+    ],
+    clues: [
+      {
+        id: 'c1',
+        phrase: '向真空自由膨胀，体积由 2.0 L 增大到 5.0 L',
+        options: [
+          '真空外压 p_外 = 0，故体积功 W = -p_外 ΔV = 0',
+          '因为膨胀了 ΔV = +3.0 L，系统对外做负功 W < 0',
+          '需要知道气体初始压强才能算功'
+        ],
+        correctIndex: 0,
+        translation: 'p_外 = 0 ⟹ W = 0',
+        explanation: '体积功公式 W = -p_外 ΔV 中乘的是“环境外压 p_外”，向真空膨胀没有阻力，不做体积功！'
+      },
+      {
+        id: 'c2',
+        phrase: '从环境吸收了 3.50 kJ 的热量',
+        options: [
+          '吸热 Q = +3.50 kJ，由 ΔU = Q + W 得 ΔU = +3.50 kJ',
+          '吸热 Q = -3.50 kJ',
+          '这是自由膨胀过程，所以 ΔU 必须等于 0'
+        ],
+        correctIndex: 0,
+        translation: 'Q = +3.50 kJ，ΔU = Q + W = +3.50 kJ',
+        explanation: '只有“绝热”向真空膨胀才满足 Q=0, W=0, ΔU=0；本题吸收了 3.50 kJ 热量，故内能增加 3.50 kJ！'
+      }
+    ],
+    formulaDecision: {
+      prompt: '已知吸热 Q 与膨胀外压条件，计算热力学能变 ΔU 应从哪两条核心基础式出发？',
+      correctFormulaId: 'ch2-first-law',
+      distractors: [
+        {
+          formulaId: 'ch2-enthalpy-qv-qp',
+          whyWrong: '系统既不是恒容（ΔV=3.0 L）也不是恒压（p_外=0 与内压不等），不可套用 Q_V=ΔU 或 Q_p=ΔH 的推导名称，应直接回归第一定律！'
+        },
+        {
+          formulaId: 'ch2-dh-du',
+          whyWrong: '此处是纯物理膨胀过程，不涉及化学反应计量数 Δν_g。'
+        }
+      ],
+      decisionSummary: '由体积功公式 p_外=0 得 W=0，再代入热力学第一定律 ΔU = Q + W。'
+    },
+    answerType: 'choice',
+    choices: [
+      'W = 0 kJ，ΔU = +3.50 kJ',
+      'W = -3.00 kJ，ΔU = +0.50 kJ',
+      'W = 0 kJ，ΔU = 0 kJ',
+      'W = +3.50 kJ，ΔU = +7.00 kJ'
+    ],
+    correctChoiceIndex: 0,
+    solutionSteps: [
+      {
+        title: '由外压确定体积功 W',
+        description: '自由膨胀对抗真空，外压 p_外 = 0，因此 W = 0。',
+        calculationLatex: 'W = -p_{\\text{外}}\\Delta V = 0\\times (5.0 - 2.0) = 0\\,\\text{kJ}',
+        formulaIds: ['ch2-volume-work'],
+        clueIds: ['c1']
+      },
+      {
+        title: '代入热力学第一定律求 ΔU',
+        description: '吸热为正（Q = +3.50 kJ），故 ΔU = +3.50 kJ。',
+        calculationLatex: '\\Delta U = Q + W = +3.50 + 0 = +3.50\\,\\text{kJ}',
+        formulaIds: ['ch2-first-law'],
+        clueIds: ['c2']
+      }
+    ],
+    examSummary: '看到“向真空膨胀”条件反射写出 p_外 = 0 → W = 0，绝不被 ΔV 的数字忽悠！'
+  },
+  {
+    id: 'prob-ch2-6',
+    chapterId: 'ch2',
+    sectionId: 'ch2-sec2',
+    angleTag: '正向计算',
+    title: '标准摩尔生成焓（盖斯定律）计算水煤气重整焓变',
+    domain: 'engineering',
+    difficulty: '基础',
+    stem: '已知 298.15 K 时各物质的标准摩尔生成焓 Δ_f H_m^⊖ 如下：CH₄(g) 为 -74.8 kJ·mol⁻¹，H₂O(g) 为 -241.8 kJ·mol⁻¹，CO(g) 为 -110.5 kJ·mol⁻¹。计算水蒸气重整制氢反应 CH₄(g) + H₂O(g) → CO(g) + 3H₂(g) 的 Δ_r H_m^⊖（kJ·mol⁻¹）。',
+    stemSegments: [
+      { text: '已知 298.15 K 时 Δ_f H_m^⊖：' },
+      { text: 'CH₄(g)=-74.8，H₂O(g)=-241.8，CO(g)=-110.5 kJ·mol⁻¹', clueId: 'c1' },
+      { text: '。计算反应 CH₄(g) + H₂O(g) → CO(g) + ' },
+      { text: '3H₂(g)', clueId: 'c2' },
+      { text: ' 的 Δ_r H_m^⊖（kJ·mol⁻¹）。' }
+    ],
+    clues: [
+      {
+        id: 'c1',
+        phrase: 'CH₄(g)=-74.8，H₂O(g)=-241.8，CO(g)=-110.5 kJ·mol⁻¹',
+        options: [
+          '用“产物生成焓之和减去反应物生成焓之和”，注意每个数字自带负号！',
+          '用“反应物生成焓之和减去产物生成焓之和”',
+          '将各数值取绝对值直接相加'
+        ],
+        correctIndex: 0,
+        translation: 'Δ_r H_m^⊖ = [Δ_f H°(CO) + 3Δ_f H°(H₂)] - [Δ_f H°(CH₄) + Δ_f H°(H₂O)]',
+        explanation: '生成焓法永远是“产物 - 反应物”（注意别与燃烧焓法“反应物 - 产物”搞反！）。'
+      },
+      {
+        id: 'c2',
+        phrase: '3H₂(g)',
+        options: [
+          'H₂(g) 是 298 K 最稳定单质，其标准摩尔生成焓 Δ_f H_m^⊖(H₂, g) = 0',
+          '题目漏给了 H₂(g) 的数据，无法计算',
+          'H₂(g) 的生成焓等于水生成焓的三分之一'
+        ],
+        correctIndex: 0,
+        translation: 'Δ_f H_m^⊖(H₂, g) = 0 kJ·mol⁻¹',
+        explanation: '考试默认常识：所有稳定单质（如 O₂(g), N₂(g), H₂(g), C(石墨)）的 Δ_f H_m^⊖ = 0！'
+      }
+    ],
+    formulaDecision: {
+      prompt: '已知各组分标准摩尔生成焓求反应焓变，应选？',
+      correctFormulaId: 'ch2-hess',
+      distractors: [
+        {
+          formulaId: 'ch2-dh-du',
+          whyWrong: '这里直接在等压标准态下求 Δ_r H_m^⊖，不需要转换 ΔU。'
+        },
+        {
+          formulaId: 'ch2-gibbs',
+          whyWrong: '题干未涉及熵变与吉布斯自由能。'
+        }
+      ],
+      decisionSummary: '套用生成焓公式 Δ_r H_m^⊖ = Σ ν_产物 Δ_f H_m^⊖ - Σ |ν_反应物| Δ_f H_m^⊖，代入稳定单质 H₂(g) 为 0。'
+    },
+    answerType: 'numeric',
+    numericAnswer: 206.1,
+    numericTolerance: 0.5,
+    answerUnit: 'kJ·mol⁻¹',
+    solutionSteps: [
+      {
+        title: '代入各物质生成焓（记住产物减反应物与负号）',
+        description: 'Δ_f H_m^⊖(H₂, g) = 0，反应物均带负号，相减后负负得正。',
+        calculationLatex: '\\Delta_r H_m^\\ominus = [-110.5 + 3\\times 0] - [(-74.8) + (-241.8)] = -110.5 + 316.6 = +206.1\\,\\text{kJ}\\cdot\\text{mol}^{-1}',
+        formulaIds: ['ch2-hess'],
+        clueIds: ['c1', 'c2']
+      }
+    ],
+    examSummary: '水蒸气重整是强吸热反应（+206.1 kJ·mol⁻¹），因此工业上需要在高温下进行！'
+  },
+  {
+    id: 'prob-ch2-7',
+    chapterId: 'ch2',
+    sectionId: 'ch2-sec2',
+    angleTag: '概念辨析',
+    title: '稳定单质 Δ_f H_m^⊖、Δ_f G_m^⊖ 与 S_m^⊖ 的零点辨析',
+    domain: 'general',
+    difficulty: '基础',
+    stem: '在 298.15 K 和 100 kPa 标准条件下，关于稳定单质（如 O₂(g)、C(石墨)）的热力学性质，下列说法完全正确的是哪一项？',
+    stemSegments: [
+      { text: '在 ' },
+      { text: '298.15 K 和 100 kPa 标准条件下', clueId: 'c1' },
+      { text: '，关于' },
+      { text: '稳定单质（如 O₂(g)、C(石墨)）', clueId: 'c2' },
+      { text: '的热力学性质，下列哪项完全正确？' }
+    ],
+    clues: [
+      {
+        id: 'c1',
+        phrase: '298.15 K 和 100 kPa 标准条件下',
+        options: [
+          '热力学第三定律规定“0 K 完美晶体熵为 0”，故 298.15 K 时任何物质标准摩尔熵 S_m^⊖ > 0',
+          '298.15 K 时稳定单质不仅生成焓为 0，标准摩尔熵也为 0',
+          '标准压力下气体熵等于 0'
+        ],
+        correctIndex: 0,
+        translation: '298.15 K 下稳定单质 S_m^⊖ > 0（不等于零！）',
+        explanation: '热力学超级高频概念坑！只有“生成”焓/自由能以稳定单质为参考零点；熵 S_m^⊖ 是绝对值，298 K 下所有纯净物质 S_m^⊖ 都大于 0！'
+      },
+      {
+        id: 'c2',
+        phrase: '稳定单质（如 O₂(g)、C(石墨)）',
+        options: [
+          '指定最稳定单质的 Δ_f H_m^⊖ = 0 且 Δ_f G_m^⊖ = 0；若是同素异形体 C(金刚石) 或 O₃(g) 则不为 0',
+          '所有单质（包括臭氧 O₃ 和金刚石）的 Δ_f H_m^⊖ 都等于 0',
+          '只规定 Δ_f H_m^⊖ = 0，而 Δ_f G_m^⊖ ≠ 0'
+        ],
+        correctIndex: 0,
+        translation: '仅“指定稳定单质”满足 Δ_f H_m^⊖ = 0 与 Δ_f G_m^⊖ = 0',
+        explanation: '由最稳定单质生成自身的反应即“什么都没变”，因此 Δ_f H_m^⊖ 与 Δ_f G_m^⊖ 均为 0；但臭氧 O₃(g) 由 O₂(g) 生成吸热，生成焓不为 0。'
+      }
+    ],
+    formulaDecision: {
+      prompt: '做盖斯定律计算时，查不到单质的数据应依据哪一条规律？',
+      correctFormulaId: 'ch2-hess',
+      distractors: [
+        {
+          formulaId: 'ch2-first-law',
+          whyWrong: '第一定律不规定生成焓与绝对熵的参考零点。'
+        },
+        {
+          formulaId: 'ch2-isotherm',
+          whyWrong: '等温方程用于计算非标准态 ΔG，与单质参考值无关。'
+        }
+      ],
+      decisionSummary: '记住盖斯定律数据表铁律：298 K 稳定单质 Δ_f H_m^⊖ = 0, Δ_f G_m^⊖ = 0, S_m^⊖ > 0（且单位为 J·mol⁻¹·K⁻¹）。'
+    },
+    answerType: 'choice',
+    choices: [
+      'Δ_f H_m^⊖ = 0，Δ_f G_m^⊖ = 0，但 S_m^⊖ > 0',
+      'Δ_f H_m^⊖ = 0，Δ_f G_m^⊖ = 0，且 S_m^⊖ = 0',
+      'Δ_f H_m^⊖ = 0，Δ_f G_m^⊖ ≠ 0，S_m^⊖ > 0',
+      '所有单质（含 O₃、金刚石）均有 Δ_f H_m^⊖ = 0'
+    ],
+    correctChoiceIndex: 0,
+    solutionSteps: [
+      {
+        title: '核对生成函数与绝对熵的参考基准',
+        description: '生成焓与生成自由能均以 298 K 最稳定单质为 0 基准；而熵基于热力学第三定律（0 K 完美晶体 S=0），故 298 K 时所有单质 S_m^⊖ > 0。',
+        calculationLatex: '\\Delta_f H_m^\\ominus(\\text{O}_2,\\text{g}) = 0,\\; \\Delta_f G_m^\\ominus(\\text{O}_2,\\text{g}) = 0,\\; S_m^\\ominus(\\text{O}_2,\\text{g}) = 205.1\\,\\text{J}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1} > 0',
+        formulaIds: ['ch2-hess'],
+        clueIds: ['c1', 'c2']
+      }
+    ],
+    examSummary: '做题发现表格没给 O₂(g) 的 Δ_f H°？正常，代 0！发现没给 O₂(g) 的 S°？那是必须给的，不能代 0！'
+  },
+  {
+    id: 'prob-ch2-8',
+    chapterId: 'ch2',
+    sectionId: 'ch2-sec3',
+    angleTag: '条件综合',
+    title: '放热熵减反应（合成氨）自发温度区间与 Δ_r G_m^⊖ 计算',
+    domain: 'engineering',
+    difficulty: '进阶',
+    stem: '合成氨反应 N₂(g) + 3H₂(g) ⇌ 2NH₃(g) 在 298.15 K 时 Δ_r H_m^⊖ = -92.2 kJ·mol⁻¹，Δ_r S_m^⊖ = -198.8 J·mol⁻¹·K⁻¹。求：(1) 标准态 298.15 K 下的 Δ_r G_m^⊖（kJ·mol⁻¹）；(2) 标准态下该反应能正向自发进行的是高温还是低温区间（高于或低于多少 K）？',
+    stemSegments: [
+      { text: 'N₂(g) + 3H₂(g) ⇌ 2NH₃(g) 在 298.15 K 时 ' },
+      { text: 'Δ_r H_m^⊖ = -92.2 kJ·mol⁻¹，Δ_r S_m^⊖ = -198.8 J·mol⁻¹·K⁻¹', clueId: 'c1' },
+      { text: '。求 298.15 K 下的 ' },
+      { text: 'Δ_r G_m^⊖（kJ·mol⁻¹）及自发温度区间', clueId: 'c2' },
+      { text: '。' }
+    ],
+    clues: [
+      {
+        id: 'c1',
+        phrase: 'Δ_r H_m^⊖ = -92.2 kJ·mol⁻¹，Δ_r S_m^⊖ = -198.8 J·mol⁻¹·K⁻¹',
+        options: [
+          'ΔH° < 0（放热有利）且 ΔS° < 0（熵减不利），注意 ΔS° 须乘 10⁻³ 化为 -0.1988 kJ·mol⁻¹·K⁻¹',
+          'ΔH° 和 ΔS° 都是负的，任何温度下都自发',
+          'ΔS° 是负的，任何温度都不能自发'
+        ],
+        correctIndex: 0,
+        translation: '放热且熵减：低温下 ΔH° 主导（ΔG° < 0 自发），高温下 -TΔS° > 0 主导（不自发）',
+        explanation: '四象限法则：ΔH < 0, ΔS < 0 属于“低温自发、高温逆转”型！'
+      },
+      {
+        id: 'c2',
+        phrase: 'Δ_r G_m^⊖（kJ·mol⁻¹）及自发温度区间',
+        options: [
+          'T_转 = (-92.2)/(-0.1988) = 463.8 K，故 T < 463.8 K 时正向自发',
+          'T > 463.8 K 时正向自发',
+          'T_转 = 92.2 / 198.8 = 0.464 K'
+        ],
+        correctIndex: 0,
+        translation: 'Δ_r G_m^⊖(298.15 K) = -32.9 kJ·mol⁻¹；标准态仅在 T < 464 K 正向自发',
+        explanation: '注意把 -TΔS° 中的两个负号乘对：-298.15 × (-0.1988) = +59.27 kJ·mol⁻¹！'
+      }
+    ],
+    formulaDecision: {
+      prompt: '已知 Δ_r H_m^⊖ 与 Δ_r S_m^⊖，计算某温度下 Δ_r G_m^⊖ 并确定自发温度区间，应选？',
+      correctFormulaId: 'ch2-gibbs',
+      distractors: [
+        {
+          formulaId: 'ch2-isotherm',
+          whyWrong: '本题明确在标准态下探讨温度区间，无需 RT ln J。'
+        },
+        {
+          formulaId: 'ch2-dh-du',
+          whyWrong: '与 ΔU 换算无关。'
+        }
+      ],
+      decisionSummary: '使用吉布斯-亥姆霍兹方程 Δ_r G_m^⊖ = Δ_r H_m^⊖ - TΔ_r S_m^⊖，结合同负号低温自发判据解不等式 ΔG° < 0。'
+    },
+    answerType: 'numeric',
+    numericAnswer: -32.9,
+    numericTolerance: 0.4,
+    answerUnit: 'kJ·mol⁻¹（298.15 K 时 Δ_r G_m^⊖；低于 464 K 自发）',
+    solutionSteps: [
+      {
+        title: '计算 298.15 K 下的 Δ_r G_m^⊖',
+        description: '把 Δ_r S_m^⊖ 除以 1000 化为 kJ·mol⁻¹·K⁻¹，注意负负得正。',
+        calculationLatex: '\\Delta_r G_m^\\ominus = -92.2 - 298.15\\times(-0.1988) = -92.2 + 59.27 = -32.9\\,\\text{kJ}\\cdot\\text{mol}^{-1}',
+        formulaIds: ['ch2-gibbs'],
+        clueIds: ['c1']
+      },
+      {
+        title: '求解自发温度边界',
+        description: '令 -92.2 + 0.1988 T < 0，解得 T < 463.8 K（约 191 °C，因此工业合成氨在 500 °C 须靠高压才行！）。',
+        calculationLatex: 'T < \\frac{92.2}{0.1988} = 463.8\\,\\text{K}',
+        formulaIds: ['ch2-gibbs'],
+        clueIds: ['c2']
+      }
+    ],
+    examSummary: '从热力学秒懂工业合成氨为什么不能只靠升温：它是放热熵减反应，标准态超过 464 K 就不自发了，升温纯粹是为了靠催化剂和动力学提速，同时靠高压（压缩气体分子数）把平衡拉回正向！'
   }
 ];

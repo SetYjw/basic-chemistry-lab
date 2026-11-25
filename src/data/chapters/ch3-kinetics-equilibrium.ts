@@ -11,6 +11,7 @@ export const CH3_FORMULAS: Formula[] = [
     tier: 1,
     tierLabel: '基本定义',
     latex: 'v = k\\, c_A^m c_B^n,\\qquad \\text{总反应级数 } = m + n',
+    mapLatex: 'v = k\\,c_A^m c_B^n',
     summary: '定量描述反应速率对各反应物浓度的依赖关系；指数 m、n 由实验（或基元反应计量数）确定。',
     conditions: [
       '只有明确说明是“基元反应”时，m、n 才等于反应方程式中对应反应物的化学计量数',
@@ -49,6 +50,7 @@ export const CH3_FORMULAS: Formula[] = [
     tier: 3,
     tierLabel: '推导变体',
     latex: '\\ln\\frac{c_0}{c_t} = k t,\\qquad t_{1/2} = \\frac{\\ln 2}{k} \\approx \\frac{0.693}{k}',
+    mapLatex: 't_{1/2} = \\frac{\\ln 2}{k}',
     summary: '药代动力学（药物血药浓度消除）、放射性衰变与大量热分解反应均遵循一级动力学；半衰期与初始浓度无关。',
     conditions: [
       '仅适用于一级反应（反应速率只与某单一物质浓度一次方成正比）',
@@ -93,6 +95,7 @@ export const CH3_FORMULAS: Formula[] = [
     tier: 2,
     tierLabel: '核心定律',
     latex: 'k = A e^{-E_a/(RT)},\\qquad \\ln\\frac{k_2}{k_1} = \\frac{E_a}{R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right)',
+    mapLatex: '\\ln\\frac{k_2}{k_1} = \\frac{E_a}{R}(\\frac{1}{T_1}-\\frac{1}{T_2})',
     summary: '定量关联反应速率常数 k、活化能 E_a 与热力学温度 T；计算升高温度反应加速倍数的核心公式。',
     conditions: [
       '所考察温度区间内，表观活化能 E_a 与指前因子 A 近似视为常数',
@@ -137,6 +140,7 @@ export const CH3_FORMULAS: Formula[] = [
     tier: 1,
     tierLabel: '基本定义',
     latex: 'K^\\ominus = \\prod_{\\text{平衡}} \\left(\\frac{p_B}{p^\\ominus}\\right)^{\\nu_B} \\text{或} \\prod_{\\text{平衡}} \\left(\\frac{c_B}{c^\\ominus}\\right)^{\\nu_B}',
+    mapLatex: 'K^\\ominus = \\prod (a_B)^{\\nu_B}',
     summary: '化学平衡系统达到平衡态时，各气体相对分压与溶质相对浓度的计量数次幂乘积之比；只随温度变化。',
     conditions: [
       '必须是化学平衡状态的各组分平衡分压/平衡浓度（不可代初始浓度！）',
@@ -175,6 +179,7 @@ export const CH3_FORMULAS: Formula[] = [
     tier: 2,
     tierLabel: '核心定律',
     latex: '\\Delta_r G_m^\\ominus = -R T \\ln K^\\ominus = -2.303\\, R T \\lg K^\\ominus',
+    mapLatex: '\\Delta_r G_m^\\ominus = -RT\\ln K^\\ominus',
     summary: '跨章最高频枢纽：把热力学数据（Δ_r G_m^⊖）直接转化为化学平衡的限度（K^⊖）。',
     conditions: [
       '温度 T 下体系达到化学平衡（Δ_r G_m = 0，J = K^⊖）',
@@ -213,6 +218,7 @@ export const CH3_FORMULAS: Formula[] = [
     tier: 3,
     tierLabel: '推导变体',
     latex: '\\ln\\frac{K_2^\\ominus}{K_1^\\ominus} = \\frac{\\Delta_r H_m^\\ominus}{R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right)',
+    mapLatex: '\\ln\\frac{K_2^\\ominus}{K_1^\\ominus} = \\frac{\\Delta_r H_m^\\ominus}{R}(\\frac{1}{T_1}-\\frac{1}{T_2})',
     summary: '定量计算温度变化对标准平衡常数 K^⊖ 的影响；也是勒夏特列原理“升温向吸热方向移动”的数学证明。',
     conditions: [
       '温度 T₁ 到 T₂ 区间内，近似认为 Δ_r H_m^⊖ 与 Δ_r S_m^⊖ 不随温度变化',
@@ -255,6 +261,7 @@ export const CH3_FORMULAS: Formula[] = [
     tier: 4,
     tierLabel: '近似速算',
     latex: '\\alpha_A = \\frac{n_{\\text{转化}}(A)}{n_{\\text{起始}}(A)}\\times 100\\%,\\qquad \\Delta_r G_m = R T \\ln\\frac{J}{K^\\ominus}',
+    mapLatex: '\\Delta_r G_m = RT\\ln(J/K^\\ominus)',
     summary: '用“三段式（始-变-平）”求平衡转化率 α 及平衡组成；并通过比较 J 与 K^⊖ 判定系统瞬时移动方向。',
     conditions: [
       '恒温条件下：J < K^⊖ 反应正向进行；J = K^⊖ 达平衡；J > K^⊖ 反应逆向进行',
@@ -400,6 +407,8 @@ export const CH3_PROBLEMS: Problem[] = [
   {
     id: 'prob-ch3-1',
     chapterId: 'ch3',
+    sectionId: 'ch3-sec2',
+    angleTag: '变温与辨析',
     title: '放热平衡升温时 K° 与速率常数的反向辨析',
     domain: 'general',
     difficulty: '基础',
@@ -491,6 +500,8 @@ export const CH3_PROBLEMS: Problem[] = [
   {
     id: 'prob-ch3-2',
     chapterId: 'ch3',
+    sectionId: 'ch3-sec1',
+    angleTag: '药代动力学',
     title: '药物一级消除半衰期与血药浓度计算',
     domain: 'medical',
     difficulty: '基础',
@@ -568,6 +579,8 @@ export const CH3_PROBLEMS: Problem[] = [
   {
     id: 'prob-ch3-3',
     chapterId: 'ch3',
+    sectionId: 'ch3-sec2',
+    angleTag: '枢纽联立',
     title: '由 ΔG° 求解平衡常数及总压改变对平衡的影响',
     domain: 'engineering',
     difficulty: '进阶',
@@ -645,5 +658,394 @@ export const CH3_PROBLEMS: Problem[] = [
       }
     ],
     examSummary: '298.15 K 下速算口诀：ΔG°（单位 kJ）每负 5.71 kJ，K^⊖ 就放大 10 倍！-33.0 / -5.71 ≈ 5.78，一眼锁定 10^5.8！'
+  },
+  {
+    id: 'prob-ch3-4',
+    chapterId: 'ch3',
+    sectionId: 'ch3-sec1',
+    angleTag: '实验推导',
+    title: '初始速率法判定非基元反应级数与 k 单位',
+    domain: 'engineering',
+    difficulty: '基础',
+    stem: '某化学反应 2A + B → 产物，在恒温下测得三组初始速率实验数据：① c(A)=0.10, c(B)=0.10 mol·L⁻¹ 时 v = 2.0×10⁻³；② c(A)=0.20, c(B)=0.10 mol·L⁻¹ 时 v = 8.0×10⁻³；③ c(A)=0.20, c(B)=0.20 mol·L⁻¹ 时 v = 8.0×10⁻³ mol·L⁻¹·s⁻¹。写出该反应的速率方程及速率常数 k 的数值与单位。',
+    stemSegments: [
+      { text: '反应 2A + B → 产物（' },
+      { text: '非基元反应', clueId: 'c1' },
+      { text: '）三组数据：① c(A)=0.10, c(B)=0.10 时 v=2.0×10⁻³；② ' },
+      { text: 'c(A)=0.20, c(B)=0.10 时 v=8.0×10⁻³', clueId: 'c2' },
+      { text: '；③ ' },
+      { text: 'c(A)=0.20, c(B)=0.20 时 v=8.0×10⁻³', clueId: 'c3' },
+      { text: '。确定速率方程及 k。' }
+    ],
+    clues: [
+      {
+        id: 'c1',
+        phrase: '非基元反应',
+        options: [
+          '绝不可照抄化学计量数 2 和 1，必须通过实验倍比关系求 m 和 n',
+          '因为是 2A + B，可直接写出 v = k c(A)² c(B)',
+          '总反应级数必为 3 级'
+        ],
+        correctIndex: 0,
+        translation: '反应级数 m, n 只能由实验数据确定',
+        explanation: '看到题干给了多组实验速率，就说明它不是一步基元反应，照抄系数必落陷阱！'
+      },
+      {
+        id: 'c2',
+        phrase: 'c(A)=0.20, c(B)=0.10 时 v=8.0×10⁻³',
+        options: [
+          '对比 ① 与 ②：c(B) 不变，c(A) 变为 2 倍而速率变为 4 倍，故 2^m = 4 ⟹ m = 2',
+          'm = 4',
+          'm = 1'
+        ],
+        correctIndex: 0,
+        translation: '对 A 为二级反应（m = 2）',
+        explanation: 'v₂/v₁ = (0.20/0.10)^m = 4 ⟹ m = 2。'
+      },
+      {
+        id: 'c3',
+        phrase: 'c(A)=0.20, c(B)=0.20 时 v=8.0×10⁻³',
+        options: [
+          '对比 ② 与 ③：c(A) 不变，c(B) 加倍而速率完全不变，故 n = 0（对 B 为零级）',
+          'n = 1',
+          'B 是催化剂'
+        ],
+        correctIndex: 0,
+        translation: '对 B 为零级反应（n = 0），总反应为二级，k = 0.20 L·mol⁻¹·s⁻¹',
+        explanation: '零级意味着速率不随 c(B) 变化（常见于 B 参与快步骤而非决速步），因此总级数是 2+0=2 级！'
+      }
+    ],
+    formulaDecision: {
+      prompt: '由初始浓度与速率实验表确定反应级数及 k，应选？',
+      correctFormulaId: 'ch3-rate-law',
+      distractors: [
+        {
+          formulaId: 'ch3-first-order',
+          whyWrong: '本题总级数由实验确定为二级，且未给时间序列。'
+        },
+        {
+          formulaId: 'ch3-k-std',
+          whyWrong: 'K^⊖ 是平衡常数，与反应速率无关。'
+        }
+      ],
+      decisionSummary: '设速率方程 v = k c_A^m c_B^n，控制变量逐个求得 m=2, n=0，再代回任一组数据算 k = v / c_A²。'
+    },
+    answerType: 'choice',
+    choices: [
+      'v = k c(A)²，总级数 2 级，k = 0.20 L·mol⁻¹·s⁻¹',
+      'v = k c(A)² c(B)，总级数 3 级，k = 2.0 L²·mol⁻²·s⁻¹',
+      'v = k c(A) c(B)，总级数 2 级，k = 0.20 L·mol⁻¹·s⁻¹',
+      'v = k c(A)²，总级数 2 级，k = 0.20 s⁻¹'
+    ],
+    correctChoiceIndex: 0,
+    solutionSteps: [
+      {
+        title: '控制变量求各反应物级数 m、n',
+        description: '①② 组比值 2^m = 4 → m = 2；②③ 组比值 2^n = 1 → n = 0。故速率方程为 v = k c(A)²（总级数 2 级）。',
+        calculationLatex: 'v = k\\,c(\\text{A})^2',
+        formulaIds: ['ch3-rate-law'],
+        clueIds: ['c1', 'c2', 'c3']
+      },
+      {
+        title: '代回第 ① 组数据求 k 及其单位',
+        description: 'k = v / c(A)² = 2.0×10⁻³ / (0.10)² = 0.20，二级反应 k 单位为 L·mol⁻¹·s⁻¹。',
+        calculationLatex: 'k = \\frac{2.0\\times 10^{-3}\\,\\text{mol}\\cdot\\text{L}^{-1}\\cdot\\text{s}^{-1}}{(0.10\\,\\text{mol}\\cdot\\text{L}^{-1})^2} = 0.20\\,\\text{L}\\cdot\\text{mol}^{-1}\\cdot\\text{s}^{-1}',
+        formulaIds: ['ch3-rate-law'],
+        clueIds: ['c2']
+      }
+    ],
+    examSummary: '看到反应级数题记住两件事：① 不写“基元反应”绝不照抄系数；② 速率常数 k 的单位由总级数决定（二级为 L·mol⁻¹·s⁻¹）。'
+  },
+  {
+    id: 'prob-ch3-5',
+    chapterId: 'ch3',
+    sectionId: 'ch3-sec1',
+    angleTag: '变温加速',
+    title: '阿伦尼乌斯方程计算升温对反应速率的加速倍数',
+    domain: 'medical',
+    difficulty: '进阶',
+    stem: '某生物酶催化反应的表观活化能 E_a = 50.0 kJ·mol⁻¹。若人体发热使体温由正常 27.0 °C（300.15 K）升高至 37.0 °C（310.15 K），估算反应速率常数比值 k₂ / k₁（即速率变为原来的多少倍）？',
+    stemSegments: [
+      { text: '某反应的' },
+      { text: '表观活化能 E_a = 50.0 kJ·mol⁻¹', clueId: 'c1' },
+      { text: '。若温度由 ' },
+      { text: '27.0 °C（300.15 K）升高至 37.0 °C（310.15 K）', clueId: 'c2' },
+      { text: '，估算 k₂ / k₁。' }
+    ],
+    clues: [
+      {
+        id: 'c1',
+        phrase: '表观活化能 E_a = 50.0 kJ·mol⁻¹',
+        options: [
+          '必须乘 1000 化为 E_a = 50000 J·mol⁻¹ 后再除以 R = 8.314',
+          '直接用 50.0 / 8.314',
+          '放热反应要取 -50000'
+        ],
+        correctIndex: 0,
+        translation: 'E_a = 50000 J·mol⁻¹（活化能恒正）',
+        explanation: 'R = 8.314 J·mol⁻¹·K⁻¹，所以 E_a 必须化为焦耳！否则算出 ln(k₂/k₁) 几乎为 0。'
+      },
+      {
+        id: 'c2',
+        phrase: '27.0 °C（300.15 K）升高至 37.0 °C（310.15 K）',
+        options: [
+          '代入 (1/300.15 - 1/310.15) > 0，故 k₂ > k₁（升温必加速）',
+          '可以直接代 1/27 - 1/37',
+          '括号内写为 1/310.15 - 1/300.15'
+        ],
+        correctIndex: 0,
+        translation: 'T₁ = 300.15 K，T₂ = 310.15 K，1/T₁ - 1/T₂ = 1.074×10⁻⁴ K⁻¹',
+        explanation: '所有热力学温度必须用 K，且保持 k₂/k₁ 对应 1/T₁ - 1/T₂ 顺序不错号。'
+      }
+    ],
+    formulaDecision: {
+      prompt: '已知活化能 E_a 与两个温度 T₁、T₂，求速率常数之比 k₂/k₁ 应选？',
+      correctFormulaId: 'ch3-arrhenius',
+      distractors: [
+        {
+          formulaId: 'ch3-vanthoff',
+          whyWrong: '范特霍夫方程用于算平衡常数 K°（代 ΔH°），不是算速率常数 k！'
+        },
+        {
+          formulaId: 'ch3-first-order',
+          whyWrong: '未涉及恒温时间消耗过程。'
+        }
+      ],
+      decisionSummary: '使用阿伦尼乌斯两点式 ln(k₂/k₁) = (E_a/R)(1/T₁ - 1/T₂)，先求自然对数再取 e 的指数。'
+    },
+    answerType: 'numeric',
+    numericAnswer: 1.91,
+    numericTolerance: 0.06,
+    answerUnit: '倍 (k₂/k₁)',
+    solutionSteps: [
+      {
+        title: '统一单位代入阿伦尼乌斯两点式',
+        description: 'E_a = 50000 J·mol⁻¹，R = 8.314 J·mol⁻¹·K⁻¹。',
+        calculationLatex: '\\ln\\frac{k_2}{k_1} = \\frac{50000}{8.314}\\left(\\frac{1}{300.15} - \\frac{1}{310.15}\\right) = 6013.95 \\times 1.0742\\times 10^{-4} = 0.6460',
+        formulaIds: ['ch3-arrhenius'],
+        clueIds: ['c1', 'c2']
+      },
+      {
+        title: '求加速倍数 k₂/k₁',
+        description: '对 0.6460 取自然指数 e^{0.6460}，恰印证了经验规则“室温每升 10 °C 速率约翻 2~4 倍”。',
+        calculationLatex: '\\frac{k_2}{k_1} = e^{0.6460} \\approx 1.91',
+        formulaIds: ['ch3-arrhenius'],
+        clueIds: ['c2']
+      }
+    ],
+    examSummary: 'E_a 在 50 kJ 左右时室温升 10 °C 加速约 1.9~2.0 倍，若算出 1.0006 或 1000 倍，立刻自检是不是 kJ/J 漏了 1000！'
+  },
+  {
+    id: 'prob-ch3-6',
+    chapterId: 'ch3',
+    sectionId: 'ch3-sec2',
+    angleTag: '规则变换',
+    title: '多重平衡组合与反应计量数翻倍/反向时的 K^⊖ 变换',
+    domain: 'general',
+    difficulty: '基础',
+    stem: '某温度下已知两个反应的标准平衡常数：① A(g) + B(g) ⇌ C(g)，K₁^⊖ = 4.0；② C(g) + D(g) ⇌ 2E(g)，K₂^⊖ = 9.0。求同温度下反应 4E(g) ⇌ 2A(g) + 2B(g) + 2D(g) 的标准平衡常数 K₃^⊖。（科学计数法如 7.72e-4）',
+    stemSegments: [
+      { text: '已知 ① A + B ⇌ C（K₁^⊖ = 4.0）；② C + D ⇌ 2E（K₂^⊖ = 9.0）。求 ' },
+      { text: '4E(g) ⇌ 2A(g) + 2B(g) + 2D(g)', clueId: 'c1' },
+      { text: ' 的 K₃^⊖。' }
+    ],
+    clues: [
+      {
+        id: 'c1',
+        phrase: '4E(g) ⇌ 2A(g) + 2B(g) + 2D(g)',
+        options: [
+          '目标反应等于 -[2×(① + ②)]：先相加使 K = K₁·K₂ = 36，再乘 2 变成 36²，再反向取倒数 1/36²',
+          '目标反应 K = -(2×(K₁ + K₂))',
+          '系数乘 2 则 K 乘 2，反向取负号'
+        ],
+        correctIndex: 0,
+        translation: '①+② 得 A+B+D ⇌ 2E (K = 4.0×9.0 = 36)；目标为逆反应且翻倍，故 K₃^⊖ = 1 / 36²',
+        explanation: '平衡常数是乘积指数规律：反应相加→K 相乘；系数乘 n→K 取 n 次方；反应反向→K 取倒数！'
+      }
+    ],
+    formulaDecision: {
+      prompt: '组合多个化学平衡求新方程式平衡常数时，依据哪条规则？',
+      correctFormulaId: 'ch3-k-std',
+      distractors: [
+        {
+          formulaId: 'ch3-vanthoff',
+          whyWrong: '温度未发生改变。'
+        },
+        {
+          formulaId: 'ch3-dg-k',
+          whyWrong: '直接用多重平衡法则即可一步算完，不必绕道 ΔG°。'
+        }
+      ],
+      decisionSummary: '应用多重平衡规则：K₃^⊖ = (K₁^⊖ · K₂^⊖)^{-2}。'
+    },
+    answerType: 'numeric',
+    numericAnswer: 7.72e-4,
+    numericTolerance: 0.2e-4,
+    answerUnit: '（无量纲）',
+    solutionSteps: [
+      {
+        title: '由多重平衡规则组合计算 K₃^⊖',
+        description: '① + ② 得到 A+B+D ⇌ 2E（K = K₁·K₂ = 36）；将其反向并整体乘以 2 即得目标方程式。',
+        calculationLatex: 'K_3^\\ominus = \\left(\\frac{1}{K_1^\\ominus \\cdot K_2^\\ominus}\\right)^2 = \\frac{1}{(4.0\\times 9.0)^2} = \\frac{1}{1296} \\approx 7.72\\times 10^{-4}',
+        formulaIds: ['ch3-k-std'],
+        clueIds: ['c1']
+      }
+    ],
+    examSummary: '对比记忆：ΔH°/ΔG° 随方程“加减乘除”；K° 随方程“乘除幂次倒数”（绝对不会出现负数！）！'
+  },
+  {
+    id: 'prob-ch3-7',
+    chapterId: 'ch3',
+    sectionId: 'ch3-sec3',
+    angleTag: '三段式计算',
+    title: '气相反应三段式结合转化率求标准平衡常数 K^⊖',
+    domain: 'engineering',
+    difficulty: '进阶',
+    stem: '在某恒温刚性密闭容器中充入 SO₂(g) 与 O₂(g)，使两者的初始分压均为 200 kPa，发生反应 2SO₂(g) + O₂(g) ⇌ 2SO₃(g)。达到平衡时测得 SO₂ 的平衡转化率为 50.0%，求该温度下此反应的标准平衡常数 K^⊖（p^⊖ = 100 kPa）。',
+    stemSegments: [
+      { text: '恒温刚性密闭容器中，SO₂ 与 O₂ ' },
+      { text: '初始分压均为 200 kPa', clueId: 'c1' },
+      { text: '，发生 2SO₂(g) + O₂(g) ⇌ 2SO₃(g)。平衡时 ' },
+      { text: 'SO₂ 的平衡转化率为 50.0%', clueId: 'c2' },
+      { text: '，求 K^⊖（p^⊖ = 100 kPa）。' }
+    ],
+    clues: [
+      {
+        id: 'c1',
+        phrase: '初始分压均为 200 kPa',
+        options: [
+          '恒温恒容下气相分压正比于物质的量，可直接用分压列三段式',
+          '总压不变，各分压始终不变',
+          '必须知道容器体积 V 才能列三段式'
+        ],
+        correctIndex: 0,
+        translation: 'p_始(SO₂) = 200 kPa，p_始(O₂) = 200 kPa，p_始(SO₃) = 0',
+        explanation: '因为 pV = nRT，恒温恒容刚性容器中 p_i 直接正比于 n_i，用分压三段式比先算 mol 更省事！'
+      },
+      {
+        id: 'c2',
+        phrase: 'SO₂ 的平衡转化率为 50.0%',
+        options: [
+          'Δp(SO₂) = 200×50% = 100 kPa；按 2:1:2 比例，Δp(O₂) = -50 kPa，Δp(SO₃) = +100 kPa',
+          'O₂ 的变化量也是 100 kPa',
+          '代入 K^⊖ 时不除以 p^⊖ = 100 kPa'
+        ],
+        correctIndex: 0,
+        translation: '平衡分压：p(SO₂)=100 kPa, p(O₂)=150 kPa, p(SO₃)=100 kPa',
+        explanation: '非等计量比投料时，O₂ 的消耗分压是 SO₂ 的一半（50 kPa），故平衡 p(O₂) = 150 kPa！'
+      }
+    ],
+    formulaDecision: {
+      prompt: '由初始分压与某一反应物转化率求解平衡常数 K^⊖，应选？',
+      correctFormulaId: 'ch3-conversion',
+      distractors: [
+        {
+          formulaId: 'ch3-vanthoff',
+          whyWrong: '全程恒温，不涉及不同温度间切换。'
+        },
+        {
+          formulaId: 'ch3-dg-k',
+          whyWrong: '题干未给热力学自由能，而是给分压组成计算 K^⊖。'
+        }
+      ],
+      decisionSummary: '列“始-变-平”分压三段式求出平衡分压，再分别除以 p^⊖ = 100 kPa 代入 K^⊖ 式。'
+    },
+    answerType: 'numeric',
+    numericAnswer: 0.667,
+    numericTolerance: 0.02,
+    answerUnit: '（无量纲）',
+    solutionSteps: [
+      {
+        title: '列分压三段式求各组分平衡分压',
+        description: 'Δp(SO₂) = 200 × 50% = 100 kPa，按计量比 2:1:2 算得各平衡分压。',
+        calculationLatex: 'p_{\\text{平}}(\\text{SO}_2)=100\\,\\text{kPa},\\; p_{\\text{平}}(\\text{O}_2)=150\\,\\text{kPa},\\; p_{\\text{平}}(\\text{SO}_3)=100\\,\\text{kPa}',
+        formulaIds: ['ch3-conversion'],
+        clueIds: ['c1', 'c2']
+      },
+      {
+        title: '代入标准平衡常数表达式',
+        description: '所有分压除以 p^⊖ = 100 kPa 变成无量纲比值。',
+        calculationLatex: 'K^\\ominus = \\frac{(100/100)^2}{(100/100)^2 \\cdot (150/100)} = \\frac{1}{1.5} \\approx 0.667',
+        formulaIds: ['ch3-k-std'],
+        clueIds: ['c2']
+      }
+    ],
+    examSummary: '写完 K^⊖ 式后用“分压除以 100 kPa”检查一遍，避免出现带错指数的 0.00667！'
+  },
+  {
+    id: 'prob-ch3-8',
+    chapterId: 'ch3',
+    sectionId: 'ch3-sec3',
+    angleTag: '概念陷阱',
+    title: '恒容 vs 恒压充入惰性气体对平衡移动的影响',
+    domain: 'general',
+    difficulty: '进阶',
+    stem: '可逆反应 N₂O₄(g) ⇌ 2NO₂(g) 在某温度下已达化学平衡。若分别在“① 恒温恒容”和“② 恒温恒压”两种条件下向容器内充入适量惰性气体 N₂（N₂ 不参与反应），平衡分别如何移动？',
+    stemSegments: [
+      { text: 'N₂O₄(g) ⇌ 2NO₂(g) 已达平衡。分别在 ' },
+      { text: '① 恒温恒容', clueId: 'c1' },
+      { text: ' 和 ' },
+      { text: '② 恒温恒压', clueId: 'c2' },
+      { text: ' 条件下充入惰性气体 N₂，平衡如何移动？' }
+    ],
+    clues: [
+      {
+        id: 'c1',
+        phrase: '① 恒温恒容',
+        options: [
+          '体积 V 不变、各反应气体物质的量不变，故各自浓度与分压均不变，J 仍等于 K^⊖，平衡不移动',
+          '总压增大，相当于加压，平衡向左移动',
+          '平衡向右移动'
+        ],
+        correctIndex: 0,
+        translation: '恒容充惰气：p(N₂O₄) 与 p(NO₂) 都不变 ⟹ J = K^⊖ ⟹ 平衡不移动',
+        explanation: '超级高频陷阱！虽然容器总压升高了，但反应商 J 只看各反应气体的“分压”，恒容时分压没变！'
+      },
+      {
+        id: 'c2',
+        phrase: '② 恒温恒压',
+        options: [
+          '为维持总压不变，容器必须膨胀（V 增大），各组分分压成比例下降（等效减压），J < K^⊖，平衡向右移动',
+          '总压不变，所以平衡不移动',
+          '平衡向左移动'
+        ],
+        correctIndex: 0,
+        translation: '恒压充惰气：体积膨胀导致分压下降 ⟹ 等效减压，向气体分子数增多方向（正向）移动',
+        explanation: '设体积增大为 k 倍，各分压降为 1/k，则 J = (p(NO₂)/k)² / (p(N₂O₄)/k) = K^⊖ / k < K^⊖，因此正向移动！'
+      }
+    ],
+    formulaDecision: {
+      prompt: '用定量方式判断充入惰性气体后反应平衡移动方向，应直接比较？',
+      correctFormulaId: 'ch3-conversion',
+      distractors: [
+        {
+          formulaId: 'ch3-vanthoff',
+          whyWrong: '题目是恒温过程，K^⊖ 完全不变，只看瞬间 J 与 K^⊖ 的大小关系。'
+        },
+        {
+          formulaId: 'ch3-rate-law',
+          whyWrong: '速率方程不能直接判断可逆反应净移动方向。'
+        }
+      ],
+      decisionSummary: '判断充惰气移动铁律：不看总压，只看各反应气体的实际分压变没变，算出瞬时 J 与 K^⊖ 对比！'
+    },
+    answerType: 'choice',
+    choices: [
+      '① 不移动；② 向右（正向）移动',
+      '① 向左移动；② 不移动',
+      '① 不移动；② 向左移动',
+      '① 向左移动；② 向右移动'
+    ],
+    correctChoiceIndex: 0,
+    solutionSteps: [
+      {
+        title: '用反应商 J 比较两态移动方向',
+        description: '恒温下 K^⊖ 不变。恒容充惰气分压不变 J=K^⊖（不动）；恒压充惰气体积膨胀倍数为 k，使 J = K^⊖/k < K^⊖，故正向移动。',
+        calculationLatex: '\\text{恒压充惰气：} J = \\frac{(p_{\\text{NO}_2}/k)^2}{p_{\\text{N}_2\\text{O}_4}/k} = \\frac{K^\\ominus}{k} < K^\\ominus \\implies \\Delta_r G_m < 0\\;(\\text{正向移动})',
+        formulaIds: ['ch3-conversion', 'ch3-k-std'],
+        clueIds: ['c1', 'c2']
+      }
+    ],
+    examSummary: '一句话速记：“恒容充惰气——分压不变不动；恒压充惰气——体积膨胀等效减压！”'
   }
 ];

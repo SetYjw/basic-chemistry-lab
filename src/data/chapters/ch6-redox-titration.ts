@@ -11,6 +11,7 @@ export const CH6_FORMULAS: Formula[] = [
     tier: 1,
     tierLabel: '基本定义',
     latex: 'E^\\ominus = E_+^\\ominus - E_-^\\ominus\\;(\\text{标准态});\\qquad E = E_{\\text{正极(氧化剂)}} - E_{\\text{负极(还原剂)}} > 0\\;(\\text{正向自发})',
+    mapLatex: 'E = E_+ - E_- > 0',
     summary: '在任意状态下，把一个氧化还原反应拆成两个电极（半反应），电势更高者作正极（得电子被还原），电势差即为电动势 E。',
     conditions: [
       '全部采用“标准还原电极电势”（即半反应均按 氧化型 + ze⁻ → 还原型 查表，绝对不可自己把表里的 E° 符号取反！）',
@@ -47,6 +48,7 @@ export const CH6_FORMULAS: Formula[] = [
     tier: 2,
     tierLabel: '核心定律',
     latex: 'E = E^\\ominus + \\frac{R T}{z F}\\ln\\frac{\\prod [\\text{Ox}]^a}{\\prod [\\text{Red}]^b}',
+    mapLatex: 'E = E^\\ominus + \\frac{RT}{zF}\\ln\\frac{[\\text{Ox}]^a}{[\\text{Red}]^b}',
     summary: '定量计算非标准态或任意温度 T 下的真实电极电势 E；揭示浓度、酸度（pH）、沉淀或配位对氧化还原能力的调控。',
     conditions: [
       '半反应按还原方向书写：a Ox + m H⁺ + z e⁻ ⇌ b Red + c H₂O',
@@ -87,6 +89,7 @@ export const CH6_FORMULAS: Formula[] = [
     tier: 4,
     tierLabel: '近似速算',
     latex: 'E = E^\\ominus + \\frac{0.0592\\,\\text{V}}{z}\\lg\\frac{\\prod [\\text{Ox}]^a}{\\prod [\\text{Red}]^b}\\quad (T = 298.15\\,\\text{K})',
+    mapLatex: 'E = E^\\ominus + \\frac{0.0592}{z}\\lg\\frac{[\\text{Ox}]^a}{[\\text{Red}]^b}',
     summary: '考场计算 25 °C（298.15 K）电极电势的最常用速算公式；尤其适合结合 pH（直接转化为 -m·pH）的运算。',
     conditions: [
       '温度严格限定为 298.15 K（25 °C），此时 2.303 RT / F = 0.05916 ≈ 0.0592 V',
@@ -125,6 +128,7 @@ export const CH6_FORMULAS: Formula[] = [
     tier: 3,
     tierLabel: '推导变体',
     latex: '\\Delta_r G_m^\\ominus = -z F E^\\ominus,\\qquad \\lg K^\\ominus = \\frac{z\\, E^\\ominus}{0.0592}\\;(298.15\\,\\text{K})',
+    mapLatex: '\\Delta_r G_m^\\ominus = -zFE^\\ominus',
     summary: '全书四大模块终极联网枢纽：打通“电化学 E° — 热力学 ΔG° — 化学平衡 K°”，可由电极电势直接求氧化还原/沉淀/配位反应的 K°！',
     conditions: [
       'z 必须是配平后的总反应中正负极转移的电子数最小公倍数（如 2MnO₄⁻ + 5C₂O₄²⁻ 中 z = 10！）',
@@ -163,6 +167,7 @@ export const CH6_FORMULAS: Formula[] = [
     tier: 3,
     tierLabel: '推导变体',
     latex: 'A \\xrightarrow{E_1^\\ominus,\\,z_1} B \\xrightarrow{E_2^\\ominus,\\,z_2} C:\\qquad E_3^\\ominus(A/C) = \\frac{z_1 E_1^\\ominus + z_2 E_2^\\ominus}{z_1 + z_2}',
+    mapLatex: 'E_3^\\ominus = \\frac{z_1 E_1^\\ominus + z_2 E_2^\\ominus}{z_1 + z_2}',
     summary: '利用吉布斯自由能的状态函数可加性，由相邻两步的标准电极电势求跨步电势，并快速判定中间价态能否发生歧化！',
     conditions: [
       '两步电极电势必须在同一介质（全为酸标 E_A^⊖ 或全为碱标 E_B^⊖）与同一温度下',
@@ -201,6 +206,7 @@ export const CH6_FORMULAS: Formula[] = [
     tier: 2,
     tierLabel: '核心定律',
     latex: 'a T + b A \\to \\text{产物}:\\quad \\frac{n(T)}{a} = \\frac{n(A)}{b} \\implies \\frac{c_T V_T}{a} = \\frac{c_A V_A}{b},\\qquad w_A = \\frac{\\frac{b}{a} c_T V_T M_A \\times 10^{-3}}{m_{\\text{样}}}\\times 100\\%',
+    mapLatex: '\\frac{c_T V_T}{a} = \\frac{c_A V_A}{b}',
     summary: '涵盖酸碱滴定、EDTA 配位滴定（1:1）及高锰酸钾/重铬酸钾氧化还原滴定的通用定量计算式。',
     conditions: [
       '到达化学计量点（假设终点误差可忽略，即滴定终点 ≈ 化学计量点）',
@@ -238,6 +244,7 @@ export const CH6_FORMULAS: Formula[] = [
     tier: 4,
     tierLabel: '近似速算',
     latex: '\\text{强碱滴定一元弱酸：}[\\text{OH}^-]_{\\text{sp}} = \\sqrt{c_{\\text{sp}}(\\text{A}^-)\\cdot\\frac{K_w^\\ominus}{K_a^\\ominus}};\\qquad \\text{指示剂变色点落入滴定突跃范围内}',
+    mapLatex: '[\\text{OH}^-]_{\\text{sp}} = \\sqrt{c_{\\text{sp}}\\frac{K_w^\\ominus}{K_a^\\ominus}}',
     summary: '定量判断酸碱滴定终点溶液酸碱性及合理选择指示剂（酚酞 8.2–10.0 vs 甲基橙 3.1–4.4）。',
     conditions: [
       '计量点浓度 c_sp = (c_酸 V_酸) / (V_酸 + V_碱)（别忘了体积相加稀释了！）',
@@ -380,6 +387,8 @@ export const CH6_PROBLEMS: Problem[] = [
   {
     id: 'prob-ch6-1',
     chapterId: 'ch6',
+    sectionId: 'ch6-sec1',
+    angleTag: 'pH 调控电势',
     title: '非标准态能斯特计算与 pH 对 MnO₄⁻ 电极电势的影响',
     domain: 'general',
     difficulty: '进阶',
@@ -471,6 +480,8 @@ export const CH6_PROBLEMS: Problem[] = [
   {
     id: 'prob-ch6-2',
     chapterId: 'ch6',
+    sectionId: 'ch6-sec2',
+    angleTag: 'Latimer 图跨步',
     title: '元素电势图跨步计算与歧化稳定性判断',
     domain: 'general',
     difficulty: '基础',
@@ -548,6 +559,8 @@ export const CH6_PROBLEMS: Problem[] = [
   {
     id: 'prob-ch6-3',
     chapterId: 'ch6',
+    sectionId: 'ch6-sec2',
+    angleTag: '电动势求 K°',
     title: '由电动势 E° 跨章求解反应标准平衡常数 K°',
     domain: 'engineering',
     difficulty: '进阶',
@@ -629,6 +642,8 @@ export const CH6_PROBLEMS: Problem[] = [
   {
     id: 'prob-ch6-4',
     chapterId: 'ch6',
+    sectionId: 'ch6-sec3',
+    angleTag: 'EDTA 配位滴定',
     title: 'EDTA 配位滴定水质硬度的综合稀释与计量计算',
     domain: 'medical',
     difficulty: '基础',
@@ -716,5 +731,397 @@ export const CH6_PROBLEMS: Problem[] = [
       }
     ],
     examSummary: '滴定计算黄金捷径：c(mol/L) × V(mL) = n(mmol)，而 n(mmol) × M(g/mol) = m(mg)，一步到位零单位失误！'
+  },
+  {
+    id: 'prob-ch6-5',
+    chapterId: 'ch6',
+    sectionId: 'ch6-sec1',
+    angleTag: '非 298 K 温度陷阱',
+    title: '37 °C 人体生理温度下氢电极电势计算（能斯特通用式）',
+    domain: 'medical',
+    difficulty: '进阶',
+    stem: '在 37.0 °C（310.15 K）人体生理温度及 p(H₂) = 100 kPa 标准氢压下，测得动脉血液 pH = 7.40（即 [H⁺] = 10⁻⁷·⁴⁰ mol·L⁻¹）。计算此时氢电极 2H⁺ + 2e⁻ ⇌ H₂(g)（E° = 0.000 V）的真实电极电势 E（V）。',
+    stemSegments: [
+      { text: '在 ' },
+      { text: '37.0 °C（310.15 K）', clueId: 'c1' },
+      { text: ' 及 p(H₂) = 100 kPa 下，测得血液 ' },
+      { text: 'pH = 7.40', clueId: 'c2' },
+      { text: '。计算氢电极（E° = 0 V）此时的真实电极电势 E（V）。' }
+    ],
+    clues: [
+      {
+        id: 'c1',
+        phrase: '37.0 °C（310.15 K）',
+        options: [
+          '温度不是 298.15 K，严禁直接套用 0.0592 V，必须回用通用式 RT/(zF) ln(...)',
+          '体温与室温差不多，直接用 0.0592/z',
+          '温度系数可以忽略'
+        ],
+        correctIndex: 0,
+        translation: 'T = 310.15 K ⟹ 2.303 RT / F = 0.06154 V（不是 0.0592 V！）',
+        explanation: '37 °C 下 2.303 RT/F ≈ 0.0615 V，若用 0.0592 会带来近 17 mV 的偏差！'
+      },
+      {
+        id: 'c2',
+        phrase: 'pH = 7.40',
+        options: [
+          '半反应 2H⁺ + 2e⁻ ⇌ H₂(g) 中 z = 2，[H⁺]² 在分子，故 E = 0 + (RT/2F) ln([H⁺]² / 1) = -(2.303 RT/F) × pH',
+          'z = 2，所以还要再除以 2：-(2.303 RT / 2F) × pH',
+          'H⁺ 在分母上，算出正电势'
+        ],
+        correctIndex: 0,
+        translation: 'ln([H⁺]²) 中的 2 次方与分母上的 z = 2 恰好约掉！E = -0.06154 × 7.40',
+        explanation: '注意检查：p(H₂)/p^⊖ = 100/100 = 1，[H⁺] 平方项的 2 提出来刚好和 z=2 消去！'
+      }
+    ],
+    formulaDecision: {
+      prompt: '在 37 °C（非 298.15 K）下计算电极电势，必须选用？',
+      correctFormulaId: 'ch6-nernst-gen',
+      distractors: [
+        {
+          formulaId: 'ch6-nernst-298',
+          whyWrong: '0.0592 V 仅在 T = 298.15 K 成立，310.15 K 时已失效。'
+        },
+        {
+          formulaId: 'ch6-electro-thermo',
+          whyWrong: '此处求单个电极电势 E，不求反应 ΔG° 或 K°。'
+        }
+      ],
+      decisionSummary: '回归能斯特通用式 E = E° + (RT/(zF)) ln([Ox]^a / [Red]^b)，代入 T = 310.15 K。'
+    },
+    answerType: 'numeric',
+    numericAnswer: -0.455,
+    numericTolerance: 0.008,
+    answerUnit: 'V',
+    solutionSteps: [
+      {
+        title: '代入 T = 310.15 K 到能斯特通用式',
+        description: 'z = 2，[H⁺]² 在分子且 2 与 z=2 约分，化为自然对数 ln(10⁻⁷·⁴⁰) = -7.40 × 2.3026。',
+        calculationLatex: 'E = 0 + \\frac{8.314 \\times 310.15}{2 \\times 96485} \\ln\\frac{(10^{-7.40})^2}{1.0} = -\\frac{2.303\\times 8.314\\times 310.15}{96485}\\times 7.40 = -0.06154\\times 7.40 \\approx -0.455\\,\\text{V}',
+        formulaIds: ['ch6-nernst-gen'],
+        clueIds: ['c1', 'c2']
+      }
+    ],
+    examSummary: '看到“37 °C / 50 °C / 100 °C”做电化学计算题，第一时间把 0.0592 划掉换上 RT/(zF)！'
+  },
+  {
+    id: 'prob-ch6-6',
+    chapterId: 'ch6',
+    sectionId: 'ch6-sec1',
+    angleTag: '沉淀耦合改变电势',
+    title: '生成难溶盐沉淀对电极电势 E(Ag⁺/Ag) 的影响',
+    domain: 'general',
+    difficulty: '进阶',
+    stem: '298.15 K 时，已知 E°(Ag⁺/Ag) = +0.799 V，K_sp^⊖(AgCl) = 1.8×10⁻¹⁰。若向银电极半电池中加入过量 Cl⁻ 生成 AgCl 沉淀，并使平衡时 [Cl⁻] = 1.0 mol·L⁻¹，求此时该银电极的电极电势 E（即标准电对 AgCl/Ag 的 E°）（V）。',
+    stemSegments: [
+      { text: '298.15 K 时，E°(Ag⁺/Ag) = +0.799 V，' },
+      { text: 'K_sp^⊖(AgCl) = 1.8×10⁻¹⁰', clueId: 'c1' },
+      { text: '。向半电池加入过量 Cl⁻ 使' },
+      { text: '平衡时 [Cl⁻] = 1.0 mol·L⁻¹', clueId: 'c2' },
+      { text: '，求此时银电极电势 E（V）。' }
+    ],
+    clues: [
+      {
+        id: 'c1',
+        phrase: 'K_sp^⊖(AgCl) = 1.8×10⁻¹⁰',
+        options: [
+          '沉淀生成大幅拉低溶液中游离 [Ag⁺] = K_sp° / [Cl⁻]，进而拉低氧化型电势 E',
+          '沉淀生成会使 E 变得更正',
+          'K_sp° 不可与能斯特方程联立'
+        ],
+        correctIndex: 0,
+        translation: '沉淀把氧化型离子 Ag⁺ 锁进固体，[Ag⁺] 骤降导致电势大幅降低',
+        explanation: '规则定性先记住：生成沉淀降低氧化型浓度 → E 降低（还原型更容易被氧化！）；配位降低氧化型也是同样规律！'
+      },
+      {
+        id: 'c2',
+        phrase: '平衡时 [Cl⁻] = 1.0 mol·L⁻¹',
+        options: [
+          '游离 [Ag⁺] = 1.8×10⁻¹⁰ / 1.0 = 1.8×10⁻¹⁰ mol·L⁻¹，代入 Ag⁺ + e⁻ ⇌ Ag (z=1) 能斯特式',
+          '电子转移数 z = 2',
+          '固体 Ag 也写入对数分母'
+        ],
+        correctIndex: 0,
+        translation: '[Ag⁺] = 1.8×10⁻¹⁰ mol·L⁻¹，z = 1',
+        explanation: '固体 Ag 活度为 1，Ag⁺ + e⁻ ⇌ Ag 中 z = 1，直接代入 0.0592 lg(1.8×10⁻¹⁰)。'
+      }
+    ],
+    formulaDecision: {
+      prompt: '已知沉淀平衡下的 [Ag⁺]，计算 298.15 K 下的真实电极电势 E 应选？',
+      correctFormulaId: 'ch6-nernst-298',
+      distractors: [
+        {
+          formulaId: 'ch6-latimer',
+          whyWrong: '这不是同元素多价态 Latimer 图跨步计算。'
+        },
+        {
+          formulaId: 'ch6-titration',
+          whyWrong: '这是半电池电势受沉淀影响的计算，非滴定定量分析。'
+        }
+      ],
+      decisionSummary: '先由溶度积求游离 [Ag⁺] = K_sp° / [Cl⁻]，再代入 298 K 能斯特简化式求解 E。'
+    },
+    answerType: 'numeric',
+    numericAnswer: 0.222,
+    numericTolerance: 0.01,
+    answerUnit: 'V',
+    solutionSteps: [
+      {
+        title: '由溶度积求游离银离子浓度 [Ag⁺]',
+        description: '存在 AgCl 沉淀且 [Cl⁻] = 1.0 mol·L⁻¹ 时，[Ag⁺] = K_sp°(AgCl) / [Cl⁻]。',
+        calculationLatex: '[\\text{Ag}^+] = \\frac{1.8\\times 10^{-10}}{1.0} = 1.8\\times 10^{-10}\\,\\text{mol}\\cdot\\text{L}^{-1}',
+        formulaIds: ['ch5-ksp-s'],
+        clueIds: ['c1', 'c2']
+      },
+      {
+        title: '代入 298 K 能斯特简化式求 E',
+        description: 'z = 1，纯固体 Ag 活度为 1，求得电极电势从 +0.799 V 暴跌至 +0.222 V。',
+        calculationLatex: 'E = 0.799 + \\frac{0.0592}{1}\\lg(1.8\\times 10^{-10}) = 0.799 + 0.0592\\times(-9.745) = +0.222\\,\\text{V}',
+        formulaIds: ['ch6-nernst-298'],
+        clueIds: ['c1', 'c2']
+      }
+    ],
+    examSummary: '+0.222 V 正是电化学和医学实验最常用的“银-氯化银参比电极”的标准电极电势来源！'
+  },
+  {
+    id: 'prob-ch6-7',
+    chapterId: 'ch6',
+    sectionId: 'ch6-sec2',
+    angleTag: '热力学枢纽计算',
+    title: '由标准电极电势求反应标准吉布斯自由能变 Δ_r G_m^⊖（kJ·mol⁻¹）',
+    domain: 'general',
+    difficulty: '基础',
+    stem: '298.15 K 时，已知 E°(Fe³⁺/Fe²⁺) = +0.771 V，E°(Cu²⁺/Cu) = +0.342 V。计算反应 2Fe³⁺(aq) + Cu(s) ⇌ 2Fe²⁺(aq) + Cu²⁺(aq) 的标准摩尔吉布斯自由能变 Δ_r G_m^⊖（kJ·mol⁻¹）。',
+    stemSegments: [
+      { text: '298.15 K 时，E°(Fe³⁺/Fe²⁺)=+0.771 V，E°(Cu²⁺/Cu)=+0.342 V。计算反应 ' },
+      { text: '2Fe³⁺(aq) + Cu(s) ⇌ 2Fe²⁺(aq) + Cu²⁺(aq)', clueId: 'c1' },
+      { text: ' 的 ' },
+      { text: 'Δ_r G_m^⊖（kJ·mol⁻¹）', clueId: 'c2' },
+      { text: '。' }
+    ],
+    clues: [
+      {
+        id: 'c1',
+        phrase: '2Fe³⁺(aq) + Cu(s) ⇌ 2Fe²⁺(aq) + Cu²⁺(aq)',
+        options: [
+          '正极 Fe³⁺/Fe²⁺ (+0.771 V)，负极 Cu²⁺/Cu (+0.342 V)，E° = +0.429 V；且配平反应总转移电子数 z = 2',
+          '因为 Fe³⁺ 系数是 2，所以把 +0.771 V 乘以 2 再相减',
+          '转移电子数 z = 1'
+        ],
+        correctIndex: 0,
+        translation: 'E° = 0.771 - 0.342 = +0.429 V（不乘 2），总反应转移电子数 z = 2',
+        explanation: '电势 E° 与方程式系数无关，但算 Δ_r G_m^⊖ 时必须用总反应实际转移电子数 z = 2（1 个 Cu 失去 2e⁻）！'
+      },
+      {
+        id: 'c2',
+        phrase: 'Δ_r G_m^⊖（kJ·mol⁻¹）',
+        options: [
+          '公式 -zFE° 算出的单位是 J·mol⁻¹，必须除以 1000 化为 kJ·mol⁻¹，且注意负号！',
+          '直接得出 -82784 kJ·mol⁻¹',
+          '忘记负号算出正值'
+        ],
+        correctIndex: 0,
+        translation: 'Δ_r G_m^⊖ = -2 × 96485 × 0.429 / 1000 = -82.8 kJ·mol⁻¹',
+        explanation: '自发电池反应（E° > 0）的 Δ_r G_m^⊖ 必定为负（< 0），而且量级通常在几十到几百 kJ·mol⁻¹！'
+      }
+    ],
+    formulaDecision: {
+      prompt: '将电池标准电动势 E° 直接换算为 Δ_r G_m^⊖，应选？',
+      correctFormulaId: 'ch6-electro-thermo',
+      distractors: [
+        {
+          formulaId: 'ch6-nernst-298',
+          whyWrong: '各组分处于标准态且题目要求 Δ_r G_m^⊖。'
+        },
+        {
+          formulaId: 'ch2-gibbs',
+          whyWrong: '题干未给出 ΔH° 与 ΔS° 数据。'
+        }
+      ],
+      decisionSummary: '先求 E° = E₊° - E₋° = +0.429 V，再代入 Δ_r G_m^⊖ = -zFE°（z = 2）并由 J 化 kJ。'
+    },
+    answerType: 'numeric',
+    numericAnswer: -82.8,
+    numericTolerance: 0.5,
+    answerUnit: 'kJ·mol⁻¹',
+    solutionSteps: [
+      {
+        title: '求电池标准电动势 E° 与转移电子数 z',
+        description: 'Fe³⁺ 被还原作正极，Cu 被氧化作负极；1 mol Cu 失 2 mol 电子，故 z = 2。',
+        calculationLatex: 'E^\\ominus = 0.771 - 0.342 = +0.429\\,\\text{V},\\quad z = 2',
+        formulaIds: ['ch6-emf'],
+        clueIds: ['c1']
+      },
+      {
+        title: '计算 Δ_r G_m^⊖ 并换算为 kJ·mol⁻¹',
+        description: '代入 F = 96485 C·mol⁻¹，注意 J·mol⁻¹ 除以 1000 化为 kJ·mol⁻¹。',
+        calculationLatex: '\\Delta_r G_m^\\ominus = -z F E^\\ominus = -2 \\times 96485 \\times 0.429 \\times 10^{-3} \\approx -82.8\\,\\text{kJ}\\cdot\\text{mol}^{-1}',
+        formulaIds: ['ch6-electro-thermo'],
+        clueIds: ['c1', 'c2']
+      }
+    ],
+    examSummary: '做题自检：工业印制电路板用 FeCl₃ 腐蚀铜箔正是这个反应（E°=+0.429 V, ΔG°=-82.8 kJ/mol < 0 自发进行）！'
+  },
+  {
+    id: 'prob-ch6-8',
+    chapterId: 'ch6',
+    sectionId: 'ch6-sec3',
+    angleTag: '稀释与计量比',
+    title: 'KMnO₄ 氧化还原滴定定容分取 10 倍稀释与质量分数计算',
+    domain: 'engineering',
+    difficulty: '进阶',
+    stem: '称取草酸钠（Na₂C₂O₄，M = 134.0 g·mol⁻¹）试样 2.000 g，溶解后在 250 mL 容量瓶中定容摇匀。用移液管移取 25.00 mL 溶液于锥形瓶，加稀硫酸酸化并加热至 75 °C，用 0.0200 mol·L⁻¹ KMnO₄ 标准溶液滴定至微红色，消耗 20.00 mL。求该试样中 Na₂C₂O₄ 的质量分数 w（%）。',
+    stemSegments: [
+      { text: '称取 Na₂C₂O₄（M=134.0 g·mol⁻¹）' },
+      { text: '试样 2.000 g，定容至 250 mL 后移取 25.00 mL', clueId: 'c1' },
+      { text: '，用 ' },
+      { text: '0.0200 mol·L⁻¹ KMnO₄ 滴定消耗 20.00 mL', clueId: 'c2' },
+      { text: '。求质量分数 w（%）。' }
+    ],
+    clues: [
+      {
+        id: 'c1',
+        phrase: '试样 2.000 g，定容至 250 mL 后移取 25.00 mL',
+        options: [
+          '仅滴定了总试样的 1/10（25.00/250），算出 25.00 mL 中量后必须乘以 10 才等于 2.000 g 试样总量',
+          '不需乘以 10 倍，直接除以 2.000 g',
+          '应该除以 10'
+        ],
+        correctIndex: 0,
+        translation: '稀释分取倍数 V_总 / V_分 = 250 / 25.00 = 10',
+        explanation: '只取了 1/10 出来滴定，算全样质量分数前一定要乘回 10 倍！'
+      },
+      {
+        id: 'c2',
+        phrase: '0.0200 mol·L⁻¹ KMnO₄ 滴定消耗 20.00 mL',
+        options: [
+          '配平反应 2MnO₄⁻ + 5C₂O₄²⁻ + 16H⁺ → 2Mn²⁺ + 10CO₂↑ + 8H₂O，故 n(C₂O₄²⁻) = (5/2) × n(MnO₄⁻)',
+          'KMnO₄ 与草酸按 1:1 反应',
+          '按 2:1 反应，乘以 1/2'
+        ],
+        correctIndex: 0,
+        translation: '计量比 n(MnO₄⁻) : n(C₂O₄²⁻) = 2 : 5（即乘以 5/2 = 2.5）',
+        explanation: '1 个 MnO₄⁻ 得 5e⁻，1 个 C₂O₄²⁻ 失 2e⁻，由得失电子守恒必有 2 MnO₄⁻ ~ 5 C₂O₄²⁻！'
+      }
+    ],
+    formulaDecision: {
+      prompt: '已知滴定剂体积与定容分取比例求样品质量分数，应选？',
+      correctFormulaId: 'ch6-titration',
+      distractors: [
+        {
+          formulaId: 'ch6-titration-ep',
+          whyWrong: '本题求含量百分比，不涉及终点 pH 突跃或指示剂选择。'
+        },
+        {
+          formulaId: 'ch6-electro-thermo',
+          whyWrong: '属于滴定计量计算，不求 K°。'
+        }
+      ],
+      decisionSummary: '依次守住两关：① 电子守恒定比 a:b = 2:5；② 定容分取乘 10 倍稀释因子。'
+    },
+    answerType: 'numeric',
+    numericAnswer: 67.0,
+    numericTolerance: 0.8,
+    answerUnit: '%',
+    solutionSteps: [
+      {
+        title: '计算 25.00 mL 试液中的 Na₂C₂O₄ 物质的量',
+        description: '由 2MnO₄⁻ ~ 5C₂O₄²⁻ 计量比，注意 20.00 mL 化为 0.02000 L。',
+        calculationLatex: 'n(\\text{Na}_2\\text{C}_2\\text{O}_4)_{\\text{25 mL}} = \\frac{5}{2} \\times 0.0200 \\times 20.00\\times 10^{-3} = 1.00\\times 10^{-3}\\,\\text{mol}',
+        formulaIds: ['ch6-titration'],
+        clueIds: ['c2']
+      },
+      {
+        title: '还原 10 倍稀释倍数并求质量分数 w',
+        description: '乘以 10 得总物质的量 0.0100 mol，乘以 M=134.0 得质量 1.340 g，再除以试样总重 2.000 g。',
+        calculationLatex: 'w = \\frac{10 \\times 1.00\\times 10^{-3} \\times 134.0}{2.000}\\times 100\\% = 67.0\\%',
+        formulaIds: ['ch6-titration'],
+        clueIds: ['c1']
+      }
+    ],
+    examSummary: '草酸钠滴定防错口诀：“2 高锰酸钾配 5 草酸，容量瓶 250 取 25 别忘乘 10！”'
+  },
+  {
+    id: 'prob-ch6-9',
+    chapterId: 'ch6',
+    sectionId: 'ch6-sec3',
+    angleTag: '计量点与指示剂',
+    title: '强碱滴定弱酸化学计量点 pH 计算与指示剂选择',
+    domain: 'general',
+    difficulty: '进阶',
+    stem: '用 0.100 mol·L⁻¹ NaOH 标准溶液滴定 20.00 mL 0.100 mol·L⁻¹ HAc（Ka° = 1.76×10⁻⁵）溶液至化学计量点（298.15 K）。计算化学计量点处溶液的 pH，并指出应选用哪种酸碱指示剂（酚酞变色范围 8.2～10.0；甲基橙变色范围 3.1～4.4）？',
+    stemSegments: [
+      { text: '用 0.100 mol·L⁻¹ NaOH 滴定 ' },
+      { text: '20.00 mL 0.100 mol·L⁻¹ HAc（Ka° = 1.76×10⁻⁵）至化学计量点', clueId: 'c1' },
+      { text: '。计算计量点 pH 并选择' },
+      { text: '指示剂（酚酞 vs 甲基橙）', clueId: 'c2' },
+      { text: '。' }
+    ],
+    clues: [
+      {
+        id: 'c1',
+        phrase: '20.00 mL 0.100 mol·L⁻¹ HAc（Ka° = 1.76×10⁻⁵）至化学计量点',
+        options: [
+          '恰好消耗 20.00 mL NaOH，总体积变为 40.00 mL，故生成的 NaAc 浓度减半：c_sp = 0.0500 mol·L⁻¹',
+          '生成的 NaAc 浓度仍等于 0.100 mol·L⁻¹',
+          '化学计量点时溶液恰好呈中性 pH = 7.00'
+        ],
+        correctIndex: 0,
+        translation: 'V_总 = 40.00 mL ⟹ c_sp(Ac⁻) = 0.0500 mol·L⁻¹，按强碱弱酸盐水解计算',
+        explanation: '计量点最常丢分就是忘记“酸与碱体积相加，盐浓度减半”！'
+      },
+      {
+        id: 'c2',
+        phrase: '指示剂（酚酞 vs 甲基橙）',
+        options: [
+          '计量点显碱性（pH ≈ 8.73），落入酚酞变色范围（8.2～10.0）突跃中，必须选酚酞',
+          '强酸弱碱或强碱弱酸都可以用甲基橙',
+          '化学计量点 pH 一定用石蕊'
+        ],
+        correctIndex: 0,
+        translation: 'pH_sp = 8.73（碱性）⟹ 必选酚酞；若误选甲基橙会在 pH≈4 时提前变色导致严重负误差',
+        explanation: '指示剂变色范围必须落在滴定突跃范围内（最好覆盖计量点）。'
+      }
+    ],
+    formulaDecision: {
+      prompt: '确定酸碱滴定化学计量点 pH 及指示剂选择，应选用？',
+      correctFormulaId: 'ch6-titration-ep',
+      distractors: [
+        {
+          formulaId: 'ch4-buffer',
+          whyWrong: '化学计量点处 HAc 已被完全中和，只剩下单一盐 NaAc，不再是缓冲溶液！'
+        },
+        {
+          formulaId: 'ch6-titration',
+          whyWrong: 'ch6-titration 只算出消耗体积，不能求出溶液的 pH 和指示剂选择。'
+        }
+      ],
+      decisionSummary: '先算稀释后的 c_sp = 0.0500 mol·L⁻¹，再用盐水解 [OH⁻] = √(c_sp · Kw°/Ka°) 得 pH=8.73，匹配酚酞。'
+    },
+    answerType: 'choice',
+    choices: [
+      '计量点 pH ≈ 8.73，应选用酚酞指示剂',
+      '计量点 pH ≈ 8.88，应选用甲基橙指示剂',
+      '计量点 pH = 7.00，酚酞和甲基橙均可',
+      '计量点 pH ≈ 5.27，应选用甲基橙指示剂'
+    ],
+    correctChoiceIndex: 0,
+    solutionSteps: [
+      {
+        title: '计算计量点盐浓度 c_sp 与 Kb°(Ac⁻)',
+        description: 'V(NaOH) = 20.00 mL，总体积 40.00 mL 使浓度减半；Kb° = 1.0×10⁻¹⁴ / 1.76×10⁻⁵ = 5.68×10⁻¹⁰。',
+        calculationLatex: 'c_{\\text{sp}} = \\frac{0.100\\times 20.00}{20.00 + 20.00} = 0.0500\\,\\text{mol}\\cdot\\text{L}^{-1}',
+        formulaIds: ['ch6-titration-ep', 'ch4-kw-conj'],
+        clueIds: ['c1']
+      },
+      {
+        title: '计算计量点 pH 并选定指示剂',
+        description: '求 [OH⁻] 后转为 pH，对照酚酞变色区 8.2～10.0。',
+        calculationLatex: '[\\text{OH}^-]_{\\text{sp}} = \\sqrt{0.0500\\times 5.68\\times 10^{-10}} = 5.33\\times 10^{-6} \\implies \\text{pH} = 14 - 5.27 = 8.73\\;(\\text{选酚酞})',
+        formulaIds: ['ch6-titration-ep', 'ch4-weak-simple'],
+        clueIds: ['c1', 'c2']
+      }
+    ],
+    examSummary: '对比：0.10 M 纯 NaAc 的 pH 是 8.88，而 0.10 M NaOH 滴 0.10 M HAc 计量点因稀释减半变成 0.050 M NaAc，pH 是 8.73！'
   }
 ];

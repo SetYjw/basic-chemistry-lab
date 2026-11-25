@@ -11,6 +11,7 @@ export const CH5_FORMULAS: Formula[] = [
     tier: 2,
     tierLabel: '核心定律',
     latex: 'A_mB_n(s) \\rightleftharpoons m A^{n+} + n B^{m-}:\\quad K_{sp}^\\ominus = (ms)^m(ns)^n = m^m n^n s^{m+n}',
+    mapLatex: 'K_{sp}^\\ominus = m^m n^n s^{m+n}',
     summary: '定量关联难溶电解质的溶度积常数与纯水中的摩尔溶解度 s；注意只有同类型沉淀才能直接比较 K_sp 大小来排溶解度！',
     conditions: [
       '纯水中的溶解平衡（无外加同离子、酸效应或配位副反应）',
@@ -55,6 +56,7 @@ export const CH5_FORMULAS: Formula[] = [
     tier: 2,
     tierLabel: '核心定律',
     latex: 'J = [A^{n+}]^m [B^{m-}]^n:\\quad \\begin{cases} J > K_{sp}^\\ominus & \\text{过饱和，析出沉淀} \\\\ J = K_{sp}^\\ominus & \\text{饱和平衡} \\\\ J < K_{sp}^\\ominus & \\text{未饱和，无沉淀或沉淀溶解} \\end{cases}',
+    mapLatex: 'J \\;\\text{vs}\\; K_{sp}^\\ominus',
     summary: '判断混合两种溶液时是否产生沉淀、沉淀顺序（分步沉淀）以及恰好完全沉淀时临界浓度的唯一准则。',
     conditions: [
       'J 中代入的是混合后瞬间（稀释后！）各离子的真实初始浓度，而非混合前原瓶浓度',
@@ -92,6 +94,7 @@ export const CH5_FORMULAS: Formula[] = [
     tier: 4,
     tierLabel: '近似速算',
     latex: '\\text{向含 } c_0 \\text{ 的 } B^{m-} \\text{ 溶液中加 } A_mB_n:\\quad s\' \\approx \\frac{1}{m}\\left(\\frac{K_{sp}^\\ominus}{c_0^n}\\right)^{1/m}\\;(\\text{若 } n s\' \\ll c_0)',
+    mapLatex: 's\' \\approx \\frac{1}{m}(K_{sp}^\\ominus / c_0^n)^{1/m}',
     summary: '向难溶电解质溶液中加入含共同离子的强电解质，使溶解平衡逆移，溶解度大幅度降低。',
     conditions: [
       '外加共同离子浓度 c_0 远大于难溶物自身溶解产生的离子浓度（即 n s′ ≪ c_0，一般相差百倍以上）',
@@ -129,6 +132,7 @@ export const CH5_FORMULAS: Formula[] = [
     tier: 3,
     tierLabel: '推导变体',
     latex: '\\text{AgCl}(s) + \\text{I}^- \\rightleftharpoons \\text{AgI}(s) + \\text{Cl}^-:\\qquad K^\\ominus = \\frac{K_{sp}^\\ominus(\\text{原沉淀})}{K_{sp}^\\ominus(\\text{新沉淀})}',
+    mapLatex: 'K^\\ominus = \\frac{K_{sp}^\\ominus(\\text{原})}{K_{sp}^\\ominus(\\text{新})}',
     summary: '定量判断一种沉淀能否转化为另一种更难溶的沉淀（如锅炉水垢 CaSO₄ 用 Na₂CO₃ 转化为 CaCO₃ 再酸溶除垢）。',
     conditions: [
       '两沉淀必须具有相同的离子电荷比（如 AB 型转 AB 型）；若类型不同（如 AB 转 A₂B），分子分母的 K_sp 指数不同！',
@@ -165,6 +169,7 @@ export const CH5_FORMULAS: Formula[] = [
     tier: 1,
     tierLabel: '基本定义',
     latex: 'M + n L \\rightleftharpoons [M L_n]:\\qquad K_f^\\ominus = \\beta_n^\\ominus = \\frac{[M L_n]}{[M][L]^n}',
+    mapLatex: 'K_f^\\ominus = \\frac{[ML_n]}{[M][L]^n}',
     summary: '衡量配离子稳定程度的热力学常数（K_f^⊖ 越大配合物越稳定）；常与酸碱、沉淀平衡耦合考察。',
     conditions: [
       '游离配体 L 浓度足够过量时，金属离子几乎全部转化为配离子（即 [ML_n] ≈ c_M,总）',
@@ -202,6 +207,7 @@ export const CH5_FORMULAS: Formula[] = [
     tier: 3,
     tierLabel: '推导变体',
     latex: 'K_{\\text{总}}^\\ominus = K_{sp}^\\ominus \\cdot K_f^\\ominus\\;(\\text{配位溶沉淀});\\qquad K_{\\text{总}}^\\ominus = \\frac{K_{sp}^\\ominus}{K_a^\\ominus}\\;(\\text{酸溶弱酸盐沉淀})',
+    mapLatex: 'K_{\\text{总}}^\\ominus = K_{sp}^\\ominus \\cdot K_f^\\ominus',
     summary: '解决“为什么 AgCl 能溶于氨水而 AgI 不能”、“为什么 CaCO₃/FeS 能溶于强酸”的定量核心公式。',
     conditions: [
       '将“沉淀溶解反应”与“离子去向反应（配位或质子化）”两式配平相加，总平衡常数等于各分步常数乘积',
@@ -325,6 +331,8 @@ export const CH5_PROBLEMS: Problem[] = [
   {
     id: 'prob-ch5-1',
     chapterId: 'ch5',
+    sectionId: 'ch5-sec1',
+    angleTag: '溶解度排序',
     title: '不同 AB 型难溶盐的溶解度与 K_sp 对比陷阱',
     domain: 'general',
     difficulty: '基础',
@@ -399,6 +407,8 @@ export const CH5_PROBLEMS: Problem[] = [
   {
     id: 'prob-ch5-2',
     chapterId: 'ch5',
+    sectionId: 'ch5-sec1',
+    angleTag: '同离子效应',
     title: '同离子效应对草酸钙结石溶解度的抑制（医学+计算）',
     domain: 'medical',
     difficulty: '进阶',
@@ -469,6 +479,8 @@ export const CH5_PROBLEMS: Problem[] = [
   {
     id: 'prob-ch5-3',
     chapterId: 'ch5',
+    sectionId: 'ch5-sec2',
+    angleTag: '配位掩蔽',
     title: '配位平衡中游离金属离子浓度与沉淀竞争判定',
     domain: 'engineering',
     difficulty: '压轴',
@@ -560,5 +572,232 @@ export const CH5_PROBLEMS: Problem[] = [
       }
     ],
     examSummary: '配位掩蔽核心思想：加入足够强的配体把游离金属离子压低到 J < K_sp°，就能阻止干扰离子沉淀！'
+  },
+  {
+    id: 'prob-ch5-4',
+    chapterId: 'ch5',
+    sectionId: 'ch5-sec1',
+    angleTag: '混合稀释判据',
+    title: '等体积混合稀释后溶度积规则 J 与分步沉淀临界判断',
+    domain: 'general',
+    difficulty: '进阶',
+    stem: '298 K 时，将 20.0 mL 2.0×10⁻⁵ mol·L⁻¹ 的 AgNO₃ 溶液与 20.0 mL 2.0×10⁻⁵ mol·L⁻¹ 的 NaCl 溶液等体积混合。已知 K_sp^⊖(AgCl) = 1.8×10⁻¹⁰，计算混合瞬间的离子积 J，并判断是否有 AgCl 沉淀析出？',
+    stemSegments: [
+      { text: '将 20.0 mL 2.0×10⁻⁵ mol·L⁻¹ AgNO₃ 与 20.0 mL 2.0×10⁻⁵ mol·L⁻¹ NaCl ' },
+      { text: '等体积混合', clueId: 'c1' },
+      { text: '。已知 ' },
+      { text: 'K_sp^⊖(AgCl) = 1.8×10⁻¹⁰', clueId: 'c2' },
+      { text: '，判断混合瞬间的离子积 J 及是否析出沉淀？' }
+    ],
+    clues: [
+      {
+        id: 'c1',
+        phrase: '等体积混合',
+        options: [
+          '总体积加倍为 40.0 mL，故两种离子瞬间初始浓度各自减半：c(Ag⁺) = 1.0×10⁻⁵，c(Cl⁻) = 1.0×10⁻⁵ mol·L⁻¹',
+          '直接用混合前浓度 2.0×10⁻⁵ 相乘得 J = 4.0×10⁻¹⁰',
+          '混合后两种离子相加变成 4.0×10⁻⁵'
+        ],
+        correctIndex: 0,
+        translation: '等体积稀释减半：c(Ag⁺)_混 = c(Cl⁻)_混 = 1.0×10⁻⁵ mol·L⁻¹',
+        explanation: '超级陷阱！若忘记等体积稀释减半，会算出 J = 4.0×10⁻¹⁰ > 1.8×10⁻¹⁰（错判为有沉淀）；减半后其实是 1.0×10⁻¹⁰ < 1.8×10⁻¹⁰（无沉淀）！'
+      },
+      {
+        id: 'c2',
+        phrase: 'K_sp^⊖(AgCl) = 1.8×10⁻¹⁰',
+        options: [
+          '比较 J = [Ag⁺][Cl⁻] = 1.0×10⁻¹⁰ 与 K_sp^⊖ = 1.8×10⁻¹⁰，J < K_sp^⊖ 故无沉淀析出',
+          'J > K_sp^⊖ 故有少量白色沉淀',
+          '恰好达到饱和平衡'
+        ],
+        correctIndex: 0,
+        translation: 'J = 1.0×10⁻¹⁰ < K_sp^⊖ ⟹ 未饱和，不产生沉淀',
+        explanation: '仅仅因为稀释效应，结论直接从“有沉淀”翻转为“无沉淀”！'
+      }
+    ],
+    formulaDecision: {
+      prompt: '两溶液混合瞬间判断是否生成沉淀，应使用哪条法则？',
+      correctFormulaId: 'ch5-precip-rule',
+      distractors: [
+        {
+          formulaId: 'ch5-ksp-s',
+          whyWrong: '溶液并不处于纯水溶解饱和状态，必须计算混合瞬间离子积 J 并对比 K_sp°。'
+        },
+        {
+          formulaId: 'ch5-common-ion',
+          whyWrong: '两溶液是分别提供构晶离子 Ag⁺ 和 Cl⁻，不是已有沉淀再加同离子。'
+        }
+      ],
+      decisionSummary: '先按总体积算出稀释后的 [Ag⁺] 与 [Cl⁻]，再求离子积 J 并对比 K_sp°。'
+    },
+    answerType: 'choice',
+    choices: [
+      'J = 1.0×10⁻¹⁰ < K_sp°，无 AgCl 沉淀析出',
+      'J = 4.0×10⁻¹⁰ > K_sp°，有 AgCl 沉淀析出',
+      'J = 1.0×10⁻⁵ > K_sp°，有大量沉淀析出',
+      'J = 1.8×10⁻¹⁰ = K_sp°，恰好饱和'
+    ],
+    correctChoiceIndex: 0,
+    solutionSteps: [
+      {
+        title: '先算混合稀释后的瞬间浓度再求 J',
+        description: '总体积变为 40.0 mL，各离子浓度减半为 1.0×10⁻⁵ mol·L⁻¹。',
+        calculationLatex: 'J = [\\text{Ag}^+][\\text{Cl}^-] = (1.0\\times 10^{-5})(1.0\\times 10^{-5}) = 1.0\\times 10^{-10} < 1.8\\times 10^{-10}\\;(\\text{无沉淀})',
+        formulaIds: ['ch5-precip-rule'],
+        clueIds: ['c1', 'c2']
+      }
+    ],
+    examSummary: '记住经典“2.0×10⁻⁵ 等体积陷阱”：很多考题故意把混合前乘积设在 K_sp° 略上方，一旦稀释减半乘积除以 4 就跌到 K_sp° 下方！'
+  },
+  {
+    id: 'prob-ch5-5',
+    chapterId: 'ch5',
+    sectionId: 'ch5-sec2',
+    angleTag: '沉淀转化',
+    title: '锅炉水垢 CaSO₄ 用碳酸钠转化为 CaCO₃ 的平衡常数计算',
+    domain: 'engineering',
+    difficulty: '基础',
+    stem: '工业除垢常利用反应 CaSO₄(s) + CO₃²⁻(aq) ⇌ CaCO₃(s) + SO₄²⁻(aq) 将难酸溶的硫酸钙转化为易酸溶的碳酸钙。已知 298 K 时 K_sp^⊖(CaSO₄) = 9.1×10⁻⁶，K_sp^⊖(CaCO₃) = 2.8×10⁻⁹，计算该沉淀转化反应的标准平衡常数 K^⊖。',
+    stemSegments: [
+      { text: '利用反应 ' },
+      { text: 'CaSO₄(s) + CO₃²⁻(aq) ⇌ CaCO₃(s) + SO₄²⁻(aq)', clueId: 'c1' },
+      { text: ' 除垢。已知 ' },
+      { text: 'K_sp^⊖(CaSO₄) = 9.1×10⁻⁶，K_sp^⊖(CaCO₃) = 2.8×10⁻⁹', clueId: 'c2' },
+      { text: '，计算平衡常数 K^⊖。' }
+    ],
+    clues: [
+      {
+        id: 'c1',
+        phrase: 'CaSO₄(s) + CO₃²⁻(aq) ⇌ CaCO₃(s) + SO₄²⁻(aq)',
+        options: [
+          'K^⊖ = [SO₄²⁻]/[CO₃²⁻]，上下同乘 [Ca²⁺] 化为 K_sp°(CaSO₄) / K_sp°(CaCO₃)',
+          'K^⊖ = K_sp°(CaCO₃) / K_sp°(CaSO₄)',
+          'K^⊖ = K_sp°(CaSO₄) × K_sp°(CaCO₃)'
+        ],
+        correctIndex: 0,
+        translation: '原沉淀（被溶解的 CaSO₄）在分子，新沉淀（生成的 CaCO₃）在分母',
+        explanation: '不靠死记硬背，把 [SO₄²⁻]/[CO₃²⁻] 分子分母同乘 [Ca²⁺] 立马看清谁在分子谁在分母！'
+      },
+      {
+        id: 'c2',
+        phrase: 'K_sp^⊖(CaSO₄) = 9.1×10⁻⁶，K_sp^⊖(CaCO₃) = 2.8×10⁻⁹',
+        options: [
+          '二者均为 AB 型，直接相除得 K^⊖ = 3250（转化方向大有利）',
+          '需要分别开平方后再相除',
+          '因为 K^⊖ < 10⁵，反应完全不能进行'
+        ],
+        correctIndex: 0,
+        translation: 'K^⊖ = 9.1×10⁻⁶ / 2.8×10⁻⁹ = 3.25×10³',
+        explanation: '当 K^⊖ ≈ 3250 时，只要维持足量饱和 Na₂CO₃ 溶液（使 [CO₃²⁻] 足够大），就可将水垢彻底转化为 CaCO₃，随后用稀盐酸溶解！'
+      }
+    ],
+    formulaDecision: {
+      prompt: '求一种难溶盐转化为另一种难溶盐的平衡常数 K^⊖，应选？',
+      correctFormulaId: 'ch5-precip-conv',
+      distractors: [
+        {
+          formulaId: 'ch5-coupled-eq',
+          whyWrong: '这里不涉及配位或酸溶，而是沉淀与沉淀之间的转化。'
+        },
+        {
+          formulaId: 'ch5-ksp-s',
+          whyWrong: '单独的 K_sp° 只描述纯水溶解，不直接给出转化常数。'
+        }
+      ],
+      decisionSummary: '使用沉淀转化平衡常数公式 K^⊖ = K_sp°(原沉淀) / K_sp°(新沉淀)。'
+    },
+    answerType: 'numeric',
+    numericAnswer: 3250,
+    numericTolerance: 50,
+    answerUnit: '（无量纲）',
+    solutionSteps: [
+      {
+        title: '推导并计算沉淀转化平衡常数 K^⊖',
+        description: '分子分母同乘 [Ca²⁺]，得到 K_sp°(CaSO₄) 与 K_sp°(CaCO₃) 之比。',
+        calculationLatex: 'K^\\ominus = \\frac{[\\text{SO}_4^{2-}]}{[\\text{CO}_3^{2-}]} = \\frac{K_{sp}^\\ominus(\\text{CaSO}_4)}{K_{sp}^\\ominus(\\text{CaCO}_3)} = \\frac{9.1\\times 10^{-6}}{2.8\\times 10^{-9}} = 3.25\\times 10^3',
+        formulaIds: ['ch5-precip-conv'],
+        clueIds: ['c1', 'c2']
+      }
+    ],
+    examSummary: '直观检验：溶解度大的沉淀（CaSO₄）自发转化为溶解度更小的沉淀（CaCO₃），因此平衡常数一定 > 1！'
+  },
+  {
+    id: 'prob-ch5-6',
+    chapterId: 'ch5',
+    sectionId: 'ch5-sec2',
+    angleTag: '多重平衡耦合',
+    title: '氨水溶解 AgCl 沉淀的多重平衡耦合定量计算',
+    domain: 'general',
+    difficulty: '压轴',
+    stem: '298 K 时，K_sp^⊖(AgCl) = 1.8×10⁻¹⁰，[Ag(NH₃)₂]⁺ 的 K_f^⊖ = 1.1×10⁷。求反应 AgCl(s) + 2NH₃(aq) ⇌ [Ag(NH₃)₂]⁺ + Cl⁻ 的总平衡常数 K_总^⊖，并计算 1.0 L 1.00 mol·L⁻¹ 氨水最多能溶解多少摩尔 AgCl(s)？',
+    stemSegments: [
+      { text: '反应 ' },
+      { text: 'AgCl(s) + 2NH₃(aq) ⇌ [Ag(NH₃)₂]⁺ + Cl⁻', clueId: 'c1' },
+      { text: ' 中，求 K_总^⊖ 及 ' },
+      { text: '1.0 L 1.00 mol·L⁻¹ 氨水', clueId: 'c2' },
+      { text: ' 最多能溶解多少 mol AgCl(s)？' }
+    ],
+    clues: [
+      {
+        id: 'c1',
+        phrase: 'AgCl(s) + 2NH₃(aq) ⇌ [Ag(NH₃)₂]⁺ + Cl⁻',
+        options: [
+          '由沉淀溶解与配位生成两步相加，K_总^⊖ = K_sp°(AgCl) · K_f° = 1.8×10⁻¹⁰ × 1.1×10⁷ = 1.98×10⁻³',
+          'K_总^⊖ = K_sp° / K_f°',
+          '需要把 K_f° 平方'
+        ],
+        correctIndex: 0,
+        translation: 'K_总^⊖ = 1.98×10⁻³ = [Ag(NH₃)₂⁺][Cl⁻] / [NH₃]²',
+        explanation: '两步平衡系数恰好为 1:1 相加，直接把两个平衡常数相乘即可！'
+      },
+      {
+        id: 'c2',
+        phrase: '1.0 L 1.00 mol·L⁻¹ 氨水',
+        options: [
+          '设溶解 s mol AgCl，消耗 2s mol NH₃，平衡 [NH₃] = 1.00 - 2s，故 s² / (1.00 - 2s)² = 1.98×10⁻³',
+          '平衡 [NH₃] = 1.00 - s（漏乘系数 2！）',
+          '直接用 [NH₃] = 1.00 忽略消耗'
+        ],
+        correctIndex: 0,
+        translation: '两边直接开平方：s / (1.00 - 2s) = √(1.98×10⁻³) = 0.0445',
+        explanation: '注意两个关键：1 mol AgCl 消耗 2 mol NH₃（别漏掉 2s！）；而且两侧都是平方，直接开方变成一次方程秒解！'
+      }
+    ],
+    formulaDecision: {
+      prompt: '计算难溶盐在配位剂氨水中的总溶解量，应使用？',
+      correctFormulaId: 'ch5-coupled-eq',
+      distractors: [
+        {
+          formulaId: 'ch5-common-ion',
+          whyWrong: 'NH₃ 是通过配位反应溶解 AgCl，而不是同离子抑制。'
+        },
+        {
+          formulaId: 'ch5-precip-conv',
+          whyWrong: '未生成新的固体沉淀。'
+        }
+      ],
+      decisionSummary: '联立 K_总° = K_sp° · K_f°，写出含 1.00 - 2s 的耦合平衡方程并直接开方求解。'
+    },
+    answerType: 'numeric',
+    numericAnswer: 0.0409,
+    numericTolerance: 0.002,
+    answerUnit: 'mol',
+    solutionSteps: [
+      {
+        title: '求总反应平衡常数 K_总^⊖',
+        description: '将沉淀溶解平衡与配离子稳定常数直接相乘。',
+        calculationLatex: 'K_{\\text{总}}^\\ominus = K_{sp}^\\ominus \\cdot K_f^\\ominus = 1.8\\times 10^{-10} \\times 1.1\\times 10^7 = 1.98\\times 10^{-3}',
+        formulaIds: ['ch5-coupled-eq', 'ch5-ksp-s', 'ch5-kf'],
+        clueIds: ['c1']
+      },
+      {
+        title: '列平衡方程开平方求解 s',
+        description: '设 1.0 L 中溶解 s mol AgCl，[NH₃] = 1.00 - 2s，[Ag(NH₃)₂⁺] = [Cl⁻] = s。',
+        calculationLatex: '\\frac{s^2}{(1.00 - 2s)^2} = 1.98\\times 10^{-3} \\implies \\frac{s}{1.00 - 2s} = 0.0445 \\implies s = \\frac{0.0445}{1 + 2\\times 0.0445} \\approx 0.0409\\,\\text{mol}',
+        formulaIds: ['ch5-coupled-eq'],
+        clueIds: ['c2']
+      }
+    ],
+    examSummary: '遇到分母和分子都是二次方（如 AgCl 溶于氨水），永远先两边同时开平方，瞬间避开解一元二次方程！'
   }
 ];

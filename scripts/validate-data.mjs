@@ -84,6 +84,11 @@ for (const f of FORMULAS) {
   }
   seenFormulaIds.add(f.id);
   checkLatex(f.latex, `formula.${f.id}.latex`, true);
+  if (!f.mapLatex) {
+    errors.push(`[Missing mapLatex] formula.${f.id}`);
+  } else {
+    checkLatex(f.mapLatex, `formula.${f.id}.mapLatex`, false);
+  }
   checkRichText(f.summary, `formula.${f.id}.summary`);
   checkRichText(f.examTips, `formula.${f.id}.examTips`);
   f.conditions.forEach((c, i) => checkRichText(c, `formula.${f.id}.conditions[${i}]`));
@@ -108,6 +113,10 @@ for (const ch of CHAPTERS) {
   if (chProblems.length === 0) errors.push(`[Empty Chapter Problems] ${ch.id}`);
 
   for (const sec of ch.sections) {
+    const secProblems = PROBLEMS.filter((p) => p.sectionId === sec.id);
+    if (secProblems.length < 2) {
+      errors.push(`[Insufficient Section Problems] ${sec.id} has ${secProblems.length} (< 2)`);
+    }
     sec.formulaIds.forEach((fid) => checkFormulaId(fid, `chapter.${ch.id}.section.${sec.id}`));
     sec.keyPoints.forEach((kp, i) => checkRichText(kp, `section.${sec.id}.keyPoints[${i}]`));
     for (const ex of sec.examples) {
@@ -131,7 +140,20 @@ for (const ch of CHAPTERS) {
 }
 
 // 3. Validate Problems
+const sectionToChapter = new Map();
+for (const ch of CHAPTERS) {
+  for (const sec of ch.sections) {
+    sectionToChapter.set(sec.id, ch.id);
+  }
+}
+
 for (const p of PROBLEMS) {
+  if (!p.sectionId || sectionToChapter.get(p.sectionId) !== p.chapterId) {
+    errors.push(`[Invalid Problem sectionId] problem.${p.id} has sectionId="${p.sectionId}" (chapter="${p.chapterId}")`);
+  }
+  if (!p.angleTag) {
+    errors.push(`[Missing angleTag] problem.${p.id}`);
+  }
   checkRichText(p.stem, `problem.${p.id}.stem`);
   checkRichText(p.examSummary, `problem.${p.id}.examSummary`);
   const clueIds = new Set(p.clues.map((c) => c.id));

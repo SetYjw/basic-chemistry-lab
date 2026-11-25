@@ -53,9 +53,9 @@ export const ChapterMap: React.FC<ChapterMapProps> = ({ chapterId, formulas }) =
 
   // Compute SVG layout positions across 4 tiers
   const layout = useMemo(() => {
-    const colWidth = 230;
-    const colGap = 44;
-    const rowHeight = 112;
+    const colWidth = 238;
+    const colGap = 42;
+    const rowHeight = 120;
     const padX = 18;
     const padY = 44;
 
@@ -67,7 +67,7 @@ export const ChapterMap: React.FC<ChapterMapProps> = ({ chapterId, formulas }) =
 
     const maxRows = Math.max(1, ...Array.from(byTier.values()).map((arr) => arr.length));
     const width = padX * 2 + TIERS.length * colWidth + (TIERS.length - 1) * colGap;
-    const height = padY + maxRows * rowHeight + 20;
+    const height = padY + maxRows * rowHeight + 24;
 
     const coords: Record<string, { x: number; y: number; w: number; h: number }> = {};
 
@@ -83,7 +83,7 @@ export const ChapterMap: React.FC<ChapterMapProps> = ({ chapterId, formulas }) =
           x,
           y: startY + rowIdx * rowHeight,
           w: colWidth,
-          h: 92
+          h: 100
         };
       });
     });
@@ -241,8 +241,8 @@ export const ChapterMap: React.FC<ChapterMapProps> = ({ chapterId, formulas }) =
                 <div className="text-xs font-semibold text-slate-100 truncate">
                   {f.shortName}
                 </div>
-                <div className="text-[11px] text-sky-200/90 truncate overflow-hidden">
-                  <MathBlock latex={f.latex.split(',')[0].split(';')[0]} />
+                <div className="text-[11px] text-sky-200/95 overflow-x-hidden whitespace-nowrap">
+                  <MathBlock latex={f.mapLatex || f.latex} />
                 </div>
               </button>
             );
@@ -274,7 +274,9 @@ export const ChapterMap: React.FC<ChapterMapProps> = ({ chapterId, formulas }) =
                       <div className="text-xs font-semibold text-slate-100">
                         {f.code} {f.shortName}
                       </div>
-                      <div className="text-xs text-slate-400 truncate mt-0.5">{f.summary}</div>
+                      <div className="text-[11px] text-sky-200/90 mt-1 overflow-x-auto">
+                        <MathBlock latex={f.mapLatex || f.latex} />
+                      </div>
                     </div>
                     <ArrowRight className="h-4 w-4 text-sky-400 shrink-0 ml-2" />
                   </button>

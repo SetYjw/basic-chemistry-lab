@@ -22,6 +22,7 @@ interface LearnViewProps {
   chapter: Chapter;
   pulsingFormulaId: string | null;
   onStartChapterPractice: () => void;
+  onStartSectionPractice: (sectionId: string) => void;
 }
 
 const ExampleCard: React.FC<{ example: WorkedExample }> = ({ example }) => {
@@ -130,7 +131,8 @@ const ExampleCard: React.FC<{ example: WorkedExample }> = ({ example }) => {
 export const LearnView: React.FC<LearnViewProps> = ({
   chapter,
   pulsingFormulaId,
-  onStartChapterPractice
+  onStartChapterPractice,
+  onStartSectionPractice
 }) => {
   const { openFormula } = useFormulaDrawer();
   const { progress, toggleSectionComplete, toggleBookmarkFormula } = useProgress();
@@ -203,27 +205,37 @@ export const LearnView: React.FC<LearnViewProps> = ({
                   <h2 className="text-lg sm:text-xl font-bold text-slate-100">{section.title}</h2>
                   <p className="mt-1 text-xs sm:text-sm text-slate-400">{section.subtitle}</p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => toggleSectionComplete(section.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-                    isDone
-                      ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300'
-                      : 'border-slate-700 bg-slate-800/70 text-slate-300 hover:border-slate-500'
-                  }`}
-                >
-                  {isDone ? (
-                    <>
-                      <CheckCircle2 className="h-4 w-4" />
-                      <span>本节已掌握</span>
-                    </>
-                  ) : (
-                    <>
-                      <Circle className="h-4 w-4" />
-                      <span>标记已掌握</span>
-                    </>
-                  )}
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onStartSectionPractice(section.id)}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-sky-400/40 bg-sky-500/12 px-3 py-1.5 text-xs font-medium text-sky-200 hover:bg-sky-500/22 transition-colors cursor-pointer"
+                  >
+                    <Target className="h-3.5 w-3.5 text-sky-400" />
+                    <span>练本节多角度题</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => toggleSectionComplete(section.id)}
+                    className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                      isDone
+                        ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300'
+                        : 'border-slate-700 bg-slate-800/70 text-slate-300 hover:border-slate-500'
+                    }`}
+                  >
+                    {isDone ? (
+                      <>
+                        <CheckCircle2 className="h-4 w-4" />
+                        <span>本节已掌握</span>
+                      </>
+                    ) : (
+                      <>
+                        <Circle className="h-4 w-4" />
+                        <span>标记已掌握</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
 
               {/* Key Points */}

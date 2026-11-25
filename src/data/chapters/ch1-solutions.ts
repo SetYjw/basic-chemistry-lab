@@ -11,6 +11,7 @@ export const CH1_FORMULAS: Formula[] = [
     tier: 1,
     tierLabel: '基本定义',
     latex: 'b_B = \\frac{n_B}{m_A} = \\frac{1000\\,c_B}{1000\\,\\rho - c_B M_B}',
+    mapLatex: 'b_B = \\frac{n_B}{m_A}',
     summary: '单位质量溶剂中所含溶质 B 的物质的量；不随温度变化，是沸点升高、凝固点降低公式的唯一指定浓度。',
     conditions: [
       '分母必须是“纯溶剂质量 m_A（单位 kg）”，不是溶液总质量',
@@ -62,6 +63,7 @@ export const CH1_FORMULAS: Formula[] = [
     tier: 1,
     tierLabel: '基本定义',
     latex: 'x_B = \\frac{n_B}{n_A + n_B} \\approx \\frac{n_B}{n_A} = b_B M_A\\;(\\text{当 } n_B \\ll n_A)',
+    mapLatex: 'x_B \\approx b_B M_A',
     summary: '拉乌尔定律与依数性推导的桥梁：在极稀溶液中，溶质摩尔分数 x_B 与质量摩尔浓度 b_B 成正比。',
     conditions: [
       '精确定义适用于任意浓度混合物',
@@ -105,6 +107,7 @@ export const CH1_FORMULAS: Formula[] = [
     tier: 2,
     tierLabel: '核心定律',
     latex: 'p = p^* x_A,\\quad \\Delta p = p^* - p = p^* x_B',
+    mapLatex: '\\Delta p = p^* x_B',
     summary: '难挥发非电解质稀溶液的蒸气压下降值正比于溶质的摩尔分数，与溶质本性无关。',
     conditions: [
       '溶质必须是“难挥发”物质（不贡献气相分压）',
@@ -150,6 +153,7 @@ export const CH1_FORMULAS: Formula[] = [
     tier: 3,
     tierLabel: '推导变体',
     latex: '\\Delta T_b = T_b - T_b^* = K_b\\, b_B',
+    mapLatex: '\\Delta T_b = K_b\\,b_B',
     summary: '由于蒸气压下降，稀溶液需要加热到更高温度才能使蒸气压达到外压，沸点升高值正比于 b_B。',
     conditions: [
       '难挥发非电解质稀溶液（电解质需改用 ΔT_b = i K_b b_B）',
@@ -197,6 +201,7 @@ export const CH1_FORMULAS: Formula[] = [
     tier: 3,
     tierLabel: '推导变体',
     latex: '\\Delta T_f = T_f^* - T_f = K_f\\, b_B \\implies M_B = \\frac{1000\\, K_f\\, m_B}{\\Delta T_f\\, m_A}',
+    mapLatex: '\\Delta T_f = K_f\\,b_B',
     summary: '溶液凝固点低于纯溶剂凝固点；实验室和考题中测定高分子/未知物摩尔质量 M_B 的最高频公式。',
     conditions: [
       '难挥发稀溶液，且凝固时只能析出纯溶剂固态晶体（不形成固溶体）',
@@ -243,6 +248,7 @@ export const CH1_FORMULAS: Formula[] = [
     tier: 2,
     tierLabel: '核心定律',
     latex: '\\Pi = c_B R T = \\frac{n_B}{V} R T',
+    mapLatex: '\\Pi = c_B R T',
     summary: '稀溶液渗透压与溶质物质的量浓度 c_B 及热力学温度 T 成正比，用于测定生物大分子摩尔质量与医学等渗计算。',
     conditions: [
       '稀溶液，半透膜仅允许溶剂分子通过而不允许溶质通过',
@@ -288,6 +294,7 @@ export const CH1_FORMULAS: Formula[] = [
     tier: 4,
     tierLabel: '近似速算',
     latex: '\\Delta T_f = i K_f b_B,\\quad \\Pi = i c_B R T = c_{\\text{os}} R T,\\quad i = 1 + (\\nu - 1)\\alpha',
+    mapLatex: '\\Pi = i c_B R T = c_{\\text{os}} R T',
     summary: '强/弱电解质在水中解离产生更多粒子，所有依数性公式均需乘以范特霍夫因子 i；医学上常用渗透浓度 c_os 判定等渗。',
     conditions: [
       '强电解质极稀溶液可近似取 i ≈ ν（如 NaCl: ν=2, CaCl₂: ν=3, Na₂SO₄: ν=3）',
@@ -450,6 +457,8 @@ export const CH1_PROBLEMS: Problem[] = [
   {
     id: 'prob-ch1-1',
     chapterId: 'ch1',
+    sectionId: 'ch1-sec2',
+    angleTag: '对比排序',
     title: '凝固点高低排序与电解质效应',
     domain: 'general',
     difficulty: '基础',
@@ -526,6 +535,8 @@ export const CH1_PROBLEMS: Problem[] = [
   {
     id: 'prob-ch1-2',
     chapterId: 'ch1',
+    sectionId: 'ch1-sec3',
+    angleTag: '临床换算',
     title: '医用甘露醇注射液渗透压与等渗倍率计算',
     domain: 'medical',
     difficulty: '进阶',
@@ -617,6 +628,8 @@ export const CH1_PROBLEMS: Problem[] = [
   {
     id: 'prob-ch1-3',
     chapterId: 'ch1',
+    sectionId: 'ch1-sec2',
+    angleTag: '概念陷阱',
     title: '非稀溶液体积浓度与蒸气压计算陷阱',
     domain: 'engineering',
     difficulty: '进阶',
@@ -704,5 +717,375 @@ export const CH1_PROBLEMS: Problem[] = [
       }
     ],
     examSummary: '做拉乌尔定律题末尾必检查一步：问的是“溶液蒸气压 p”还是“蒸气压下降 Δp”？'
+  },
+  {
+    id: 'prob-ch1-4',
+    chapterId: 'ch1',
+    sectionId: 'ch1-sec1',
+    angleTag: '正向换算',
+    title: '由物质的量浓度 c 与密度 ρ 严格换算质量摩尔浓度 b',
+    domain: 'engineering',
+    difficulty: '基础',
+    stem: '某葡萄糖（C₆H₁₂O₆，M = 180.0 g·mol⁻¹）水溶液的物质的量浓度为 c = 0.578 mol·L⁻¹，测得其密度 ρ = 1.040 g·cm⁻³。计算该溶液的质量摩尔浓度 b（mol·kg⁻¹）。',
+    stemSegments: [
+      { text: '某葡萄糖（M = 180.0 g·mol⁻¹）水溶液的' },
+      { text: '物质的量浓度 c = 0.578 mol·L⁻¹', clueId: 'c1' },
+      { text: '，测得其' },
+      { text: '密度 ρ = 1.040 g·cm⁻³', clueId: 'c2' },
+      { text: '。计算该溶液的质量摩尔浓度 b（mol·kg⁻¹）。' }
+    ],
+    clues: [
+      {
+        id: 'c1',
+        phrase: '物质的量浓度 c = 0.578 mol·L⁻¹',
+        options: [
+          '取 1 L 溶液含溶质 0.578 mol，溶质质量为 0.578 × 180.0 = 104.04 g',
+          '因为是水溶液，直接近似认为 b = c = 0.578 mol·kg⁻¹',
+          '1 L 溶液纯水质量就是 1000 g'
+        ],
+        correctIndex: 0,
+        translation: 'n_B = 0.578 mol，m_B = 104.04 g，不能简单用 b ≈ c 近似',
+        explanation: '题目给了精确密度 1.040 g·cm⁻³ 且溶质质量占比超过 10%，若偷懒取 b ≈ c 会产生近 7% 的误差！'
+      },
+      {
+        id: 'c2',
+        phrase: '密度 ρ = 1.040 g·cm⁻³',
+        options: [
+          '1 L 溶液总质量为 1040 g，纯溶剂水质量 m_A = (1040 - 104.04) / 1000 = 0.9360 kg',
+          '直接用 0.578 / 1.040 求 b',
+          '纯水质量等于 1040 g'
+        ],
+        correctIndex: 0,
+        translation: 'm_A = (1000ρ - c_B M_B)/1000 = 0.9360 kg',
+        explanation: '核心是扣除溶质自身质量后，再把克化为千克作分母！'
+      }
+    ],
+    formulaDecision: {
+      prompt: '已知 c_B、ρ 和溶质摩尔质量 M_B，严格求 b_B 应选？',
+      correctFormulaId: 'ch1-molality',
+      distractors: [
+        {
+          formulaId: 'ch1-mole-fraction',
+          whyWrong: '摩尔分数近似式是从 b_B 推 x_B，不能直接由 c_B 和 ρ 求出 b_B。'
+        },
+        {
+          formulaId: 'ch1-osmotic',
+          whyWrong: '渗透压公式使用的是 c_B，不涉及质量摩尔浓度换算。'
+        }
+      ],
+      decisionSummary: '代入严格换算公式 b_B = 1000 c_B / (1000 ρ - c_B M_B)。'
+    },
+    answerType: 'numeric',
+    numericAnswer: 0.618,
+    numericTolerance: 0.015,
+    answerUnit: 'mol·kg⁻¹',
+    solutionSteps: [
+      {
+        title: '代入质量摩尔浓度严格换算公式',
+        description: '取 1 L 溶液，总质量 1040 g，扣除溶质 0.578 × 180.0 = 104.04 g 得纯水 935.96 g (0.9360 kg)。',
+        calculationLatex: 'b_B = \\frac{1000\\times 0.578}{1000\\times 1.040 - 0.578\\times 180.0} = \\frac{578}{935.96} \\approx 0.618\\,\\text{mol}\\cdot\\text{kg}^{-1}',
+        formulaIds: ['ch1-molality'],
+        clueIds: ['c1', 'c2']
+      }
+    ],
+    examSummary: '只要题干给了溶液密度 ρ，就在暗示你“不能近似 b ≈ c”，必须用 1000ρ - c·M 扣掉溶质质量！'
+  },
+  {
+    id: 'prob-ch1-5',
+    chapterId: 'ch1',
+    sectionId: 'ch1-sec1',
+    angleTag: '概念辨析',
+    title: '极稀溶液 x_B ≈ b_B M_A 的溶剂单位陷阱',
+    domain: 'general',
+    difficulty: '基础',
+    stem: '已知某极稀尿素水溶液的质量摩尔浓度为 b_B = 0.200 mol·kg⁻¹，水的摩尔质量按 18.02 g·mol⁻¹ 计。利用稀溶液近似关系估算该溶液中尿素的摩尔分数 x_B。',
+    stemSegments: [
+      { text: '已知某极稀尿素水溶液的' },
+      { text: 'b_B = 0.200 mol·kg⁻¹', clueId: 'c1' },
+      { text: '，' },
+      { text: '水的摩尔质量按 18.02 g·mol⁻¹ 计', clueId: 'c2' },
+      { text: '。利用稀溶液近似关系估算该溶液中尿素的摩尔分数 x_B。' }
+    ],
+    clues: [
+      {
+        id: 'c1',
+        phrase: 'b_B = 0.200 mol·kg⁻¹',
+        options: [
+          '表示 1 kg 纯水中含 0.200 mol 尿素，属于极稀溶液（n_B ≪ n_A）',
+          '表示 1 L 溶液中含 0.200 mol 尿素',
+          '需要知道尿素摩尔质量 60 g·mol⁻¹ 才能算 x_B'
+        ],
+        correctIndex: 0,
+        translation: '1 kg 水中含 0.200 mol 溶质，只需再求 1 kg 水的物质的量即可',
+        explanation: '既然已知 b_B，无需尿素自身摩尔质量也能立刻求摩尔分数！'
+      },
+      {
+        id: 'c2',
+        phrase: '水的摩尔质量按 18.02 g·mol⁻¹ 计',
+        options: [
+          '代入 x_B ≈ b_B M_A 时，M_A 必须化为 0.01802 kg·mol⁻¹（不是 18.02！）',
+          '直接用 0.200 × 18.02 = 3.60',
+          '直接用 0.200 / 18.02 = 0.0111'
+        ],
+        correctIndex: 0,
+        translation: 'M_A = 0.01802 kg·mol⁻¹，故 x_B ≈ 0.200 × 0.01802 = 0.00360',
+        explanation: '如果错把 18.02 代进去会算出摩尔分数大于 1（3.60），一眼就能看出单位错了 1000 倍！'
+      }
+    ],
+    formulaDecision: {
+      prompt: '已知极稀溶液的质量摩尔浓度 b_B，快速估算溶质摩尔分数 x_B 应选？',
+      correctFormulaId: 'ch1-mole-fraction',
+      distractors: [
+        {
+          formulaId: 'ch1-molality',
+          whyWrong: 'ch1-molality 用于 c 与 b 换算，不输出摩尔分数 x_B。'
+        },
+        {
+          formulaId: 'ch1-raoult',
+          whyWrong: '未涉及蒸气压变化，只是浓度表示互转。'
+        }
+      ],
+      decisionSummary: '使用稀溶液近似式 x_B ≈ b_B M_A，并把溶剂摩尔质量 M_A 统一为 kg·mol⁻¹。'
+    },
+    answerType: 'choice',
+    choices: ['0.00360', '0.0111', '0.360', '3.60'],
+    correctChoiceIndex: 0,
+    solutionSteps: [
+      {
+        title: '统一单位并套用稀溶液近似式',
+        description: '因 b_B 单位为 mol·kg⁻¹，M_A 必须用 0.01802 kg·mol⁻¹ 才能消去 kg 与 mol。',
+        calculationLatex: 'x_B \\approx b_B M_A = 0.200\\,\\text{mol}\\cdot\\text{kg}^{-1} \\times 0.01802\\,\\text{kg}\\cdot\\text{mol}^{-1} = 0.00360',
+        formulaIds: ['ch1-mole-fraction'],
+        clueIds: ['c1', 'c2']
+      }
+    ],
+    examSummary: '摩尔分数永远在 0 到 1 之间！考场算出 x_B > 1 百分之百是忘记把溶剂的 g·mol⁻¹ 除以 1000！'
+  },
+  {
+    id: 'prob-ch1-6',
+    chapterId: 'ch1',
+    sectionId: 'ch1-sec2',
+    angleTag: '逆向反求',
+    title: '沸点升高法反求未知非电解质摩尔质量',
+    domain: 'engineering',
+    difficulty: '基础',
+    stem: '将 2.40 g 某难挥发非电解质有机物溶于 100.0 g 四氯化碳（CCl₄）中，测得溶液沸点比纯 CCl₄ 升高了 0.604 °C。已知 CCl₄ 的 K_b = 5.03 K·kg·mol⁻¹，求该有机物的摩尔质量 M_B（g·mol⁻¹）。',
+    stemSegments: [
+      { text: '将 ' },
+      { text: '2.40 g 某难挥发非电解质有机物溶于 100.0 g CCl₄ 中', clueId: 'c1' },
+      { text: '，测得' },
+      { text: '溶液沸点比纯 CCl₄ 升高了 0.604 °C', clueId: 'c2' },
+      { text: '。已知 K_b = 5.03 K·kg·mol⁻¹，求 M_B（g·mol⁻¹）。' }
+    ],
+    clues: [
+      {
+        id: 'c1',
+        phrase: '2.40 g 某难挥发非电解质有机物溶于 100.0 g CCl₄ 中',
+        options: [
+          'i = 1；溶质 m_B = 2.40 g，纯溶剂 m_A = 100.0 g = 0.1000 kg',
+          '非水溶剂 CCl₄ 不能用沸点升高公式',
+          'm_A 取溶液总质量 102.4 g'
+        ],
+        correctIndex: 0,
+        translation: 'i = 1，m_B = 2.40 g，m_A = 0.1000 kg',
+        explanation: '拉乌尔定律与沸点升高通式适用于任何稀溶液溶剂，只是 K_b 换为 CCl₄ 的常数 5.03。'
+      },
+      {
+        id: 'c2',
+        phrase: '溶液沸点比纯 CCl₄ 升高了 0.604 °C',
+        options: [
+          '题干直接给出了温差 ΔT_b = 0.604 K（不需再加 273.15！）',
+          '须化为 ΔT_b = 0.604 + 273.15 = 273.75 K',
+          '这是溶液最终沸点 T_b'
+        ],
+        correctIndex: 0,
+        translation: 'ΔT_b = 0.604 K',
+        explanation: '超级常见低级失误：把温差 ΔT_b（升高了 0.604 °C）再加 273.15！只有单个温度 T 才加 273.15，温差 ΔT 摄氏与开尔文完全相等！'
+      }
+    ],
+    formulaDecision: {
+      prompt: '已知沸点升高值 ΔT_b 与溶剂 K_b 反推溶质摩尔质量，应选？',
+      correctFormulaId: 'ch1-boiling',
+      distractors: [
+        {
+          formulaId: 'ch1-freezing',
+          whyWrong: '题目测的是沸点升高 ΔT_b 与 K_b，不是凝固点降低。'
+        },
+        {
+          formulaId: 'ch1-osmotic',
+          whyWrong: '未涉及半透膜渗透压。'
+        }
+      ],
+      decisionSummary: '由 ΔT_b = K_b b_B 先求质量摩尔浓度 b_B，再由 n_B = b_B m_A(kg) 反求 M_B = m_B / n_B。'
+    },
+    answerType: 'numeric',
+    numericAnswer: 200,
+    numericTolerance: 3,
+    answerUnit: 'g·mol⁻¹',
+    solutionSteps: [
+      {
+        title: '由沸点升高值求解 b_B',
+        description: '非电解质 i=1，且温差 ΔT_b = 0.604 K。',
+        calculationLatex: 'b_B = \\frac{\\Delta T_b}{K_b} = \\frac{0.604}{5.03} = 0.1201\\,\\text{mol}\\cdot\\text{kg}^{-1}',
+        formulaIds: ['ch1-boiling'],
+        clueIds: ['c2']
+      },
+      {
+        title: '换算溶剂质量为 kg 并求 M_B',
+        description: 'm_A = 0.1000 kg，溶质物质的量 n_B = b_B · m_A，进而求得 M_B。',
+        calculationLatex: 'n_B = 0.1201 \\times 0.1000 = 0.01201\\,\\text{mol} \\implies M_B = \\frac{2.40}{0.01201} \\approx 200\\,\\text{g}\\cdot\\text{mol}^{-1}',
+        formulaIds: ['ch1-molality', 'ch1-boiling'],
+        clueIds: ['c1']
+      }
+    ],
+    examSummary: '记住铁律：温差 ΔT（“升高了/降低了 X °C”）永远不加 273.15！'
+  },
+  {
+    id: 'prob-ch1-7',
+    chapterId: 'ch1',
+    sectionId: 'ch1-sec3',
+    angleTag: '医学应用',
+    title: '混合输液渗透浓度叠加与高/低/等渗临床判定',
+    domain: 'medical',
+    difficulty: '基础',
+    stem: '某实验配制了一杯混合溶液，每升含 NaCl（M = 58.5 g·mol⁻¹）5.85 g 与无水葡萄糖（M = 180 g·mol⁻¹）36.0 g。按强电解质完全解离估算其总渗透浓度 c_os（mOsm·L⁻¹），并判断将其注入人体血液后红细胞会出现什么现象？（人体血浆等渗范围为 280～320 mOsm·L⁻¹）',
+    stemSegments: [
+      { text: '每升溶液含 ' },
+      { text: 'NaCl（M = 58.5 g·mol⁻¹）5.85 g', clueId: 'c1' },
+      { text: ' 与 ' },
+      { text: '无水葡萄糖（M = 180 g·mol⁻¹）36.0 g', clueId: 'c2' },
+      { text: '。判断其总渗透浓度及对红细胞的影响。' }
+    ],
+    clues: [
+      {
+        id: 'c1',
+        phrase: 'NaCl（M = 58.5 g·mol⁻¹）5.85 g',
+        options: [
+          'c(NaCl) = 0.100 mol·L⁻¹ = 100 mmol·L⁻¹，因 NaCl 解离 i ≈ 2，贡献 c_os = 200 mOsm·L⁻¹',
+          '直接取 100 mOsm·L⁻¹，不乘 2',
+          '把 5.85 g 直接当作 5.85 mOsm·L⁻¹'
+        ],
+        correctIndex: 0,
+        translation: 'c_os(NaCl) = 2 × 100 = 200 mOsm·L⁻¹',
+        explanation: '1 mol NaCl 解离出 1 mol Na⁺ 和 1 mol Cl⁻，故渗透浓度等于体积摩尔浓度的 2 倍。'
+      },
+      {
+        id: 'c2',
+        phrase: '无水葡萄糖（M = 180 g·mol⁻¹）36.0 g',
+        options: [
+          '非电解质 i = 1，c(Glu) = 36.0/180 = 0.200 mol·L⁻¹ = 200 mOsm·L⁻¹，累加得总 c_os = 400 mOsm·L⁻¹',
+          '与 NaCl 分开看，各自都不超过 320，所以总溶液为低渗',
+          '葡萄糖也会解离成 2 个粒子'
+        ],
+        correctIndex: 0,
+        translation: 'c_os(Glu) = 200 mOsm·L⁻¹，总 c_os = 200 + 200 = 400 mOsm·L⁻¹ > 320（高渗）',
+        explanation: '依数性只看总粒子数，混合溶液必须把各组分的渗透浓度相加！400 > 320 为高渗溶液，红细胞会因渗透失水而皱缩。'
+      }
+    ],
+    formulaDecision: {
+      prompt: '判定含电解质与非电解质的临床混合输液等渗性，应使用？',
+      correctFormulaId: 'ch1-electrolyte-i',
+      distractors: [
+        {
+          formulaId: 'ch1-osmotic',
+          whyWrong: 'Π = cRT 未考虑强电解质 NaCl 的解离修正因子 i=2 及渗透浓度叠加判据。'
+        },
+        {
+          formulaId: 'ch1-raoult',
+          whyWrong: '医学等渗判定直接看渗透浓度 c_os（mOsm·L⁻¹），不走拉乌尔定律。'
+        }
+      ],
+      decisionSummary: '分别计算各组分的 i·c（mmol·L⁻¹）并累加，对照血浆正常值 280～320 mOsm·L⁻¹ 判定。'
+    },
+    answerType: 'choice',
+    choices: [
+      '400 mOsm·L⁻¹，高渗溶液，红细胞失水皱缩',
+      '300 mOsm·L⁻¹，等渗溶液，红细胞形态正常',
+      '200 mOsm·L⁻¹，低渗溶液，红细胞吸水胀破',
+      '400 mOsm·L⁻¹，高渗溶液，红细胞吸水胀破'
+    ],
+    correctChoiceIndex: 0,
+    solutionSteps: [
+      {
+        title: '逐项计算并叠加总渗透浓度 c_os',
+        description: 'NaCl 按 i=2 算，葡萄糖按 i=1 算，总浓度为两者之和。',
+        calculationLatex: 'c_{\\text{os,总}} = 2\\times\\frac{5.85}{58.5}\\times 1000 + 1\\times\\frac{36.0}{180}\\times 1000 = 200 + 200 = 400\\,\\text{mOsm}\\cdot\\text{L}^{-1}',
+        formulaIds: ['ch1-electrolyte-i'],
+        clueIds: ['c1', 'c2']
+      }
+    ],
+    examSummary: '记忆生理口诀：“高渗失水皱缩，低渗吸水胀破，等渗 280～320 保平安！”'
+  },
+  {
+    id: 'prob-ch1-8',
+    chapterId: 'ch1',
+    sectionId: 'ch1-sec3',
+    angleTag: '逆向反求',
+    title: '渗透压法测定生物大分子蛋白质的摩尔质量',
+    domain: 'medical',
+    difficulty: '进阶',
+    stem: '称取 1.00 g 某纯净血红蛋白溶于水配成 100.0 mL 稀溶液，在 25.0 °C（298.15 K）时测得该溶液的渗透压 Π = 0.364 kPa。估算该血红蛋白的摩尔质量 M（g·mol⁻¹）。',
+    stemSegments: [
+      { text: '称取 ' },
+      { text: '1.00 g 某纯净血红蛋白溶于水配成 100.0 mL 稀溶液', clueId: 'c1' },
+      { text: '，在 ' },
+      { text: '25.0 °C（298.15 K）时测得 Π = 0.364 kPa', clueId: 'c2' },
+      { text: '。估算该血红蛋白的摩尔质量 M（g·mol⁻¹）。' }
+    ],
+    clues: [
+      {
+        id: 'c1',
+        phrase: '1.00 g 某纯净血红蛋白溶于水配成 100.0 mL 稀溶液',
+        options: [
+          '质量浓度 ρ_B = 1.00 g / 0.1000 L = 10.0 g·L⁻¹，蛋白质大分子按非电解质 i = 1 处理',
+          '质量浓度就是 1.00 g·L⁻¹',
+          '需要除以 100.0 g 水求质量摩尔浓度 b'
+        ],
+        correctIndex: 0,
+        translation: 'V = 0.1000 L，m_B = 1.00 g（即 ρ_B = 10.0 g·L⁻¹），i = 1',
+        explanation: '注意体积是 100.0 mL = 0.1000 L，务必先算每升溶液中的质量 10.0 g·L⁻¹！'
+      },
+      {
+        id: 'c2',
+        phrase: '25.0 °C（298.15 K）时测得 Π = 0.364 kPa',
+        options: [
+          'Π 为 kPa 时直接配 R = 8.314 kPa·L·mol⁻¹·K⁻¹，求出 c 单位直接为 mol·L⁻¹',
+          '必须把 0.364 kPa 乘 1000 化为 364 Pa 再配 R = 8.314 求 mol·L⁻¹',
+          '温度直接代入 25.0'
+        ],
+        correctIndex: 0,
+        translation: 'c = Π / (RT) = 0.364 / (8.314 × 298.15) = 1.468×10⁻⁴ mol·L⁻¹',
+        explanation: '黄金配对：kPa 配 L 与 8.314 完美抵消！如果把 kPa 换成了 Pa 却还除以 L，结果会错 1000 倍！'
+      }
+    ],
+    formulaDecision: {
+      prompt: '已知大分子溶液的 Π、V、T 和溶质质量 m_B，反求摩尔质量 M 应选？',
+      correctFormulaId: 'ch1-osmotic',
+      distractors: [
+        {
+          formulaId: 'ch1-freezing',
+          whyWrong: '大分子浓度仅 10⁻⁴ mol/L，凝固点降低值不到 0.0003 °C 根本测不准，题干给出的是渗透压 Π。'
+        },
+        {
+          formulaId: 'ch1-electrolyte-i',
+          whyWrong: '纯净中性大分子非电解质按 i=1 计。'
+        }
+      ],
+      decisionSummary: '由 Π = (m_B / (M·V)) RT 直接变形得 M = m_B R T / (Π V)。'
+    },
+    answerType: 'numeric',
+    numericAnswer: 68100,
+    numericTolerance: 1000,
+    answerUnit: 'g·mol⁻¹',
+    solutionSteps: [
+      {
+        title: '由渗透压公式求浓度 c 与摩尔质量 M',
+        description: 'V = 0.1000 L，Π = 0.364 kPa，R = 8.314 kPa·L·mol⁻¹·K⁻¹，T = 298.15 K。',
+        calculationLatex: 'M = \\frac{m_B R T}{\\Pi V} = \\frac{1.00 \\times 8.314 \\times 298.15}{0.364 \\times 0.1000} \\approx 6.81\\times 10^4\\,\\text{g}\\cdot\\text{mol}^{-1}',
+        formulaIds: ['ch1-osmotic'],
+        clueIds: ['c1', 'c2']
+      }
+    ],
+    examSummary: '蛋白质分子量通常在数万 g·mol⁻¹（如血红蛋白约 6.8 万），若算出来只有几十说明 kPa 和 Pa 单位又弄混了 1000 倍！'
   }
 ];

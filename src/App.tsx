@@ -47,6 +47,7 @@ const ShellContent: React.FC = () => {
   // Practice deep-link state
   const [practiceProps, setPracticeProps] = useState<{
     chapterFilter: ChapterId | 'all';
+    sectionId?: string;
     problemId?: string;
     mode: 'guided' | 'exam';
     nonce: number;
@@ -96,6 +97,19 @@ const ShellContent: React.FC = () => {
     const firstProb = PROBLEMS.find((p) => p.chapterId === chapterId);
     setPracticeProps((prev) => ({
       chapterFilter: chapterId,
+      sectionId: undefined,
+      problemId: firstProb?.id,
+      mode: 'guided',
+      nonce: prev.nonce + 1
+    }));
+    setView('practice');
+  };
+
+  const handleStartSectionPractice = (chapterId: ChapterId, sectionId: string) => {
+    const firstProb = PROBLEMS.find((p) => p.sectionId === sectionId);
+    setPracticeProps((prev) => ({
+      chapterFilter: chapterId,
+      sectionId,
       problemId: firstProb?.id,
       mode: 'guided',
       nonce: prev.nonce + 1
@@ -104,8 +118,10 @@ const ShellContent: React.FC = () => {
   };
 
   const handleRetryProblem = (problemId: string, mode: 'guided' | 'exam') => {
+    const prob = PROBLEMS.find((p) => p.id === problemId);
     setPracticeProps((prev) => ({
       chapterFilter: 'all',
+      sectionId: prob?.sectionId,
       problemId,
       mode,
       nonce: prev.nonce + 1
@@ -283,12 +299,16 @@ const ShellContent: React.FC = () => {
                 chapter={activeChapter}
                 pulsingFormulaId={pulsingFormulaId}
                 onStartChapterPractice={() => handleStartChapterPractice(activeChapter.id)}
+                onStartSectionPractice={(secId) =>
+                  handleStartSectionPractice(activeChapter.id, secId)
+                }
               />
             )}
             {view === 'practice' && (
               <PracticeView
                 key={practiceProps.nonce}
                 initialChapterFilter={practiceProps.chapterFilter}
+                initialSectionId={practiceProps.sectionId}
                 initialProblemId={practiceProps.problemId}
                 initialMode={practiceProps.mode}
               />

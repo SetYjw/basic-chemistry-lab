@@ -26,6 +26,7 @@ export interface Formula {
   tier: FormulaTier;
   tierLabel: '基本定义' | '核心定律' | '推导变体' | '近似速算';
   latex: string;
+  mapLatex: string;
   summary: string;
   conditions: string[];
   invalidWhen: string[];
@@ -99,6 +100,8 @@ export interface ProblemSolutionStep {
 export interface Problem {
   id: string;
   chapterId: ChapterId;
+  sectionId: string;
+  angleTag: string;
   title: string;
   domain: 'medical' | 'engineering' | 'general';
   difficulty: '基础' | '进阶' | '压轴';

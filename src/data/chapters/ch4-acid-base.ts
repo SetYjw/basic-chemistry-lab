@@ -11,6 +11,7 @@ export const CH4_FORMULAS: Formula[] = [
     tier: 1,
     tierLabel: '基本定义',
     latex: 'K_w^\\ominus = [\\text{H}^+][\\text{OH}^-] = 1.0\\times 10^{-14}\\;(298.15\\,\\text{K}),\\qquad K_a^\\ominus(\\text{HA}) \\cdot K_b^\\ominus(\\text{A}^-) = K_w^\\ominus',
+    mapLatex: 'K_a^\\ominus \\cdot K_b^\\ominus = K_w^\\ominus',
     summary: '在酸碱质子理论中，同一对共轭酸碱的强度呈反比，已知酸的 Ka° 即可立即求其共轭碱（或盐水解）的 Kb°。',
     conditions: [
       '298.15 K（25 °C）稀水溶液中 K_w^⊖ = 1.0×10⁻¹⁴，pK_w^⊖ = 14.00',
@@ -48,6 +49,7 @@ export const CH4_FORMULAS: Formula[] = [
     tier: 2,
     tierLabel: '核心定律',
     latex: '[\\text{H}^+] = \\frac{c K_a^\\ominus}{[\\text{H}^+] + K_a^\\ominus} + \\frac{K_w^\\ominus}{[\\text{H}^+]}',
+    mapLatex: '[\\text{H}^+]=\\frac{c K_a^\\ominus}{[\\text{H}^+]+K_a^\\ominus}+\\frac{K_w^\\ominus}{[\\text{H}^+]}',
     summary: '不作任何近似处理的一元弱酸（浓度为 c）溶液中氢离子浓度精确方程，是检验一切近似式合法性的总母式。',
     conditions: [
       '适用于任意浓度、任意强弱的一元弱酸水溶液（含极稀强酸、极弱酸或浓酸）',
@@ -84,6 +86,7 @@ export const CH4_FORMULAS: Formula[] = [
     tier: 3,
     tierLabel: '推导变体',
     latex: '\\frac{[\\text{H}^+]^2}{c - [\\text{H}^+]} = K_a^\\ominus \\implies [\\text{H}^+] = \\frac{-K_a^\\ominus + \\sqrt{(K_a^\\ominus)^2 + 4 c K_a^\\ominus}}{2}',
+    mapLatex: '\\frac{[\\text{H}^+]^2}{c - [\\text{H}^+]} = K_a^\\ominus',
     summary: '忽略了水的电离，但保留了分母中酸的已解离部分（c - [H⁺]）；专治“中强酸或较稀弱酸（c/Ka < 500）”的高频考点！',
     conditions: [
       '满足忽略水电离条件：c K_a^⊖ ≥ 20 K_w^⊖（即 25 °C 时 c K_a^⊖ ≥ 2.0×10⁻¹³）',
@@ -121,6 +124,7 @@ export const CH4_FORMULAS: Formula[] = [
     tier: 4,
     tierLabel: '近似速算',
     latex: '[\\text{H}^+] = \\sqrt{c\\, K_a^\\ominus}\\quad(\\text{弱酸});\\qquad [\\text{OH}^-] = \\sqrt{c\\, K_b^\\ominus}\\quad(\\text{弱碱})',
+    mapLatex: '[\\text{H}^+] = \\sqrt{c\\,K_a^\\ominus}',
     summary: '考场最常用的速算公式，但有双保险使用门槛！先判别再套用，避免“无脑开根号”踩坑。',
     conditions: [
       '门槛 ①（忽略水电离）：c K_a^⊖ ≥ 20 K_w^⊖（即 ≥ 2.0×10⁻¹³）',
@@ -158,6 +162,7 @@ export const CH4_FORMULAS: Formula[] = [
     tier: 4,
     tierLabel: '近似速算',
     latex: '[\\text{H}^+] \\text{ 主要由第一步决定} \\;(\\text{按 } K_{a1}^\\ominus \\text{ 当一元弱酸算});\\qquad [\\text{A}^{2-}] \\approx K_{a2}^\\ominus',
+    mapLatex: '[\\text{A}^{2-}] \\approx K_{a2}^\\ominus',
     summary: '对二元或三元弱酸 H₂A，因第一步远大于第二步解离，求 pH 只看 Ka1°，而二价酸根 [A²⁻] 浓度恰好约等于 Ka2°！',
     conditions: [
       '求 pH 只看第一步的判据：K_{a1}^⊖ / K_{a2}^⊖ ≥ 100（绝大多数无机/有机多元弱酸均满足，唯独硫酸 H₂SO₄ 不适用）',
@@ -195,6 +200,7 @@ export const CH4_FORMULAS: Formula[] = [
     tier: 4,
     tierLabel: '近似速算',
     latex: '\\text{pH} \\approx \\frac{1}{2}\\left(\\text{p}K_{a1}^\\ominus + \\text{p}K_{a2}^\\ominus\\right)\\quad \\left(\\text{精确判据：} [\\text{H}^+] = \\sqrt{\\frac{K_{a1}^\\ominus(c K_{a2}^\\ominus + K_w^\\ominus)}{c + K_{a1}^\\ominus}}\\right)',
+    mapLatex: '\\text{pH} \\approx \\frac{1}{2}(\\text{p}K_{a1}^\\ominus+\\text{p}K_{a2}^\\ominus)',
     summary: 'NaHCO₃、NaH₂PO₄、Na₂HPO₄ 以及电中性氨基酸等两性物质（既能给质子又能受质子）的 pH 近似与浓度无关。',
     conditions: [
       '最简平均式 pH ≈ (pKa1 + pKa2)/2 需同时满足：c ≫ K_{a1}^⊖（c ≥ 10 K_{a1}）且 c K_{a2}^⊖ ≥ 20 K_w^⊖',
@@ -232,6 +238,7 @@ export const CH4_FORMULAS: Formula[] = [
     tier: 3,
     tierLabel: '推导变体',
     latex: '\\text{pH} = \\text{p}K_a^\\ominus + \\lg\\frac{c(\\text{共轭碱})}{c(\\text{共轭酸})} = \\text{p}K_a^\\ominus + \\lg\\frac{n(\\text{共轭碱})}{n(\\text{共轭酸})}',
+    mapLatex: '\\text{pH} = \\text{p}K_a^\\ominus + \\lg\\frac{c_\\text{碱}}{c_\\text{酸}}',
     summary: '计算由较大量弱酸及其共轭碱（或弱碱及其共轭酸）组成的缓冲溶液 pH，医学血液酸碱平衡核心公式。',
     conditions: [
       '共轭酸与共轭碱浓度均不能太小，一般有效缓冲比范围为 1/10 ≤ c(碱)/c(酸) ≤ 10，即有效缓冲范围：pH = pKa° ± 1',
@@ -377,6 +384,8 @@ export const CH4_PROBLEMS: Problem[] = [
   {
     id: 'prob-ch4-1',
     chapterId: 'ch4',
+    sectionId: 'ch4-sec1',
+    angleTag: '近似门槛陷阱',
     title: '弱酸稀释与近似判据切换（陷阱题）',
     domain: 'general',
     difficulty: '进阶',
@@ -454,6 +463,8 @@ export const CH4_PROBLEMS: Problem[] = [
   {
     id: 'prob-ch4-2',
     chapterId: 'ch4',
+    sectionId: 'ch4-sec3',
+    angleTag: '医学缓冲配比',
     title: '磷酸盐缓冲对与医学血液磷酸盐缓冲计算',
     domain: 'medical',
     difficulty: '进阶',
@@ -531,6 +542,8 @@ export const CH4_PROBLEMS: Problem[] = [
   {
     id: 'prob-ch4-3',
     chapterId: 'ch4',
+    sectionId: 'ch4-sec2',
+    angleTag: '两性盐计算',
     title: '两性盐 Na₂HPO₄ 水溶液的 pH 估算',
     domain: 'general',
     difficulty: '基础',
@@ -587,6 +600,8 @@ export const CH4_PROBLEMS: Problem[] = [
   {
     id: 'prob-ch4-4',
     chapterId: 'ch4',
+    sectionId: 'ch4-sec1',
+    angleTag: '盐类水解',
     title: '强碱弱酸盐（NaAc）水解 pH 计算',
     domain: 'general',
     difficulty: '基础',
@@ -660,5 +675,369 @@ export const CH4_PROBLEMS: Problem[] = [
       }
     ],
     examSummary: '做完盐溶液 pH 立刻常识自检：NaAc 呈碱性，pH 必须 > 7（8.88 合理；若不小心没用 14 减，算出 5.12 一眼看出错！）。'
+  },
+  {
+    id: 'prob-ch4-5',
+    chapterId: 'ch4',
+    sectionId: 'ch4-sec1',
+    angleTag: '极稀水电离陷阱',
+    title: '极稀弱酸（c·Ka° < 20 Kw°）不可忽略水电离的边界计算',
+    domain: 'general',
+    difficulty: '压轴',
+    stem: '计算 298.15 K 时 1.0×10⁻⁵ mol·L⁻¹ 氢氰酸（HCN，Ka° = 4.9×10⁻¹⁰）溶液的 pH。若直接套用最简式 √(c·Ka°) 会得出什么荒谬结论？',
+    stemSegments: [
+      { text: '计算 298.15 K 时 ' },
+      { text: '1.0×10⁻⁵ mol·L⁻¹ 氢氰酸（Ka° = 4.9×10⁻¹⁰）', clueId: 'c1' },
+      { text: '溶液的 pH。' },
+      { text: '直接套用最简式 √(c·Ka°) 错在哪里', clueId: 'c2' },
+      { text: '？' }
+    ],
+    clues: [
+      {
+        id: 'c1',
+        phrase: '1.0×10⁻⁵ mol·L⁻¹ 氢氰酸（Ka° = 4.9×10⁻¹⁰）',
+        options: [
+          'c/Ka° = 2.04×10⁴ ≥ 500，但 c·Ka° = 4.9×10⁻¹⁵ < 20 Kw° (2.0×10⁻¹³)，水电离不可忽略',
+          'c/Ka° ≥ 500 满足，直接套 √(c·Ka°)',
+          '需要解含三次方项而无法手算'
+        ],
+        correctIndex: 0,
+        translation: 'c/Ka° ≫ 500（可略分母中 [H⁺]），但 c·Ka° < 20 Kw°（绝不能省去 K_w°/[H⁺]！）',
+        explanation: '因为 c/Ka 很大，精确式分母仍可近似成 c，化简为 [H⁺] = √(c·Ka° + Kw°)，刚好保留了水的贡献！'
+      },
+      {
+        id: 'c2',
+        phrase: '直接套用最简式 √(c·Ka°) 错在哪里',
+        options: [
+          '√(4.9×10⁻¹⁵) = 7.0×10⁻⁸ 对应 pH = 7.15，居然把酸溶液算成碱性了！',
+          '最简式会把 pH 算得过小',
+          '最简式要求把 c 乘 2'
+        ],
+        correctIndex: 0,
+        translation: '忽略了纯水提供的 10⁻⁷ mol·L⁻¹ H⁺，使酸液算出 pH > 7 违背常识',
+        explanation: '任何浓度的酸溶液在 298 K 下 pH 绝对不可能超过 7.00！'
+      }
+    ],
+    formulaDecision: {
+      prompt: '当 c/Ka° ≥ 500 但 c·Ka° < 20 Kw° 时，必须回到哪一母式保留水电离项？',
+      correctFormulaId: 'ch4-weak-exact',
+      distractors: [
+        {
+          formulaId: 'ch4-weak-simple',
+          whyWrong: '不满足 c·Ka° ≥ 20 Kw° 第一道门槛，算出会出现 pH > 7 的荒谬结果。'
+        },
+        {
+          formulaId: 'ch4-weak-quad',
+          whyWrong: '次简式也忽略了水电离项 K_w°/[H⁺]，同样会算出 pH = 7.15。'
+        }
+      ],
+      decisionSummary: '由精确式略去分母中的 [H⁺] 而保留水项：得到 [H⁺] = √(c·Ka° + Kw°)。'
+    },
+    answerType: 'numeric',
+    numericAnswer: 6.91,
+    numericTolerance: 0.04,
+    answerUnit: '（pH）',
+    solutionSteps: [
+      {
+        title: '从精确式化简为保留水电离的近似式',
+        description: '因 c ≫ Ka° 且 [H⁺] ≫ Ka°，精确式 [H⁺] = c Ka°/([H⁺]+Ka°) + Kw°/[H⁺] 化为 [H⁺]² ≈ c Ka° + Kw°。',
+        calculationLatex: '[\\text{H}^+] = \\sqrt{c K_a^\\ominus + K_w^\\ominus} = \\sqrt{4.9\\times 10^{-15} + 1.0\\times 10^{-14}} = 1.22\\times 10^{-7}\\,\\text{mol}\\cdot\\text{L}^{-1} \\implies \\text{pH} = 6.91',
+        formulaIds: ['ch4-weak-exact', 'ch4-kw-conj'],
+        clueIds: ['c1', 'c2']
+      }
+    ],
+    examSummary: '极稀酸/极弱酸保命常识检验：酸的 pH 一定 ≤ 7.00，只要算出来 > 7 立刻回头加回 K_w°！'
+  },
+  {
+    id: 'prob-ch4-6',
+    chapterId: 'ch4',
+    sectionId: 'ch4-sec2',
+    angleTag: '条件切换对比',
+    title: '纯饱和 H₂S 溶液 vs 强酸控 pH 下的 [S²⁻] 计算',
+    domain: 'engineering',
+    difficulty: '进阶',
+    stem: '298 K 时饱和 H₂S 水溶液浓度为 0.10 mol·L⁻¹（Ka1° = 1.1×10⁻⁷，Ka2° = 1.3×10⁻¹³）。(1) 在纯饱和 H₂S 水溶液中，[S²⁻] 约为多少？(2) 若向其中加入强酸调节至 pH = 1.00，此时溶液中 [S²⁻] 变为多少 mol·L⁻¹？（以第 (2) 问结果作答，如 1.43e-19）',
+    stemSegments: [
+      { text: '298 K 时饱和 H₂S 浓度 0.10 mol·L⁻¹（Ka1°=1.1×10⁻⁷, Ka2°=1.3×10⁻¹³）。对比 ' },
+      { text: '纯饱和 H₂S 水溶液', clueId: 'c1' },
+      { text: ' 与 ' },
+      { text: '加入强酸调节至 pH = 1.00', clueId: 'c2' },
+      { text: ' 时 [S²⁻] 的变化。' }
+    ],
+    clues: [
+      {
+        id: 'c1',
+        phrase: '纯饱和 H₂S 水溶液',
+        options: [
+          '纯二元弱酸满足 [H⁺] ≈ [HS⁻]，故 [S²⁻] ≈ Ka2° = 1.3×10⁻¹³ mol·L⁻¹',
+          '纯饱和 H₂S 中 [S²⁻] = 0.10 mol·L⁻¹',
+          '须乘以浓度 0.10，[S²⁻] = 0.10 × Ka2°'
+        ],
+        correctIndex: 0,
+        translation: '纯 H₂S 水溶液中 [S²⁻] ≈ Ka2° = 1.3×10⁻¹³ mol·L⁻¹（与浓度 0.10 无关！）',
+        explanation: '因为 H⁺ 和 HS⁻ 几乎全部来自第一步解离，两者浓度相等并在第二步 K_a2 表达式中约去。'
+      },
+      {
+        id: 'c2',
+        phrase: '加入强酸调节至 pH = 1.00',
+        options: [
+          '外加强酸使 [H⁺] = 0.10 mol·L⁻¹，不再等于 [HS⁻]！必须用总平衡 [S²⁻] = c(H₂S)·Ka1°·Ka2° / [H⁺]²',
+          '加酸不影响 [S²⁻]，仍然等于 Ka2°',
+          '分母中 [H⁺] 取一次方而不是平方'
+        ],
+        correctIndex: 0,
+        translation: '[H⁺] = 0.10 mol·L⁻¹，[H₂S] ≈ 0.10，用两步乘积 K_{a1}·K_{a2} 求解',
+        explanation: '把两步电离方程式相加得 H₂S ⇌ 2H⁺ + S²⁻，K° = Ka1°·Ka2° = [H⁺]²[S²⁻]/[H₂S]！'
+      }
+    ],
+    formulaDecision: {
+      prompt: '比较纯 H₂S 与强酸控 pH 下 [S²⁻] 的变化，依据哪一节公式？',
+      correctFormulaId: 'ch4-polyprotic',
+      distractors: [
+        {
+          formulaId: 'ch4-amphiprotic',
+          whyWrong: '溶质主体是二元弱酸 H₂S，不是两性盐 NaHS。'
+        },
+        {
+          formulaId: 'ch4-buffer',
+          whyWrong: 'HCl 是强酸，pH=1.00 远不在缓冲范围内。'
+        }
+      ],
+      decisionSummary: '纯二元酸 [A²⁻] ≈ Ka2°；外加酸锁死 pH 时改用总平衡 [A²⁻] = c·Ka1°·Ka2° / [H⁺]²。'
+    },
+    answerType: 'numeric',
+    numericAnswer: 1.43e-19,
+    numericTolerance: 0.15e-19,
+    answerUnit: 'mol·L⁻¹（pH=1.00 时 [S²⁻]）',
+    solutionSteps: [
+      {
+        title: '对比纯 H₂S 溶液与控酸后表达式',
+        description: '纯溶液中 [S²⁻] ≈ Ka2° = 1.3×10⁻¹³ mol·L⁻¹；调至 pH = 1.00 ([H⁺] = 0.10) 后 H₂S 几乎不电离，[H₂S] ≈ 0.10，代入累积解离常数。',
+        calculationLatex: '[\\text{S}^{2-}] = \\frac{c(\\text{H}_2\\text{S})\\,K_{a1}^\\ominus K_{a2}^\\ominus}{[\\text{H}^+]^2} = \\frac{0.10\\times 1.1\\times 10^{-7}\\times 1.3\\times 10^{-13}}{(0.10)^2} = 1.43\\times 10^{-19}\\,\\text{mol}\\cdot\\text{L}^{-1}',
+        formulaIds: ['ch4-polyprotic'],
+        clueIds: ['c1', 'c2']
+      }
+    ],
+    examSummary: '从 10⁻¹³ 骤降到 10⁻¹⁹，只因为加酸控 pH 让 H₂S 释放的 S²⁻ 锐减了一百万倍——这正是酸性中分离 CuS 与 ZnS 的核心原理！'
+  },
+  {
+    id: 'prob-ch4-7',
+    chapterId: 'ch4',
+    sectionId: 'ch4-sec2',
+    angleTag: '医学应用',
+    title: '临床碳酸氢钠（NaHCO₃）注射液的 pH 估算',
+    domain: 'medical',
+    difficulty: '基础',
+    stem: '临床常用 5% 碳酸氢钠（NaHCO₃，c ≈ 0.60 mol·L⁻¹）注射液纠正代谢性酸中毒。已知 298 K 时碳酸的 pKa1° = 6.37，pKa2° = 10.25。估算该 NaHCO₃ 溶液在 298 K 时的 pH。',
+    stemSegments: [
+      { text: '临床常用 ' },
+      { text: '0.60 mol·L⁻¹ NaHCO₃ 注射液', clueId: 'c1' },
+      { text: '纠正酸中毒。已知碳酸的 ' },
+      { text: 'pKa1° = 6.37，pKa2° = 10.25', clueId: 'c2' },
+      { text: '，估算其 pH。' }
+    ],
+    clues: [
+      {
+        id: 'c1',
+        phrase: '0.60 mol·L⁻¹ NaHCO₃ 注射液',
+        options: [
+          'HCO₃⁻ 是既能结合 H⁺ 生成 H₂CO₃、又能给出 H⁺ 生成 CO₃²⁻ 的两性粒子',
+          'NaHCO₃ 是酸性盐，溶液必呈酸性',
+          'NaHCO₃ 是强碱弱酸盐，只能用 √(c·Kb2) 计算'
+        ],
+        correctIndex: 0,
+        translation: 'HCO₃⁻ 属于典型两性物质，且 c = 0.60 ≫ Ka1° 且 c·Ka2° ≫ 20 Kw°',
+        explanation: '因为 HCO₃⁻ 左边是 H₂CO₃，右边是 CO₃²⁻，满足最简两性近似条件！'
+      },
+      {
+        id: 'c2',
+        phrase: 'pKa1° = 6.37，pKa2° = 10.25',
+        options: [
+          '直接使用均值公式 pH ≈ (6.37 + 10.25)/2 = 8.31（微碱性）',
+          '应该只用 pKa2° = 10.25',
+          '与浓度 0.60 成正比'
+        ],
+        correctIndex: 0,
+        translation: 'pH ≈ (6.37 + 10.25) / 2 = 8.31',
+        explanation: '5% 小苏打水在 298 K 下 pH 稳定在 8.3 左右，温和碱性，适合临床静脉滴注纠酸。'
+      }
+    ],
+    formulaDecision: {
+      prompt: '估算较浓两性酸式盐 NaHCO₃ 水溶液的 pH 应选？',
+      correctFormulaId: 'ch4-amphiprotic',
+      distractors: [
+        {
+          formulaId: 'ch4-buffer',
+          whyWrong: '这里只有单一溶质 NaHCO₃，并没有同时配入大量 H₂CO₃ 或 Na₂CO₃。'
+        },
+        {
+          formulaId: 'ch4-weak-simple',
+          whyWrong: '两性盐兼有水解与解离两个趋向，不能只按单步水解算。'
+        }
+      ],
+      decisionSummary: '满足两性近似双门槛时直接用 pH ≈ (pKa1° + pKa2°)/2。'
+    },
+    answerType: 'numeric',
+    numericAnswer: 8.31,
+    numericTolerance: 0.04,
+    answerUnit: '（pH）',
+    solutionSteps: [
+      {
+        title: '验算条件并套用两性物质近似公式',
+        description: 'c = 0.60 ≫ Ka1° (4.3×10⁻⁷)，c·Ka2° = 3.4×10⁻¹¹ ≫ 20 Kw°，均值公式高度精确。',
+        calculationLatex: '\\text{pH} \\approx \\frac{1}{2}(\\text{p}K_{a1}^\\ominus + \\text{p}K_{a2}^\\ominus) = \\frac{6.37 + 10.25}{2} = 8.31',
+        formulaIds: ['ch4-amphiprotic'],
+        clueIds: ['c1', 'c2']
+      }
+    ],
+    examSummary: '两个医学必背两性盐常数：NaHCO₃ 约 8.31（弱碱纠酸）；NaH₂PO₄ 约 (2.16+7.21)/2 = 4.69（弱酸）。'
+  },
+  {
+    id: 'prob-ch4-8',
+    chapterId: 'ch4',
+    sectionId: 'ch4-sec3',
+    angleTag: '抗酸计算',
+    title: '氨水-氯化铵缓冲液加入强酸 HCl 后的 pH 计算',
+    domain: 'general',
+    difficulty: '进阶',
+    stem: '现有 100.0 mL 含 0.100 mol·L⁻¹ NH₃·H₂O（pKb° = 4.75）与 0.100 mol·L⁻¹ NH₄Cl 的缓冲溶液（298.15 K）。若向其中加入 1.00 mmol 浓 HCl（忽略体积变化），求加入 HCl 后溶液的 pH。',
+    stemSegments: [
+      { text: '100.0 mL 含 ' },
+      { text: '0.100 mol·L⁻¹ NH₃·H₂O（pKb° = 4.75）与 0.100 mol·L⁻¹ NH₄Cl', clueId: 'c1' },
+      { text: ' 的缓冲液。向其中' },
+      { text: '加入 1.00 mmol 浓 HCl', clueId: 'c2' },
+      { text: '（忽略体积变化），求新 pH。' }
+    ],
+    clues: [
+      {
+        id: 'c1',
+        phrase: '0.100 mol·L⁻¹ NH₃·H₂O（pKb° = 4.75）与 0.100 mol·L⁻¹ NH₄Cl',
+        options: [
+          '共轭酸是 NH₄⁺，共轭碱是 NH₃，需先算出 pKa°(NH₄⁺) = 14.00 - 4.75 = 9.25；初始各为 10.0 mmol',
+          '直接把 pKb° = 4.75 代入 pH = 4.75 + lg(...) 计算',
+          'NH₄Cl 是共轭碱，NH₃ 是共轭酸'
+        ],
+        correctIndex: 0,
+        translation: 'pKa°(NH₄⁺) = 9.25；n_始(NH₃) = 10.0 mmol，n_始(NH₄⁺) = 10.0 mmol',
+        explanation: '超级高频陷阱！缓冲方程用 pKa° 时必须代入共轭酸 NH₄⁺ 的 pKa°（14 - 4.75 = 9.25），千万别拿 NH₃ 的 pKb° 直接代！'
+      },
+      {
+        id: 'c2',
+        phrase: '加入 1.00 mmol 浓 HCl',
+        options: [
+          'H⁺ 与共轭碱 NH₃ 定量反应转化为 NH₄⁺：n(NH₃) 减至 9.00 mmol，n(NH₄⁺) 增至 11.00 mmol',
+          'H⁺ 同时消耗 NH₃ 和 NH₄⁺',
+          '加酸后比值仍为 10.0 / 10.0'
+        ],
+        correctIndex: 0,
+        translation: 'n_新(碱 NH₃) = 9.00 mmol，n_新(酸 NH₄⁺) = 11.00 mmol',
+        explanation: '加酸吃掉碱、生成酸：分子减、分母加，pH 略微降低但几乎稳住！'
+      }
+    ],
+    formulaDecision: {
+      prompt: '求弱碱-共轭酸缓冲液加少量强酸后的 pH，核心选用？',
+      correctFormulaId: 'ch4-buffer',
+      distractors: [
+        {
+          formulaId: 'ch4-weak-simple',
+          whyWrong: '共轭酸碱对共存，不可按单一弱碱水解处理。'
+        },
+        {
+          formulaId: 'ch4-amphiprotic',
+          whyWrong: 'NH₃ 与 NH₄⁺ 是两个独立成分构成的缓冲体系。'
+        }
+      ],
+      decisionSummary: '先由 pKa° + pKb° = 14 求 pKa°(NH₄⁺)=9.25，再算反应后物质的量代入 H-H 方程。'
+    },
+    answerType: 'numeric',
+    numericAnswer: 9.16,
+    numericTolerance: 0.04,
+    answerUnit: '（pH）',
+    solutionSteps: [
+      {
+        title: '换算共轭酸 pKa° 并统计反应后物质的量',
+        description: 'pKa°(NH₄⁺) = 14.00 - 4.75 = 9.25；NH₃ + H⁺ → NH₄⁺ 使碱少 1.00 mmol、酸多 1.00 mmol。',
+        calculationLatex: '\\text{pH} = 9.25 + \\lg\\frac{10.0 - 1.00}{10.0 + 1.00} = 9.25 + \\lg\\frac{9.00}{11.00} = 9.25 - 0.087 = 9.16',
+        formulaIds: ['ch4-buffer', 'ch4-kw-conj'],
+        clueIds: ['c1', 'c2']
+      }
+    ],
+    examSummary: '氨水缓冲液算出 pH 应该在 9.25 左右（碱性），若算成 4.66 一定是直接把 pKb° 当 pKa° 代了！'
+  },
+  {
+    id: 'prob-ch4-9',
+    chapterId: 'ch4',
+    sectionId: 'ch4-sec3',
+    angleTag: '概念辨析',
+    title: '缓冲对选择原则、有效缓冲范围与稀释效应',
+    domain: 'general',
+    difficulty: '基础',
+    stem: '现需配制 pH = 4.80 且总浓度为 0.20 mol·L⁻¹ 的高效缓冲溶液，在下列缓冲对中应优先选择哪一对？且若将其加水稀释至原体积的 2 倍，溶液的 pH 如何变化？（已知：甲酸 HCOOH pKa°=3.75；醋酸 HAc pKa°=4.76；磷酸二氢盐 H₂PO₄⁻ pKa2°=7.21；氨水 NH₄⁺ pKa°=9.25）',
+    stemSegments: [
+      { text: '配制 ' },
+      { text: 'pH = 4.80 的高效缓冲溶液', clueId: 'c1' },
+      { text: '，应优先选择哪一对？将其' },
+      { text: '加水稀释至原体积的 2 倍', clueId: 'c2' },
+      { text: '，溶液 pH 如何变化？' }
+    ],
+    clues: [
+      {
+        id: 'c1',
+        phrase: 'pH = 4.80 的高效缓冲溶液',
+        options: [
+          '选共轭酸 pKa° 最接近目标 pH = 4.80 的体系（HAc/Ac⁻, pKa°=4.76），此时 c_碱/c_酸 ≈ 1:1 缓冲容量最大',
+          '选任意一对，只要调比例到 100:1 即可',
+          '选 NH₃/NH₄⁺（pKa°=9.25）抗酸能力最强'
+        ],
+        correctIndex: 0,
+        translation: '有效缓冲范围为 pKa° ± 1，且 pKa° 越接近目标 pH（4.76 ≈ 4.80）抗酸碱能力越强',
+        explanation: '只有当目标 pH 落入 pKa° ± 1 内才有效缓冲，且越靠近 pKa°（1:1 配比）缓冲容量最大！'
+      },
+      {
+        id: 'c2',
+        phrase: '加水稀释至原体积的 2 倍',
+        options: [
+          '共轭碱与共轭酸浓度同倍减半，比值 c(Ac⁻)/c(HAc) 不变，故 pH 基本不变（仅总缓冲容量减半）',
+          '稀释 2 倍使 [H⁺] 减半，pH 增大 0.30',
+          '稀释会破坏缓冲对导致 pH 变为 7.00'
+        ],
+        correctIndex: 0,
+        translation: '中等稀释比值不变 ⟹ pH 基本不变，但抗酸碱能力（缓冲容量）按比例下降',
+        explanation: '稀释不怎么改变缓冲液的 pH，但会使它能抵抗外来强酸强碱的“容量”缩小！'
+      }
+    ],
+    formulaDecision: {
+      prompt: '选定高效缓冲对及分析稀释对 pH 的影响，直接依据哪条公式？',
+      correctFormulaId: 'ch4-buffer',
+      distractors: [
+        {
+          formulaId: 'ch4-weak-simple',
+          whyWrong: '稀释 2 倍时 [H⁺] 变 1/√2 是“纯一元弱酸”的规律，不是缓冲溶液的规律！'
+        },
+        {
+          formulaId: 'ch4-polyprotic',
+          whyWrong: '与多元弱酸分步近似无关。'
+        }
+      ],
+      decisionSummary: '由 H-H 方程 pH = pKa° + lg(n_碱/n_酸) 直接看出比值决定 pH，且 1:1 靠近 pKa° 时缓冲容量峰值最高。'
+    },
+    answerType: 'choice',
+    choices: [
+      '选 HAc / NaAc（pKa°=4.76）；稀释 2 倍后 pH 基本不变（仍约 4.80）',
+      '选 HCOOH / HCOONa（pKa°=3.75）；稀释 2 倍后 pH 增大 0.30',
+      '选 HAc / NaAc（pKa°=4.76）；稀释 2 倍后 pH 增大 0.15',
+      '选 NaH₂PO₄ / Na₂HPO₄（pKa2°=7.21）；稀释 2 倍后 pH 不变'
+    ],
+    correctChoiceIndex: 0,
+    solutionSteps: [
+      {
+        title: '依据缓冲范围与稀释公式特征作答',
+        description: '4.76 与 4.80 仅差 0.04，在有效范围 pKa° ± 1 中心；稀释时分子分母体积同时乘 2 抵消，比值不变。',
+        calculationLatex: '\\text{pH} = 4.76 + \\lg\\frac{n(\\text{Ac}^-)/2V}{n(\\text{HAc})/2V} = 4.76 + \\lg\\frac{n(\\text{Ac}^-)}{n(\\text{HAc})} \\approx 4.80',
+        formulaIds: ['ch4-buffer'],
+        clueIds: ['c1', 'c2']
+      }
+    ],
+    examSummary: '选缓冲对铁律：“pKa 贴近目标 pH”；稀释影响铁律：“适量稀释，pH 几乎不动，但缓冲容量变小”！'
   }
 ];
