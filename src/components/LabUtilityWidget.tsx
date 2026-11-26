@@ -9,7 +9,9 @@ import {
 } from 'lucide-react';
 import { CONSTANTS } from '../data';
 import { evaluateMathExpression } from '../utils/mathEval';
+import { stripLatexForPlainText } from '../utils/chemText';
 import { MathBlock } from './MathBlock';
+import { RichChemText } from './RichChemText';
 
 const STORAGE_RECT_KEY = 'basic-chem-lab-utility-rect-v1';
 
@@ -235,9 +237,9 @@ export const LabUtilityWidget: React.FC = () => {
     const q = constQuery.trim().toLowerCase();
     if (!q) return true;
     return (
-      c.name.toLowerCase().includes(q) ||
+      stripLatexForPlainText(c.name).toLowerCase().includes(q) ||
       c.category.toLowerCase().includes(q) ||
-      (c.note || '').toLowerCase().includes(q)
+      stripLatexForPlainText(c.note || '').toLowerCase().includes(q)
     );
   });
 
@@ -518,7 +520,9 @@ export const LabUtilityWidget: React.FC = () => {
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">{numInput} kPa → p/p^⊖ (100 kPa):</span>
+                  <span className="text-slate-400">
+                    {numInput} kPa → <MathBlock latex="p/p^\ominus" /> (100 kPa):
+                  </span>
                   <span className="font-semibold text-emerald-300">
                     {(numInput / 100).toFixed(4)}
                   </span>
@@ -544,13 +548,17 @@ export const LabUtilityWidget: React.FC = () => {
                   className="rounded-lg border border-slate-800 bg-[#111A2E] p-2.5 flex items-start justify-between gap-2"
                 >
                   <div className="min-w-0">
-                    <div className="font-semibold text-slate-200">{c.name}</div>
+                    <div className="font-semibold text-slate-200"><RichChemText text={c.name} /></div>
                     <div className="text-sky-200 mt-0.5">
                       <MathBlock latex={c.symbolLatex} /> ={' '}
                       <span className="font-semibold tabular-nums">{c.valueText}</span>{' '}
-                      <span className="text-slate-400">{c.unit}</span>
+                      <span className="text-slate-400"><RichChemText text={c.unit} /></span>
                     </div>
-                    {c.note && <div className="text-[11px] text-amber-300/90 mt-0.5">{c.note}</div>}
+                    {c.note && (
+                      <div className="text-[11px] text-amber-300/90 mt-0.5">
+                        <RichChemText text={c.note} />
+                      </div>
+                    )}
                   </div>
                   {c.numericValue && (
                     <button

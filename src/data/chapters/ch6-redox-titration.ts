@@ -52,8 +52,8 @@ export const CH6_FORMULAS: Formula[] = [
     summary: '定量计算非标准态或任意温度 T 下的真实电极电势 E；揭示浓度、酸度（pH）、沉淀或配位对氧化还原能力的调控。',
     conditions: [
       '半反应按还原方向书写：a Ox + m H⁺ + z e⁻ ⇌ b Red + c H₂O',
-      '只要有 H⁺（或 OH⁻）参与半反应，H⁺ 在氧化型一侧，必须按其计量数次幂写进分子 [Ox]^a 中！（如 MnO₄⁻ + 8H⁺ + 5e⁻ ⇌ Mn²⁺ + 4H₂O 中 [H⁺]⁸ 在分子！）',
-      '纯固体、纯液体及水不写入对数商中；气体代入分压 p/p^⊖'
+      '只要有 H⁺（或 OH⁻）参与半反应，H⁺ 在氧化型一侧，必须按其计量数次幂写进分子 $[Ox]^a$ 中！（如 MnO₄⁻ + 8H⁺ + 5e⁻ ⇌ Mn²⁺ + 4H₂O 中 [H⁺]⁸ 在分子！）',
+      '纯固体、纯液体及水不写入对数商中；气体代入分压 $p/p^\\ominus$'
     ],
     invalidWhen: [
       '非 298.15 K（例如题目给 37 °C = 310.15 K 或 50 °C）时仍套用 0.0592/z！必须回用通用式 RT/(zF)！',
@@ -71,7 +71,7 @@ export const CH6_FORMULAS: Formula[] = [
     derivation: [
       {
         title: '由化学反应等温方程与电功联系推导',
-        explanation: '对半电池反应（配合标准氢电极），根据 [[formula:ch2-isotherm]] 及 Δ_r G_m = -zFE，两边同除以 -zF。',
+        explanation: '对半电池反应（配合标准氢电极），根据 [[formula:ch2-isotherm]] 及 $\\Delta_r G_m$ = -zFE，两边同除以 -zF。',
         latex: '-zFE = -zFE^\\ominus + RT\\ln\\frac{\\prod[\\text{Red}]^b}{\\prod[\\text{Ox}]^a} \\implies E = E^\\ominus + \\frac{RT}{zF}\\ln\\frac{\\prod[\\text{Ox}]^a}{\\prod[\\text{Red}]^b}',
         refFormulaIds: ['ch6-emf', 'ch2-isotherm']
       }
@@ -98,10 +98,10 @@ export const CH6_FORMULAS: Formula[] = [
     invalidWhen: [
       '题目明确给定其他温度（如 310 K 或 373 K）时强行用 0.0592',
       '误用自然对数 ln 代入 0.0592/z（会多出 2.303 倍！）',
-      '忘记把 [H⁺]^m 写入分子导致无法看出 pH 对氧化能力的影响'
+      '忘记把 $[H^+]^m$ 写入分子导致无法看出 pH 对氧化能力的影响'
     ],
     unitTraps: [
-      '含 H⁺ 的半反应速算技巧：把 lg([H⁺]^m) 拆成 -m·pH！例如 MnO₄⁻/Mn²⁺ 中 m=8, z=5，pH 每增大 1，电势下降 (8/5)×0.0592 ≈ 0.0947 V！'
+      '含 H⁺ 的半反应速算技巧：把 $\\lg ([H^+]^m)$ 拆成 -m·pH！例如 MnO₄⁻/Mn²⁺ 中 m=8, z=5，pH 每增大 1，电势下降 (8/5)×0.0592 ≈ 0.0947 V！'
     ],
     symbols: [
       { symbolLatex: '0.0592', meaning: '298.15 K 时 2.303 RT / F 的常数', unit: 'V', trapNote: '仅限 298.15 K！' },
@@ -132,14 +132,14 @@ export const CH6_FORMULAS: Formula[] = [
     summary: '全书四大模块终极联网枢纽：打通“电化学 E° — 热力学 ΔG° — 化学平衡 K°”，可由电极电势直接求氧化还原/沉淀/配位反应的 K°！',
     conditions: [
       'z 必须是配平后的总反应中正负极转移的电子数最小公倍数（如 2MnO₄⁻ + 5C₂O₄²⁻ 中 z = 10！）',
-      'lg K^⊖ = z E^⊖ / 0.0592 仅适用于 298.15 K（其他温度用 zFE° / (2.303 RT)）'
+      '$\\lg K^\\ominus = z E^\\ominus / 0.0592$ 仅适用于 298.15 K（其他温度用 zFE° / (2.303 RT)）'
     ],
     invalidWhen: [
       '总反应配平后电子数 z 没取对（如把正极 z₁=2, 负极 z₂=3 错代成 z=2 或 3，其实应为 z=6！）',
-      '用 Δ_r G_m^⊖ = -zFE° 算出的单位是 J·mol⁻¹，却误当成 kJ·mol⁻¹'
+      '用 $\\Delta_r G_m^\\ominus$ = -zFE° 算出的单位是 J·mol⁻¹，却误当成 kJ·mol⁻¹'
     ],
     unitTraps: [
-      'Δ_r G_m^⊖ = -z × 96485 × E° 算出单位为 J·mol⁻¹（如 z=2, E°=1.10 V → -212267 J·mol⁻¹ = -212.3 kJ·mol⁻¹）'
+      '$\\Delta_r G_m^\\ominus$ = -z × 96485 × E° 算出单位为 J·mol⁻¹（如 z=2, E°=1.10 V → -212267 J·mol⁻¹ = -212.3 kJ·mol⁻¹）'
     ],
     symbols: [
       { symbolLatex: 'z', meaning: '配平总反应转移的电子总物质的量', unit: '1', trapNote: '必须匹配所写总反应计量数！' },
@@ -149,13 +149,13 @@ export const CH6_FORMULAS: Formula[] = [
     derivation: [
       {
         title: '由 ΔG° 与可逆电功关系导出',
-        explanation: '等温恒压下体系可做的最大非体积功等于 Δ_r G_m，原电池电功 W′_max = -zFE，故 Δ_r G_m^⊖ = -zFE^⊖；再结合 [[formula:ch3-dg-k]] 得 K^⊖。',
+        explanation: '等温恒压下体系可做的最大非体积功等于 $\\Delta_r G_m$，原电池电功 $W\'_{max}$ = -zFE，故 $\\Delta_r G_m^\\ominus$ = -$zFE^\\ominus$；再结合 [[formula:ch3-dg-k]] 得 $K^\\ominus$。',
         latex: '-zFE^\\ominus = -RT\\ln K^\\ominus \\implies \\lg K^\\ominus = \\frac{zFE^\\ominus}{2.303\\,RT} \\xrightarrow{298.15\\,\\text{K}} \\frac{z E^\\ominus}{0.0592}',
         refFormulaIds: ['ch6-emf', 'ch6-nernst-298', 'ch3-dg-k']
       }
     ],
     parentFormulaIds: ['ch6-emf', 'ch6-nernst-298'],
-    examTips: '甚至能跨章求难溶盐 K_sp° 或配合物 K_f°：只要凑出“目标反应 = 正极还原 + 负极氧化”，算出 E° 就能秒出 K°！'
+    examTips: '甚至能跨章求难溶盐 $K_{\\text{sp}}^\\ominus$ 或配合物 $K_f^\\ominus$：只要凑出“目标反应 = 正极还原 + 负极氧化”，算出 E° 就能秒出 K°！'
   },
   {
     id: 'ch6-latimer',
@@ -170,8 +170,8 @@ export const CH6_FORMULAS: Formula[] = [
     mapLatex: 'E_3^\\ominus = \\frac{z_1 E_1^\\ominus + z_2 E_2^\\ominus}{z_1 + z_2}',
     summary: '利用吉布斯自由能的状态函数可加性，由相邻两步的标准电极电势求跨步电势，并快速判定中间价态能否发生歧化！',
     conditions: [
-      '两步电极电势必须在同一介质（全为酸标 E_A^⊖ 或全为碱标 E_B^⊖）与同一温度下',
-      '歧化判据：在元素电势图（左高价→右低价）中，若 E_右^⊖ > E_左^⊖（“右大左小”），则中间物种 B 自发发生歧化（B → A + C）！'
+      '两步电极电势必须在同一介质（全为酸标 $E_A^\\ominus$ 或全为碱标 $E_B^\\ominus$）与同一温度下',
+      '歧化判据：在元素电势图（左高价→右低价）中，若 $E_{\\text{右}}^\\ominus > E_{\\text{左}}^\\ominus$（“右大左小”），则中间物种 B 自发发生歧化（B → A + C）！'
     ],
     invalidWhen: [
       '把非强度量 ΔG° 的可加性误当成电势 E° 可以直接相加（绝对不能 E₃° = E₁° + E₂°，必须按电子数 z 加权平均！）',
@@ -188,7 +188,7 @@ export const CH6_FORMULAS: Formula[] = [
     derivation: [
       {
         title: '由 ΔG° 具有加和性导出加权平均式',
-        explanation: '总反应 A + (z₁+z₂)e⁻ → C 等于两步半反应之和，故 Δ_r G_3^⊖ = Δ_r G_1^⊖ + Δ_r G_2^⊖，套用 [[formula:ch6-electro-thermo]] 消去 -F。',
+        explanation: '总反应 A + (z₁+z₂)e⁻ → C 等于两步半反应之和，故 $\\Delta_r G_3^\\ominus = \\Delta_r G_1^\\ominus + \\Delta_r G_2^\\ominus$，套用 [[formula:ch6-electro-thermo]] 消去 -F。',
         latex: '-(z_1 + z_2)F E_3^\\ominus = -z_1 F E_1^\\ominus - z_2 F E_2^\\ominus \\implies E_3^\\ominus = \\frac{z_1 E_1^\\ominus + z_2 E_2^\\ominus}{z_1 + z_2}',
         refFormulaIds: ['ch6-electro-thermo']
       }
@@ -210,14 +210,14 @@ export const CH6_FORMULAS: Formula[] = [
     summary: '涵盖酸碱滴定、EDTA 配位滴定（1:1）及高锰酸钾/重铬酸钾氧化还原滴定的通用定量计算式。',
     conditions: [
       '到达化学计量点（假设终点误差可忽略，即滴定终点 ≈ 化学计量点）',
-      '若样品先溶解在容量瓶（如定容至 V_总 = 250 mL），再移液管取出 V_分 = 25.00 mL 滴定，最终算原样品总含量时必须乘稀释倍数（V_总 / V_分 = 10）！'
+      '若样品先溶解在容量瓶（如定容至 $V_{\\text{总}} = 250$ mL），再移液管取出 $V_{\\text{分}} = 25.00$ mL 滴定，最终算原样品总含量时必须乘稀释倍数（$V_{\\text{总}} / V_{\\text{分}} = 10$）！'
     ],
     invalidWhen: [
       '强氧化还原滴定（如 2MnO₄⁻ + 5C₂O₄²⁻ + 16H⁺ → …）忘记计量比 a:b = 2:5 而直接按 1:1 算！',
       '移液管取样 25.00 mL/250 mL 时漏乘 10 倍稀释倍数'
     ],
     unitTraps: [
-      'V_T 常给 mL，务必 ×10⁻³ 转为 L（或分子分母同用 mmol），这样乘以 M_A (g·mol⁻¹) 才是克（g）！'
+      '$V_T$ 常给 mL，务必 ×10⁻³ 转为 L（或分子分母同用 mmol），这样乘以 $M_A$ (g·mol⁻¹) 才是克（g）！'
     ],
     symbols: [
       { symbolLatex: 'a, b', meaning: '滴定反应中滴定剂 T 与待测物 A 的计量数', unit: '1', trapNote: '先写配平反应再找 a:b！' },
@@ -247,18 +247,18 @@ export const CH6_FORMULAS: Formula[] = [
     mapLatex: '[\\text{OH}^-]_{\\text{sp}} = \\sqrt{c_{\\text{sp}}\\frac{K_w^\\ominus}{K_a^\\ominus}}',
     summary: '定量判断酸碱滴定终点溶液酸碱性及合理选择指示剂（酚酞 8.2–10.0 vs 甲基橙 3.1–4.4）。',
     conditions: [
-      '计量点浓度 c_sp = (c_酸 V_酸) / (V_酸 + V_碱)（别忘了体积相加稀释了！）',
-      '一元弱酸能被强碱直接准确滴定的可行性判据：c_酸 · K_a^⊖ ≥ 10⁻⁸（才能产生足够大的 pH 突跃）'
+      '计量点浓度 $c_{\\text{sp}}$ = ($c_{\\text{酸}} V_{\\text{酸}}$) / ($V_{\\text{酸}} + V_{\\text{碱}}$)（别忘了体积相加稀释了！）',
+      '一元弱酸能被强碱直接准确滴定的可行性判据：$c_{\\text{酸}} \\cdot K_a^\\ominus \\ge 10^{-8}$（才能产生足够大的 pH 突跃）'
     ],
     invalidWhen: [
       '强碱滴定弱酸（如 NaOH 滴 HAc）计量点生成 NaAc 显碱性（pH ≈ 8.7），却选用了酸性变色的甲基橙（会产生巨大负误差！）',
-      '计算计量点浓度 c_sp 时忘记把酸与碱体积相加（等浓度等体积中和时，盐浓度 c_sp 是原酸浓度的一半！）'
+      '计算计量点浓度 $c_{\\text{sp}}$ 时忘记把酸与碱体积相加（等浓度等体积中和时，盐浓度 $c_{\\text{sp}}$ 是原酸浓度的一半！）'
     ],
     unitTraps: [
       '常见误区：0.10 mol/L NaOH 滴定 0.10 mol/L HAc，计量点 NaAc 浓度是 0.050 mol/L，不是 0.10 mol/L！'
     ],
     symbols: [
-      { symbolLatex: 'c_{\\text{sp}}', meaning: '化学计量点处生成盐的浓度', unit: 'mol·L⁻¹', trapNote: '必须除以 (V_酸 + V_碱)！' }
+      { symbolLatex: 'c_{\\text{sp}}', meaning: '化学计量点处生成盐的浓度', unit: 'mol·L⁻¹', trapNote: '必须除以 ($V_{\\text{酸}} + V_{\\text{碱}}$)！' }
     ],
     derivation: [
       {
@@ -336,7 +336,7 @@ export const CH6_CHAPTER: Chapter = {
       subtitle: 'ΔG° = -zFE°、lg K° 计算与 Latimer 图歧化判断',
       keyPoints: [
         '求 K° 切记确定配平总反应中的转移电子数 z。',
-        '元素电势图按化合价从左到右降低排列，只要右边的电势大于左边（E_右 > E_左），中间物种就自发歧化。'
+        '元素电势图按化合价从左到右降低排列，只要右边的电势大于左边（$E_{\\text{右}} > E_{\\text{左}}$），中间物种就自发歧化。'
       ],
       formulaIds: ['ch6-electro-thermo', 'ch6-latimer'],
       examples: []
@@ -510,12 +510,12 @@ export const CH6_PROBLEMS: Problem[] = [
         id: 'c2',
         phrase: 'MnO₄²⁻ 能否稳定存在',
         options: [
-          'E_右° (+2.26 V) > E_左° (+0.56 V)，右大左小，MnO₄²⁻ 自发歧化，不能稳定存在',
-          'E_右° > E_左°，所以非常稳定',
+          '$E_{\\text{右}}^\\ominus$ (+2.26 V) > $E_{\\text{左}}^\\ominus$ (+0.56 V)，右大左小，MnO₄²⁻ 自发歧化，不能稳定存在',
+          '$E_{\\text{右}}^\\ominus > E_{\\text{左}}^\\ominus$，所以非常稳定',
           '需查温度才能判断'
         ],
         correctIndex: 0,
-        translation: 'E_右° = +2.26 V > E_左° = +0.56 V ⟹ 剧烈歧化为 MnO₄⁻ 和 MnO₂',
+        translation: '$E_{\\text{右}}^\\ominus$ = +2.26 $V > E_{\\text{左}}^\\ominus$ = +0.56 V ⟹ 剧烈歧化为 MnO₄⁻ 和 MnO₂',
         explanation: '这正是中学/大学实验“锰酸钾（墨绿色）加酸立刻歧化出高锰酸钾（紫红）和二氧化锰（褐黑沉淀）”的热力学解释！'
       }
     ],
@@ -529,7 +529,7 @@ export const CH6_PROBLEMS: Problem[] = [
         },
         {
           formulaId: 'ch6-emf',
-          whyWrong: 'E_+ - E_- 求的是完整电池反应电动势（相减），而跨步是把两个同方向还原半反应合并，需要按 z 加权平均。'
+          whyWrong: '$E_+ - E_-$ 求的是完整电池反应电动势（相减），而跨步是把两个同方向还原半反应合并，需要按 z 加权平均。'
         }
       ],
       decisionSummary: '使用元素电势图加权公式 E₃° = (z₁E₁° + z₂E₂°) / (z₁ + z₂)，再用“右大左小就歧化”判断中间态。'
@@ -548,7 +548,7 @@ export const CH6_PROBLEMS: Problem[] = [
       },
       {
         title: '判定中间价态 MnO₄²⁻ 的歧化倾向',
-        description: '比较 MnO₄²⁻ 左右电对：E_右°(+2.26 V) > E_左°(+0.56 V)，电动势 E = 2.26 - 0.56 = +1.70 V > 0，故在酸性中彻底歧化。',
+        description: '比较 MnO₄²⁻ 左右电对：$E_{\\text{右}}^\\ominus(+2.26 V) > E_{\\text{左}}^\\ominus(+0.56 V)$，电动势 E = 2.26 - 0.56 = +1.70 V > 0，故在酸性中彻底歧化。',
         calculationLatex: '3\\,\\text{MnO}_4^{2-} + 4\\,\\text{H}^+ \\longrightarrow 2\\,\\text{MnO}_4^- + \\text{MnO}_2\\downarrow + 2\\,\\text{H}_2\\text{O}',
         formulaIds: ['ch6-latimer', 'ch6-emf'],
         clueIds: ['c2']
@@ -564,13 +564,13 @@ export const CH6_PROBLEMS: Problem[] = [
     title: '由电动势 E° 跨章求解反应标准平衡常数 K°',
     domain: 'engineering',
     difficulty: '进阶',
-    stem: '298.15 K 时，已知 E°(Fe³⁺/Fe²⁺) = +0.771 V，E°(I₂/I⁻) = +0.535 V。写出反应 2Fe³⁺ + 2I⁻ ⇌ 2Fe²⁺ + I₂ 的标准电动势 E°，并计算该反应在 298.15 K 下的标准平衡常数 K^⊖。（注：按科学计数法或约数选择）',
+    stem: '298.15 K 时，已知 E°(Fe³⁺/Fe²⁺) = +0.771 V，E°(I₂/I⁻) = +0.535 V。写出反应 2Fe³⁺ + 2I⁻ ⇌ 2Fe²⁺ + I₂ 的标准电动势 E°，并计算该反应在 298.15 K 下的标准平衡常数 $K^\\ominus$。（注：按科学计数法或约数选择）',
     stemSegments: [
       { text: '298.15 K 时，已知 E°(Fe³⁺/Fe²⁺) = +0.771 V，E°(I₂/I⁻) = +0.535 V。反应 ' },
       { text: '2Fe³⁺ + 2I⁻ ⇌ 2Fe²⁺ + I₂', clueId: 'c1' },
       { text: ' 在 ' },
       { text: '298.15 K', clueId: 'c2' },
-      { text: ' 下的标准平衡常数 K^⊖ 约为多少？' }
+      { text: ' 下的标准平衡常数 $K^\\ominus$ 约为多少？' }
     ],
     clues: [
       {
@@ -589,36 +589,36 @@ export const CH6_PROBLEMS: Problem[] = [
         id: 'c2',
         phrase: '298.15 K',
         options: [
-          '298.15 K 可用便捷式 lg K^⊖ = z E° / 0.0592',
+          '298.15 K 可用便捷式 $\\lg K^\\ominus = z$ E° / 0.0592',
           '必须除以 8.314',
           '必须算 K = E° / 0.0592'
         ],
         correctIndex: 0,
-        translation: 'lg K^⊖ = (2 × 0.236) / 0.0592 = 7.973',
-        explanation: '若错用 z=1 会算成 K^⊖ = 10^3.99（相差一万倍！）。'
+        translation: '$\\lg K^\\ominus$ = (2 × 0.236) / 0.0592 = 7.973',
+        explanation: '若错用 z=1 会算成 $K^\\ominus = 10^{3.99}$（相差一万倍！）。'
       }
     ],
     formulaDecision: {
-      prompt: '由两个半反应标准电极电势求配平总反应的平衡常数 K^⊖，应选？',
+      prompt: '由两个半反应标准电极电势求配平总反应的平衡常数 $K^\\ominus$，应选？',
       correctFormulaId: 'ch6-electro-thermo',
       distractors: [
         {
           formulaId: 'ch6-nernst-298',
-          whyWrong: '能斯特方程算的是某个非标准电极的电势 E，而题目求的是整个反应的标准平衡常数 K^⊖。'
+          whyWrong: '能斯特方程算的是某个非标准电极的电势 E，而题目求的是整个反应的标准平衡常数 $K^\\ominus$。'
         },
         {
           formulaId: 'ch6-latimer',
           whyWrong: '这是两个不同元素（Fe 和 I）之间的反应，不是同一元素的 Latimer 图跨步。'
         }
       ],
-      decisionSummary: '先由 E° = E₊° - E₋° 求标准电动势，再代入 298 K 枢纽公式 lg K^⊖ = zE° / 0.0592（注意配平方程式的 z=2）。'
+      decisionSummary: '先由 E° = E₊° - E₋° 求标准电动势，再代入 298 K 枢纽公式 $\\lg K^\\ominus = zE^\\ominus / 0.0592$（注意配平方程式的 z=2）。'
     },
     answerType: 'choice',
     choices: [
-      'K^⊖ ≈ 9.4×10⁷（lg K^⊖ ≈ 7.97）',
-      'K^⊖ ≈ 9.7×10³（lg K^⊖ ≈ 3.99）',
-      'K^⊖ ≈ 8.8×10¹⁵（lg K^⊖ ≈ 15.95）',
-      'K^⊖ ≈ 1.1×10⁻⁸（lg K^⊖ ≈ -7.97）'
+      '$K^\\ominus \\approx 9.4\\times 10^7$（$\\lg K^\\ominus \\approx 7.97$）',
+      '$K^\\ominus \\approx 9.7\\times 10^3$（$\\lg K^\\ominus \\approx 3.99$）',
+      '$K^\\ominus \\approx 8.8\\times 10^{15}$（$\\lg K^\\ominus \\approx 15.95$）',
+      '$K^\\ominus \\approx 1.1\\times 10^{-8}$（$\\lg K^\\ominus$ ≈ -7.97）'
     ],
     correctChoiceIndex: 0,
     solutionSteps: [
@@ -630,14 +630,14 @@ export const CH6_PROBLEMS: Problem[] = [
         clueIds: ['c1']
       },
       {
-        title: '计算标准平衡常数 K^⊖',
-        description: '代入 298.15 K 电化学-平衡枢纽公式求 lg K^⊖ 与 K^⊖。',
+        title: '计算标准平衡常数 $K^\\ominus$',
+        description: '代入 298.15 K 电化学-平衡枢纽公式求 $\\lg K^\\ominus$ 与 $K^\\ominus$。',
         calculationLatex: '\\lg K^\\ominus = \\frac{z E^\\ominus}{0.0592} = \\frac{2 \\times 0.236}{0.0592} = 7.973 \\implies K^\\ominus = 10^{7.973} \\approx 9.4\\times 10^7',
         formulaIds: ['ch6-electro-thermo'],
         clueIds: ['c1', 'c2']
       }
     ],
-    examSummary: '算 K° 必检查：K^⊖ 的大小取决于方程式怎么配平（z 乘 2 则 lg K° 乘 2，即 K° 平方），而 E° 永远不随系数改变！'
+    examSummary: '算 K° 必检查：$K^\\ominus$ 的大小取决于方程式怎么配平（z 乘 2 则 lg K° 乘 2，即 K° 平方），而 E° 永远不随系数改变！'
   },
   {
     id: 'prob-ch6-4',
@@ -662,12 +662,12 @@ export const CH6_PROBLEMS: Problem[] = [
         id: 'c1',
         phrase: '100.0 mL',
         options: [
-          '原水样体积 V_样 = 0.1000 L，无需额外分取倍数，最后除以 0.1000 L 即可得每升含量',
+          '原水样体积 $V_{\\text{样}} = 0.1000$ L，无需额外分取倍数，最后除以 0.1000 L 即可得每升含量',
           '必须除以 1.000 L（漏掉除以 0.1 L 导致结果少 10 倍）',
           '需要乘 1000'
         ],
         correctIndex: 0,
-        translation: 'V_样 = 0.1000 L',
+        translation: '$V_{\\text{样}} = 0.1000$ L',
         explanation: '注意看清单位是“mg·L⁻¹”，水样只有 100.0 mL (0.1000 L)，所以要除以 0.1000 L！'
       },
       {
@@ -679,7 +679,7 @@ export const CH6_PROBLEMS: Problem[] = [
           '直接用 15.00 乘以 0.0100 算成 mol'
         ],
         correctIndex: 0,
-        translation: 'EDTA (Y⁴⁻) 永远与金属离子 1:1 螯合！n_M = 0.150 mmol',
+        translation: 'EDTA (Y⁴⁻) 永远与金属离子 1:1 螯合！$n_M = 0.150$ mmol',
         explanation: 'EDTA 最大的考试福利就是不论金属离子几价（+2/+3/+4），与 EDTA 的计量比一律为 1:1！'
       },
       {
@@ -717,7 +717,7 @@ export const CH6_PROBLEMS: Problem[] = [
     solutionSteps: [
       {
         title: '由 EDTA 1:1 计量比计算待测离子总毫摩尔数',
-        description: 'EDTA 与 Ca²⁺、Mg²⁺ 均呈 1:1 反应，n_总 = 0.0100 mol·L⁻¹ × 15.00 mL = 0.150 mmol。',
+        description: 'EDTA 与 Ca²⁺、Mg²⁺ 均呈 1:1 反应，$n_{\\text{总}} = 0.0100$ mol·L⁻¹ × 15.00 mL = 0.150 mmol。',
         calculationLatex: 'n(\\text{Ca}^{2+}+\\text{Mg}^{2+}) = 0.0100 \\times 15.00 = 0.150\\,\\text{mmol}',
         formulaIds: ['ch6-titration'],
         clueIds: ['c2']
@@ -771,7 +771,7 @@ export const CH6_PROBLEMS: Problem[] = [
         ],
         correctIndex: 0,
         translation: 'ln([H⁺]²) 中的 2 次方与分母上的 z = 2 恰好约掉！E = -0.06154 × 7.40',
-        explanation: '注意检查：p(H₂)/p^⊖ = 100/100 = 1，[H⁺] 平方项的 2 提出来刚好和 z=2 消去！'
+        explanation: '注意检查：$p(H_2)/p^\\ominus = 100/100 = 1$，[H⁺] 平方项的 2 提出来刚好和 z=2 消去！'
       }
     ],
     formulaDecision: {
@@ -787,7 +787,7 @@ export const CH6_PROBLEMS: Problem[] = [
           whyWrong: '此处求单个电极电势 E，不求反应 ΔG° 或 K°。'
         }
       ],
-      decisionSummary: '回归能斯特通用式 E = E° + (RT/(zF)) ln([Ox]^a / [Red]^b)，代入 T = 310.15 K。'
+      decisionSummary: '回归能斯特通用式 E = E° + (RT/(zF)) $\\ln ([Ox]^a / [Red]^b)$，代入 T = 310.15 K。'
     },
     answerType: 'numeric',
     numericAnswer: -0.455,
@@ -812,10 +812,10 @@ export const CH6_PROBLEMS: Problem[] = [
     title: '生成难溶盐沉淀对电极电势 E(Ag⁺/Ag) 的影响',
     domain: 'general',
     difficulty: '进阶',
-    stem: '298.15 K 时，已知 E°(Ag⁺/Ag) = +0.799 V，K_sp^⊖(AgCl) = 1.8×10⁻¹⁰。若向银电极半电池中加入过量 Cl⁻ 生成 AgCl 沉淀，并使平衡时 [Cl⁻] = 1.0 mol·L⁻¹，求此时该银电极的电极电势 E（即标准电对 AgCl/Ag 的 E°）（V）。',
+    stem: '298.15 K 时，已知 E°(Ag⁺/Ag) = +0.799 V，$K_{\\text{sp}}^\\ominus(AgCl) = 1.8\\times 10^{-10}$。若向银电极半电池中加入过量 Cl⁻ 生成 AgCl 沉淀，并使平衡时 [Cl⁻] = 1.0 mol·L⁻¹，求此时该银电极的电极电势 E（即标准电对 AgCl/Ag 的 E°）（V）。',
     stemSegments: [
       { text: '298.15 K 时，E°(Ag⁺/Ag) = +0.799 V，' },
-      { text: 'K_sp^⊖(AgCl) = 1.8×10⁻¹⁰', clueId: 'c1' },
+      { text: '$K_{\\text{sp}}^\\ominus(AgCl) = 1.8\\times 10^{-10}$', clueId: 'c1' },
       { text: '。向半电池加入过量 Cl⁻ 使' },
       { text: '平衡时 [Cl⁻] = 1.0 mol·L⁻¹', clueId: 'c2' },
       { text: '，求此时银电极电势 E（V）。' }
@@ -823,11 +823,11 @@ export const CH6_PROBLEMS: Problem[] = [
     clues: [
       {
         id: 'c1',
-        phrase: 'K_sp^⊖(AgCl) = 1.8×10⁻¹⁰',
+        phrase: '$K_{\\text{sp}}^\\ominus(AgCl) = 1.8\\times 10^{-10}$',
         options: [
-          '沉淀生成大幅拉低溶液中游离 [Ag⁺] = K_sp° / [Cl⁻]，进而拉低氧化型电势 E',
+          '沉淀生成大幅拉低溶液中游离 $[Ag^+] = K_{\\text{sp}}^\\ominus / [Cl^-]$，进而拉低氧化型电势 E',
           '沉淀生成会使 E 变得更正',
-          'K_sp° 不可与能斯特方程联立'
+          '$K_{\\text{sp}}^\\ominus$ 不可与能斯特方程联立'
         ],
         correctIndex: 0,
         translation: '沉淀把氧化型离子 Ag⁺ 锁进固体，[Ag⁺] 骤降导致电势大幅降低',
@@ -859,7 +859,7 @@ export const CH6_PROBLEMS: Problem[] = [
           whyWrong: '这是半电池电势受沉淀影响的计算，非滴定定量分析。'
         }
       ],
-      decisionSummary: '先由溶度积求游离 [Ag⁺] = K_sp° / [Cl⁻]，再代入 298 K 能斯特简化式求解 E。'
+      decisionSummary: '先由溶度积求游离 $[Ag^+] = K_{\\text{sp}}^\\ominus / [Cl^-]$，再代入 298 K 能斯特简化式求解 E。'
     },
     answerType: 'numeric',
     numericAnswer: 0.222,
@@ -868,7 +868,7 @@ export const CH6_PROBLEMS: Problem[] = [
     solutionSteps: [
       {
         title: '由溶度积求游离银离子浓度 [Ag⁺]',
-        description: '存在 AgCl 沉淀且 [Cl⁻] = 1.0 mol·L⁻¹ 时，[Ag⁺] = K_sp°(AgCl) / [Cl⁻]。',
+        description: '存在 AgCl 沉淀且 [Cl⁻] = 1.0 mol·L⁻¹ 时，$[Ag^+] = K_{\\text{sp}}^\\ominus(AgCl) / [Cl^-]$。',
         calculationLatex: '[\\text{Ag}^+] = \\frac{1.8\\times 10^{-10}}{1.0} = 1.8\\times 10^{-10}\\,\\text{mol}\\cdot\\text{L}^{-1}',
         formulaIds: ['ch5-ksp-s'],
         clueIds: ['c1', 'c2']
@@ -888,15 +888,15 @@ export const CH6_PROBLEMS: Problem[] = [
     chapterId: 'ch6',
     sectionId: 'ch6-sec2',
     angleTag: '热力学枢纽计算',
-    title: '由标准电极电势求反应标准吉布斯自由能变 Δ_r G_m^⊖（kJ·mol⁻¹）',
+    title: '由标准电极电势求反应标准吉布斯自由能变 $\\Delta_r G_m^\\ominus$（kJ·mol⁻¹）',
     domain: 'general',
     difficulty: '基础',
-    stem: '298.15 K 时，已知 E°(Fe³⁺/Fe²⁺) = +0.771 V，E°(Cu²⁺/Cu) = +0.342 V。计算反应 2Fe³⁺(aq) + Cu(s) ⇌ 2Fe²⁺(aq) + Cu²⁺(aq) 的标准摩尔吉布斯自由能变 Δ_r G_m^⊖（kJ·mol⁻¹）。',
+    stem: '298.15 K 时，已知 E°(Fe³⁺/Fe²⁺) = +0.771 V，E°(Cu²⁺/Cu) = +0.342 V。计算反应 2Fe³⁺(aq) + Cu(s) ⇌ 2Fe²⁺(aq) + Cu²⁺(aq) 的标准摩尔吉布斯自由能变 $\\Delta_r G_m^\\ominus$（kJ·mol⁻¹）。',
     stemSegments: [
       { text: '298.15 K 时，E°(Fe³⁺/Fe²⁺)=+0.771 V，E°(Cu²⁺/Cu)=+0.342 V。计算反应 ' },
       { text: '2Fe³⁺(aq) + Cu(s) ⇌ 2Fe²⁺(aq) + Cu²⁺(aq)', clueId: 'c1' },
       { text: ' 的 ' },
-      { text: 'Δ_r G_m^⊖（kJ·mol⁻¹）', clueId: 'c2' },
+      { text: '$\\Delta_r G_m^\\ominus$（kJ·mol⁻¹）', clueId: 'c2' },
       { text: '。' }
     ],
     clues: [
@@ -910,35 +910,35 @@ export const CH6_PROBLEMS: Problem[] = [
         ],
         correctIndex: 0,
         translation: 'E° = 0.771 - 0.342 = +0.429 V（不乘 2），总反应转移电子数 z = 2',
-        explanation: '电势 E° 与方程式系数无关，但算 Δ_r G_m^⊖ 时必须用总反应实际转移电子数 z = 2（1 个 Cu 失去 2e⁻）！'
+        explanation: '电势 E° 与方程式系数无关，但算 $\\Delta_r G_m^\\ominus$ 时必须用总反应实际转移电子数 z = 2（1 个 Cu 失去 2e⁻）！'
       },
       {
         id: 'c2',
-        phrase: 'Δ_r G_m^⊖（kJ·mol⁻¹）',
+        phrase: '$\\Delta_r G_m^\\ominus$（kJ·mol⁻¹）',
         options: [
           '公式 -zFE° 算出的单位是 J·mol⁻¹，必须除以 1000 化为 kJ·mol⁻¹，且注意负号！',
           '直接得出 -82784 kJ·mol⁻¹',
           '忘记负号算出正值'
         ],
         correctIndex: 0,
-        translation: 'Δ_r G_m^⊖ = -2 × 96485 × 0.429 / 1000 = -82.8 kJ·mol⁻¹',
-        explanation: '自发电池反应（E° > 0）的 Δ_r G_m^⊖ 必定为负（< 0），而且量级通常在几十到几百 kJ·mol⁻¹！'
+        translation: '$\\Delta_r G_m^\\ominus$ = -2 × 96485 × 0.429 / 1000 = -82.8 kJ·mol⁻¹',
+        explanation: '自发电池反应（E° > 0）的 $\\Delta_r G_m^\\ominus$ 必定为负（< 0），而且量级通常在几十到几百 kJ·mol⁻¹！'
       }
     ],
     formulaDecision: {
-      prompt: '将电池标准电动势 E° 直接换算为 Δ_r G_m^⊖，应选？',
+      prompt: '将电池标准电动势 E° 直接换算为 $\\Delta_r G_m^\\ominus$，应选？',
       correctFormulaId: 'ch6-electro-thermo',
       distractors: [
         {
           formulaId: 'ch6-nernst-298',
-          whyWrong: '各组分处于标准态且题目要求 Δ_r G_m^⊖。'
+          whyWrong: '各组分处于标准态且题目要求 $\\Delta_r G_m^\\ominus$。'
         },
         {
           formulaId: 'ch2-gibbs',
           whyWrong: '题干未给出 ΔH° 与 ΔS° 数据。'
         }
       ],
-      decisionSummary: '先求 E° = E₊° - E₋° = +0.429 V，再代入 Δ_r G_m^⊖ = -zFE°（z = 2）并由 J 化 kJ。'
+      decisionSummary: '先求 E° = E₊° - E₋° = +0.429 V，再代入 $\\Delta_r G_m^\\ominus$ = -zFE°（z = 2）并由 J 化 kJ。'
     },
     answerType: 'numeric',
     numericAnswer: -82.8,
@@ -953,7 +953,7 @@ export const CH6_PROBLEMS: Problem[] = [
         clueIds: ['c1']
       },
       {
-        title: '计算 Δ_r G_m^⊖ 并换算为 kJ·mol⁻¹',
+        title: '计算 $\\Delta_r G_m^\\ominus$ 并换算为 kJ·mol⁻¹',
         description: '代入 F = 96485 C·mol⁻¹，注意 J·mol⁻¹ 除以 1000 化为 kJ·mol⁻¹。',
         calculationLatex: '\\Delta_r G_m^\\ominus = -z F E^\\ominus = -2 \\times 96485 \\times 0.429 \\times 10^{-3} \\approx -82.8\\,\\text{kJ}\\cdot\\text{mol}^{-1}',
         formulaIds: ['ch6-electro-thermo'],
@@ -988,7 +988,7 @@ export const CH6_PROBLEMS: Problem[] = [
           '应该除以 10'
         ],
         correctIndex: 0,
-        translation: '稀释分取倍数 V_总 / V_分 = 250 / 25.00 = 10',
+        translation: '稀释分取倍数 $V_{\\text{总}} / V_{\\text{分}} = 250 / 25.00 = 10$',
         explanation: '只取了 1/10 出来滴定，算全样质量分数前一定要乘回 10 倍！'
       },
       {
@@ -1062,12 +1062,12 @@ export const CH6_PROBLEMS: Problem[] = [
         id: 'c1',
         phrase: '20.00 mL 0.100 mol·L⁻¹ HAc（Ka° = 1.76×10⁻⁵）至化学计量点',
         options: [
-          '恰好消耗 20.00 mL NaOH，总体积变为 40.00 mL，故生成的 NaAc 浓度减半：c_sp = 0.0500 mol·L⁻¹',
+          '恰好消耗 20.00 mL NaOH，总体积变为 40.00 mL，故生成的 NaAc 浓度减半：$c_{\\text{sp}} = 0.0500$ mol·L⁻¹',
           '生成的 NaAc 浓度仍等于 0.100 mol·L⁻¹',
           '化学计量点时溶液恰好呈中性 pH = 7.00'
         ],
         correctIndex: 0,
-        translation: 'V_总 = 40.00 mL ⟹ c_sp(Ac⁻) = 0.0500 mol·L⁻¹，按强碱弱酸盐水解计算',
+        translation: '$V_{\\text{总}} = 40.00\\;\\text{mL} \\implies c_{\\text{sp}}(\\text{Ac}^-) = 0.0500\\;\\text{mol}\\cdot\\text{L}^{-1}$，按强碱弱酸盐水解计算',
         explanation: '计量点最常丢分就是忘记“酸与碱体积相加，盐浓度减半”！'
       },
       {
@@ -1079,7 +1079,7 @@ export const CH6_PROBLEMS: Problem[] = [
           '化学计量点 pH 一定用石蕊'
         ],
         correctIndex: 0,
-        translation: 'pH_sp = 8.73（碱性）⟹ 必选酚酞；若误选甲基橙会在 pH≈4 时提前变色导致严重负误差',
+        translation: '$pH_{\\text{sp}} = 8.73$（碱性）⟹ 必选酚酞；若误选甲基橙会在 pH≈4 时提前变色导致严重负误差',
         explanation: '指示剂变色范围必须落在滴定突跃范围内（最好覆盖计量点）。'
       }
     ],
@@ -1096,7 +1096,7 @@ export const CH6_PROBLEMS: Problem[] = [
           whyWrong: 'ch6-titration 只算出消耗体积，不能求出溶液的 pH 和指示剂选择。'
         }
       ],
-      decisionSummary: '先算稀释后的 c_sp = 0.0500 mol·L⁻¹，再用盐水解 [OH⁻] = √(c_sp · Kw°/Ka°) 得 pH=8.73，匹配酚酞。'
+      decisionSummary: '先算稀释后的 $c_{\\text{sp}} = 0.0500$ mol·L⁻¹，再用盐水解 $[OH^-] = \\sqrt{c_{\\text{sp}} \\cdot K_{w}^\\ominus/K_{a}^\\ominus}$ 得 pH=8.73，匹配酚酞。'
     },
     answerType: 'choice',
     choices: [
@@ -1108,7 +1108,7 @@ export const CH6_PROBLEMS: Problem[] = [
     correctChoiceIndex: 0,
     solutionSteps: [
       {
-        title: '计算计量点盐浓度 c_sp 与 Kb°(Ac⁻)',
+        title: '计算计量点盐浓度 $c_{\\text{sp}}$ 与 Kb°(Ac⁻)',
         description: 'V(NaOH) = 20.00 mL，总体积 40.00 mL 使浓度减半；Kb° = 1.0×10⁻¹⁴ / 1.76×10⁻⁵ = 5.68×10⁻¹⁰。',
         calculationLatex: 'c_{\\text{sp}} = \\frac{0.100\\times 20.00}{20.00 + 20.00} = 0.0500\\,\\text{mol}\\cdot\\text{L}^{-1}',
         formulaIds: ['ch6-titration-ep', 'ch4-kw-conj'],

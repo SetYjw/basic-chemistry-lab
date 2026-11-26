@@ -71,9 +71,9 @@ const ExampleCard: React.FC<{ example: WorkedExample }> = ({ example }) => {
                 }`}
               >
                 <span className="font-semibold text-amber-300 mr-1">线索 {idx + 1}:</span>
-                <span className="text-slate-200">“{clue.phrase}”</span>
+                <span className="text-slate-200">“<RichChemText text={clue.phrase} disableLinks />”</span>
                 <span className="mx-1.5 text-slate-500">→</span>
-                <span className="text-sky-200">{clue.translation}</span>
+                <span className="text-sky-200"><RichChemText text={clue.translation} disableLinks /></span>
               </button>
             );
           })}
@@ -99,7 +99,7 @@ const ExampleCard: React.FC<{ example: WorkedExample }> = ({ example }) => {
                   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-sky-500/20 text-xs text-sky-300 tabular-nums">
                     {idx + 1}
                   </span>
-                  <span>{step.title}</span>
+                  <span><RichChemText text={step.title} /></span>
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5">
                   {step.formulaIds.map((fid) => (
@@ -162,8 +162,8 @@ export const LearnView: React.FC<LearnViewProps> = ({
             <h1 className="text-2xl sm:text-3xl font-bold text-slate-50 tracking-tight">
               {chapter.title}
             </h1>
-            <p className="text-sm text-slate-400">{chapter.subtitle}</p>
-            <p className="text-sm leading-relaxed text-slate-300 pt-1">{chapter.overview}</p>
+            <p className="text-sm text-slate-400"><RichChemText text={chapter.subtitle} /></p>
+            <p className="text-sm leading-relaxed text-slate-300 pt-1"><RichChemText text={chapter.overview} /></p>
           </div>
 
           <button
@@ -180,7 +180,7 @@ export const LearnView: React.FC<LearnViewProps> = ({
           <Lightbulb className="h-4 w-4 text-sky-400 shrink-0 mt-0.5" />
           <div>
             <span className="font-semibold text-sky-300">核心物理图像：</span>
-            {chapter.coreIdea}
+            <RichChemText text={chapter.coreIdea} />
           </div>
         </div>
       </header>
@@ -202,8 +202,8 @@ export const LearnView: React.FC<LearnViewProps> = ({
               {/* Section Header */}
               <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800 pb-4">
                 <div>
-                  <h2 className="text-lg sm:text-xl font-bold text-slate-100">{section.title}</h2>
-                  <p className="mt-1 text-xs sm:text-sm text-slate-400">{section.subtitle}</p>
+                  <h2 className="text-lg sm:text-xl font-bold text-slate-100"><RichChemText text={section.title} /></h2>
+                  <p className="mt-1 text-xs sm:text-sm text-slate-400"><RichChemText text={section.subtitle} /></p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <button
@@ -277,7 +277,7 @@ export const LearnView: React.FC<LearnViewProps> = ({
                           <span className="rounded-md bg-slate-800 px-2 py-0.5 text-xs text-slate-300">
                             {f.tierLabel}
                           </span>
-                          <h3 className="text-base font-bold text-slate-100">{f.name}</h3>
+                          <h3 className="text-base font-bold text-slate-100"><RichChemText text={f.name} /></h3>
                         </div>
 
                         <div className="flex items-center gap-2">
@@ -304,7 +304,7 @@ export const LearnView: React.FC<LearnViewProps> = ({
                         </div>
                       </div>
 
-                      <p className="mt-2 text-sm text-slate-300">{f.summary}</p>
+                      <p className="mt-2 text-sm text-slate-300"><RichChemText text={f.summary} /></p>
 
                       <div className="mt-3 rounded-lg border border-slate-800 bg-[#0A101D] px-4 py-3 text-sky-100">
                         <MathBlock latex={f.latex} displayMode />

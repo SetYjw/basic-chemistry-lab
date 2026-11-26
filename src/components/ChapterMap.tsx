@@ -4,6 +4,7 @@ import { FORMULAS_BY_ID } from '../data';
 import { useFormulaDrawer } from '../context/FormulaDrawerContext';
 import type { ChapterId, Formula, FormulaTier } from '../types/chemistry';
 import { MathBlock } from './MathBlock';
+import { RichChemText } from './RichChemText';
 
 interface ChapterMapProps {
   chapterId: ChapterId;
@@ -239,7 +240,7 @@ export const ChapterMap: React.FC<ChapterMapProps> = ({ chapterId, formulas }) =
                   )}
                 </div>
                 <div className="text-xs font-semibold text-slate-100 truncate">
-                  {f.shortName}
+                  <RichChemText text={f.shortName} disableLinks />
                 </div>
                 <div className="text-[11px] text-sky-200/95 overflow-x-hidden whitespace-nowrap">
                   <MathBlock latex={f.mapLatex || f.latex} />
@@ -272,7 +273,7 @@ export const ChapterMap: React.FC<ChapterMapProps> = ({ chapterId, formulas }) =
                   >
                     <div className="min-w-0">
                       <div className="text-xs font-semibold text-slate-100">
-                        {f.code} {f.shortName}
+                        {f.code} <RichChemText text={f.shortName} disableLinks />
                       </div>
                       <div className="text-[11px] text-sky-200/90 mt-1 overflow-x-auto">
                         <MathBlock latex={f.mapLatex || f.latex} />

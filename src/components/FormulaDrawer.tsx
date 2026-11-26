@@ -16,6 +16,7 @@ import { useFormulaDrawer } from '../context/FormulaDrawerContext';
 import { useProgress } from '../context/ProgressContext';
 import { MathBlock } from './MathBlock';
 import { FormulaLinkPill, RichChemText } from './RichChemText';
+import { stripLatexForPlainText } from '../utils/chemText';
 
 export const FormulaDrawer: React.FC = () => {
   const {
@@ -60,7 +61,7 @@ export const FormulaDrawer: React.FC = () => {
       {/* Drawer Panel */}
       <aside
         role="dialog"
-        aria-label={`公式详情：${formula.name}`}
+        aria-label={stripLatexForPlainText(`公式详情：${formula.name}`)}
         className="relative z-10 flex h-full w-full max-w-2xl flex-col border-l border-slate-700/50 bg-[#0F172A] shadow-2xl"
       >
         {/* Top bar + Breadcrumb Chain */}
@@ -135,7 +136,11 @@ export const FormulaDrawer: React.FC = () => {
                           : 'hover:bg-slate-800 hover:text-sky-300 cursor-pointer'
                       }`}
                     >
-                      {item ? `${item.code} ${item.shortName}` : fid}
+                      {item ? (
+                        <RichChemText text={`${item.code} ${item.shortName}`} disableLinks />
+                      ) : (
+                        fid
+                      )}
                     </button>
                   </React.Fragment>
                 );
@@ -148,8 +153,12 @@ export const FormulaDrawer: React.FC = () => {
         <div className="flex-1 overflow-y-auto px-5 py-5 space-y-5">
           {/* Title & Core Equation */}
           <div>
-            <h2 className="text-xl font-bold text-slate-50 tracking-tight">{formula.name}</h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-slate-300">{formula.summary}</p>
+            <h2 className="text-xl font-bold text-slate-50 tracking-tight">
+              <RichChemText text={formula.name} inDrawer />
+            </h2>
+            <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
+              <RichChemText text={formula.summary} inDrawer />
+            </p>
             <div className="mt-3 rounded-xl border border-sky-400/30 bg-[#0A101D] px-4 py-4 text-center text-sky-100 shadow-inner">
               <MathBlock latex={formula.latex} displayMode />
             </div>
@@ -216,12 +225,16 @@ export const FormulaDrawer: React.FC = () => {
                         <MathBlock latex={sym.symbolLatex} />
                       </td>
                       <td className="px-3 py-2.5 text-slate-200">
-                        <div>{sym.meaning}</div>
+                        <div><RichChemText text={sym.meaning} inDrawer /></div>
                         {sym.trapNote && (
-                          <div className="mt-0.5 text-xs text-rose-300">⚠ {sym.trapNote}</div>
+                          <div className="mt-0.5 text-xs text-rose-300">
+                            ⚠ <RichChemText text={sym.trapNote} inDrawer />
+                          </div>
                         )}
                       </td>
-                      <td className="px-3 py-2.5 text-slate-300 tabular-nums">{sym.unit}</td>
+                      <td className="px-3 py-2.5 text-slate-300 tabular-nums">
+                        <RichChemText text={sym.unit} inDrawer />
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -245,7 +258,7 @@ export const FormulaDrawer: React.FC = () => {
                     <span className="flex h-5 w-5 items-center justify-center rounded-full bg-sky-500/20 text-[11px] tabular-nums">
                       {idx + 1}
                     </span>
-                    <span>{step.title}</span>
+                    <span><RichChemText text={step.title} inDrawer /></span>
                   </div>
                   <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
                     <RichChemText text={step.explanation} inDrawer />

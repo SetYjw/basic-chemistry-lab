@@ -14,15 +14,15 @@ export const CH4_FORMULAS: Formula[] = [
     mapLatex: 'K_a^\\ominus \\cdot K_b^\\ominus = K_w^\\ominus',
     summary: '在酸碱质子理论中，同一对共轭酸碱的强度呈反比，已知酸的 Ka° 即可立即求其共轭碱（或盐水解）的 Kb°。',
     conditions: [
-      '298.15 K（25 °C）稀水溶液中 K_w^⊖ = 1.0×10⁻¹⁴，pK_w^⊖ = 14.00',
+      '298.15 K（25 °C）稀水溶液中 $K_w^\\ominus = 1.0\\times 10^{-14}$，$pK_w^\\ominus = 14.00$',
       '若为多元酸共轭对，必须严格配对：如 H₂CO₃ 的 Ka1° 配 HCO₃⁻ 的 Kb2°；HCO₃⁻ 的 Ka2° 配 CO₃²⁻ 的 Kb1°！'
     ],
     invalidWhen: [
       '多元酸配错阶次（如误把 H₂PO₄⁻ 的 Ka2° 与 H₃PO₄ 去乘，实则应与 HPO₄²⁻ 配对）',
-      '非 25 °C（如 37 °C 人体体温下 K_w ≈ 2.4×10⁻¹⁴，中性 pH ≈ 6.81 而不是 7.00！）'
+      '非 25 °C（如 37 °C 人体体温下 $K_w \\approx 2.4\\times 10^{-14}$，中性 pH ≈ 6.81 而不是 7.00！）'
     ],
     unitTraps: [
-      '注意方括号 [H⁺] 在标准平衡式里均已省略除以标准浓度 c^⊖ = 1 mol·L⁻¹，常数无量纲'
+      '注意方括号 [H⁺] 在标准平衡式里均已省略除以标准浓度 $c^\\ominus = 1$ mol·L⁻¹，常数无量纲'
     ],
     symbols: [
       { symbolLatex: 'K_w^\\ominus', meaning: '水的标准离子积常数', unit: '1' },
@@ -31,13 +31,13 @@ export const CH4_FORMULAS: Formula[] = [
     derivation: [
       {
         title: '将 HA 解离与 A⁻ 水解（碱解离）方程式相加',
-        explanation: 'HA ⇌ H⁺ + A⁻（K_a^⊖）与 A⁻ + H₂O ⇌ HA + OH⁻（K_b^⊖）两式相加恰好为水的自偶电离 H₂O ⇌ H⁺ + OH⁻（K_w^⊖）。',
+        explanation: 'HA ⇌ H⁺ + A⁻（$K_a^\\ominus$）与 A⁻ + H₂O ⇌ HA + OH⁻（$K_b^\\ominus$）两式相加恰好为水的自偶电离 H₂O ⇌ H⁺ + OH⁻（$K_w^\\ominus$）。',
         latex: '\\text{由多重平衡规则：} K_a^\\ominus \\cdot K_b^\\ominus = K_w^\\ominus \\implies \\text{p}K_a^\\ominus + \\text{p}K_b^\\ominus = \\text{p}K_w^\\ominus = 14.00',
         refFormulaIds: ['ch3-k-std']
       }
     ],
     parentFormulaIds: [],
-    examTips: '看到算盐溶液（如 NaAc、Na₂CO₃、NH₄Cl）的 pH，脑子立刻把“盐水解常数 K_h”等同于“对应离子的 K_b^⊖ 或 K_a^⊖”！'
+    examTips: '看到算盐溶液（如 NaAc、Na₂CO₃、NH₄Cl）的 pH，脑子立刻把“盐水解常数 $K_h$”等同于“对应离子的 $K_b^\\ominus$ 或 $K_a^\\ominus$”！'
   },
   {
     id: 'ch4-weak-exact',
@@ -59,7 +59,7 @@ export const CH4_FORMULAS: Formula[] = [
       '直接手算解三次方程（考试不需要硬解三次方程，而是据此判断能否省去特定项）'
     ],
     unitTraps: [
-      '当计算出的 [H⁺] 接近 10⁻⁷ mol·L⁻¹ 时（如 c 极小或 Ka 极小），绝不可省略第二项水的贡献 K_w/[H⁺]！'
+      '当计算出的 [H⁺] 接近 10⁻⁷ mol·L⁻¹ 时（如 c 极小或 Ka 极小），绝不可省略第二项水的贡献 $K_w/[H^+]$！'
     ],
     symbols: [
       { symbolLatex: 'c', meaning: '弱酸分析浓度', unit: 'mol·L⁻¹' },
@@ -68,13 +68,13 @@ export const CH4_FORMULAS: Formula[] = [
     derivation: [
       {
         title: '由电荷平衡与物料平衡联立',
-        explanation: '质子平衡（PBE）：[H⁺] = [A⁻] + [OH⁻]。结合物料平衡 c = [HA] + [A⁻] 与解离平衡分布分数得 [A⁻] = c K_a / ([H⁺] + K_a)。',
+        explanation: '质子平衡（PBE）：[H⁺] = [A⁻] + [OH⁻]。结合物料平衡 c = [HA] + [A⁻] 与解离平衡分布分数得 $[A^-] = c K_a$ / ($[H^+] + K_a$)。',
         latex: '[\\text{H}^+] = [\\text{A}^-] + [\\text{OH}^-] = \\frac{c K_a^\\ominus}{[\\text{H}^+] + K_a^\\ominus} + \\frac{K_w^\\ominus}{[\\text{H}^+]}',
         refFormulaIds: ['ch4-kw-conj']
       }
     ],
     parentFormulaIds: ['ch4-kw-conj'],
-    examTips: '考试不会让你解三次方程，但会考你“什么时候可以略去水的电离、什么时候可以略去分母的 K_a（即略去已解离量 x）”！'
+    examTips: '考试不会让你解三次方程，但会考你“什么时候可以略去水的电离、什么时候可以略去分母的 $K_a$（即略去已解离量 x）”！'
   },
   {
     id: 'ch4-weak-quad',
@@ -89,24 +89,24 @@ export const CH4_FORMULAS: Formula[] = [
     mapLatex: '\\frac{[\\text{H}^+]^2}{c - [\\text{H}^+]} = K_a^\\ominus',
     summary: '忽略了水的电离，但保留了分母中酸的已解离部分（c - [H⁺]）；专治“中强酸或较稀弱酸（c/Ka < 500）”的高频考点！',
     conditions: [
-      '满足忽略水电离条件：c K_a^⊖ ≥ 20 K_w^⊖（即 25 °C 时 c K_a^⊖ ≥ 2.0×10⁻¹³）',
-      '但不满足最简式条件（即 c / K_a^⊖ < 500，解离度 α > 5%，不能忽略 x）'
+      '满足忽略水电离条件：$c K_a^\\ominus \\ge 20 K_w^\\ominus$（即 25 °C 时 $c K_a^\\ominus \\ge 2.0\\times 10^{-13}$）',
+      '但不满足最简式条件（即 $c / K_a^\\ominus < 500$，解离度 α > 5%，不能忽略 x）'
     ],
     invalidWhen: [
-      '极稀溶液或极弱酸（c K_a^⊖ < 20 K_w^⊖，此时水的自偶电离不可忽略）',
-      '求一元弱碱 [OH⁻] 时误代成 K_a^⊖（弱碱只需把公式中 [H⁺] 换为 [OH⁻]、K_a^⊖ 换为 K_b^⊖）'
+      '极稀溶液或极弱酸（$c K_a^\\ominus < 20 K_w^\\ominus$，此时水的自偶电离不可忽略）',
+      '求一元弱碱 [OH⁻] 时误代成 $K_a^\\ominus$（弱碱只需把公式中 [H⁺] 换为 [OH⁻]、$K_a^\\ominus$ 换为 $K_b^\\ominus$）'
     ],
     unitTraps: [
       '求根公式别忘了取正根（分子取 + 号）；弱碱算出的是 [OH⁻]，须用 14 - pOH 转为 pH！'
     ],
     symbols: [
       { symbolLatex: 'c', meaning: '弱酸或弱碱的分析浓度', unit: 'mol·L⁻¹' },
-      { symbolLatex: 'K_a^\\ominus', meaning: '弱酸解离常数（弱碱则用 K_b^⊖）', unit: '1' }
+      { symbolLatex: 'K_a^\\ominus', meaning: '弱酸解离常数（弱碱则用 $K_b^\\ominus$）', unit: '1' }
     ],
     derivation: [
       {
         title: '在精确式中略去水的电离项',
-        explanation: '当 c K_a^⊖ ≥ 20 K_w^⊖ 时，[OH⁻] ≪ [H⁺]，[[formula:ch4-weak-exact]] 退化为 [H⁺] ≈ [A⁻]。',
+        explanation: '当 $c K_a^\\ominus \\ge 20 K_w^\\ominus$ 时，[OH⁻] ≪ [H⁺]，[[formula:ch4-weak-exact]] 退化为 [H⁺] ≈ [A⁻]。',
         latex: '\\frac{[\\text{H}^+]^2}{c - [\\text{H}^+]} = K_a^\\ominus \\implies [\\text{H}^+]^2 + K_a^\\ominus [\\text{H}^+] - c K_a^\\ominus = 0',
         refFormulaIds: ['ch4-weak-exact']
       }
@@ -127,15 +127,15 @@ export const CH4_FORMULAS: Formula[] = [
     mapLatex: '[\\text{H}^+] = \\sqrt{c\\,K_a^\\ominus}',
     summary: '考场最常用的速算公式，但有双保险使用门槛！先判别再套用，避免“无脑开根号”踩坑。',
     conditions: [
-      '门槛 ①（忽略水电离）：c K_a^⊖ ≥ 20 K_w^⊖（即 ≥ 2.0×10⁻¹³）',
-      '门槛 ②（忽略已解离量，即 α ≤ 5%）：c / K_a^⊖ ≥ 500（部分教材写作 ≥ 400）'
+      '门槛 ①（忽略水电离）：$c K_a^\\ominus \\ge 20 K_w^\\ominus$（即 ≥ 2.0×10⁻¹³）',
+      '门槛 ②（忽略已解离量，即 α ≤ 5%）：$c / K_a^\\ominus \\ge 500$（部分教材写作 ≥ 400）'
     ],
     invalidWhen: [
-      'c / K_a^⊖ < 500（必须退回次简式 [[formula:ch4-weak-quad]] 解二次方程，否则相对误差 > 5%）',
-      'c K_a^⊖ < 20 K_w^⊖（比如 10⁻⁷ mol·L⁻¹ 弱酸/强酸，不可忽略水）'
+      '$c / K_a^\\ominus < 500$（必须退回次简式 [[formula:ch4-weak-quad]] 解二次方程，否则相对误差 > 5%）',
+      '$c K_a^\\ominus < 20 K_w^\\ominus$（比如 10⁻⁷ mol·L⁻¹ 弱酸/强酸，不可忽略水）'
     ],
     unitTraps: [
-      '算弱碱或强碱弱酸盐（如 NaAc、Na₂CO₃）时，用 √(c K_b) 算出来的是 [OH⁻]，记得 pH = 14 - (-lg[OH⁻])！'
+      '算弱碱或强碱弱酸盐（如 NaAc、Na₂CO₃）时，用 $\\sqrt{c K_b}$ 算出来的是 [OH⁻]，记得 pH = 14 - (-lg[OH⁻])！'
     ],
     symbols: [
       { symbolLatex: 'c', meaning: '弱酸（或弱碱、水解盐）初始浓度', unit: 'mol·L⁻¹' },
@@ -144,7 +144,7 @@ export const CH4_FORMULAS: Formula[] = [
     derivation: [
       {
         title: '在次简式分母中略去已解离的 [H⁺]',
-        explanation: '当 c / K_a^⊖ ≥ 500 时，[H⁺]/c ≤ 5%，故 [[formula:ch4-weak-quad]] 分母 c - [H⁺] ≈ c。',
+        explanation: '当 $c / K_a^\\ominus \\ge 500$ 时，[H⁺]/c ≤ 5%，故 [[formula:ch4-weak-quad]] 分母 c - [H⁺] ≈ c。',
         latex: '\\frac{[\\text{H}^+]^2}{c} \\approx K_a^\\ominus \\implies [\\text{H}^+] = \\sqrt{c\\, K_a^\\ominus}',
         refFormulaIds: ['ch4-weak-quad']
       }
@@ -165,8 +165,8 @@ export const CH4_FORMULAS: Formula[] = [
     mapLatex: '[\\text{A}^{2-}] \\approx K_{a2}^\\ominus',
     summary: '对二元或三元弱酸 H₂A，因第一步远大于第二步解离，求 pH 只看 Ka1°，而二价酸根 [A²⁻] 浓度恰好约等于 Ka2°！',
     conditions: [
-      '求 pH 只看第一步的判据：K_{a1}^⊖ / K_{a2}^⊖ ≥ 100（绝大多数无机/有机多元弱酸均满足，唯独硫酸 H₂SO₄ 不适用）',
-      '[A²⁻] ≈ K_{a2}^⊖ 成立前提：[H⁺] ≈ [HA⁻]（即来自第一步的 H⁺ 和 HA⁻ 远大于第二步解离）'
+      '求 pH 只看第一步的判据：$K_{a1}^\\ominus / K_{a2}^\\ominus \\ge 100$（绝大多数无机/有机多元弱酸均满足，唯独硫酸 H₂SO₄ 不适用）',
+      '$[A^{2-}] \\approx K_{a2}^\\ominus$ 成立前提：[H⁺] ≈ [HA⁻]（即来自第一步的 H⁺ 和 HA⁻ 远大于第二步解离）'
     ],
     invalidWhen: [
       '草酸 H₂C₂O₄（Ka1=5.6×10⁻², Ka2=5.4×10⁻⁵）：只看第一步可忽略第二步求 pH，但第一步 c/Ka1 常小于 500，要用二次方程！',
@@ -182,13 +182,13 @@ export const CH4_FORMULAS: Formula[] = [
     derivation: [
       {
         title: '由第二步解离平衡表达式直接消元',
-        explanation: '因为 K_{a1} ≫ K_{a2}，第一步产生近乎全部的 [H⁺] 与 [HA⁻]，即 [H⁺] ≈ [HA⁻]，代入第二步解离常数式。',
+        explanation: '因为 $K_{a1} \\gg K_{a2}$，第一步产生近乎全部的 [H⁺] 与 [HA⁻]，即 [H⁺] ≈ [HA⁻]，代入第二步解离常数式。',
         latex: 'K_{a2}^\\ominus = \\frac{[\\text{H}^+][\\text{A}^{2-}]}{[\\text{HA}^-]} \\xrightarrow{[\\text{H}^+] \\approx [\\text{HA}^-]} [\\text{A}^{2-}] \\approx K_{a2}^\\ominus',
         refFormulaIds: ['ch4-weak-simple']
       }
     ],
     parentFormulaIds: ['ch4-weak-simple'],
-    examTips: '看到求纯 H₂S/H₂CO₃ 溶液中二价阴离子浓度，直接秒选 K_{a2}^⊖；看到外加酸/碱控制了 pH，立刻用累积平衡 K_{a1}·K_{a2}！'
+    examTips: '看到求纯 H₂S/H₂CO₃ 溶液中二价阴离子浓度，直接秒选 $K_{a2}^\\ominus$；看到外加酸/碱控制了 pH，立刻用累积平衡 $K_{a1}\\cdot K_{a2}$！'
   },
   {
     id: 'ch4-amphiprotic',
@@ -203,7 +203,7 @@ export const CH4_FORMULAS: Formula[] = [
     mapLatex: '\\text{pH} \\approx \\frac{1}{2}(\\text{p}K_{a1}^\\ominus+\\text{p}K_{a2}^\\ominus)',
     summary: 'NaHCO₃、NaH₂PO₄、Na₂HPO₄ 以及电中性氨基酸等两性物质（既能给质子又能受质子）的 pH 近似与浓度无关。',
     conditions: [
-      '最简平均式 pH ≈ (pKa1 + pKa2)/2 需同时满足：c ≫ K_{a1}^⊖（c ≥ 10 K_{a1}）且 c K_{a2}^⊖ ≥ 20 K_w^⊖',
+      '最简平均式 pH ≈ (pKa1 + pKa2)/2 需同时满足：$c \\gg K_{a1}^\\ominus$（$c \\ge 10 K_{a1}$）且 $c K_{a2}^\\ominus \\ge 20 K_w^\\ominus$',
       '注意配对的必须是“该两性粒子作为共轭碱时的酸常数 Ka1”与“该两性粒子自身作为酸时的 Ka2”（如 Na₂HPO₄ 对应 H₂PO₄⁻ 的 Ka2 和 HPO₄²⁻ 的 Ka3！）'
     ],
     invalidWhen: [
@@ -344,7 +344,7 @@ export const CH4_CHAPTER: Chapter = {
       subtitle: 'H-H 方程及外加酸碱后的定量计算',
       keyPoints: [
         '缓冲液配制与选对：使目标 pH 尽量落入缓冲对共轭酸的 pKa° ± 1 范围内，且总浓度越大缓冲容量越大。',
-        '外加强酸/强碱的计算步骤：先写中和反应消耗量（求新 n_碱 与 n_酸），再代 H-H 方程！'
+        '外加强酸/强碱的计算步骤：先写中和反应消耗量（求新 $n_{\\text{碱}}$ 与 $n_{\\text{酸}}$），再代 H-H 方程！'
       ],
       formulaIds: ['ch4-buffer'],
       examples: [
@@ -531,7 +531,7 @@ export const CH4_PROBLEMS: Problem[] = [
       },
       {
         title: '代入缓冲方程反求碱/酸比',
-        description: '7.40 = 7.21 + lg([HPO₄²⁻]/[H₂PO₄⁻])，取反对数 10^0.19。',
+        description: '7.40 = 7.21 + lg([HPO₄²⁻]/[H₂PO₄⁻])，取反对数 $10^{0.19}$。',
         calculationLatex: '\\lg\\frac{[\\text{HPO}_4^{2-}]}{[\\text{H}_2\\text{PO}_4^-]} = 7.40 - 7.21 = 0.19 \\implies \\frac{[\\text{HPO}_4^{2-}]}{[\\text{H}_2\\text{PO}_4^-]} = 10^{0.19} \\approx 1.55',
         formulaIds: ['ch4-buffer'],
         clueIds: ['c1', 'c2']
@@ -580,7 +580,7 @@ export const CH4_PROBLEMS: Problem[] = [
           whyWrong: 'HPO₄²⁻ 同时具有水解成 H₂PO₄⁻ 和电离成 PO₄³⁻ 的倾向，只按一元弱碱算水解会忽视另一方向平衡。'
         }
       ],
-      decisionSummary: '采用两性物质公式 pH ≈ (pKa_左 + pKa_右)/2 = (pKa2° + pKa3°)/2。'
+      decisionSummary: '采用两性物质公式 pH ≈ ($pKa_{\\text{左}} + pKa_{\\text{右}}$)/2 = (pKa2° + pKa3°)/2。'
     },
     answerType: 'numeric',
     numericAnswer: 9.77,
@@ -702,7 +702,7 @@ export const CH4_PROBLEMS: Problem[] = [
           '需要解含三次方项而无法手算'
         ],
         correctIndex: 0,
-        translation: 'c/Ka° ≫ 500（可略分母中 [H⁺]），但 c·Ka° < 20 Kw°（绝不能省去 K_w°/[H⁺]！）',
+        translation: 'c/Ka° ≫ 500（可略分母中 [H⁺]），但 c·Ka° < 20 Kw°（绝不能省去 $K_w^\\ominus/[H^+]$！）',
         explanation: '因为 c/Ka 很大，精确式分母仍可近似成 c，化简为 [H⁺] = √(c·Ka° + Kw°)，刚好保留了水的贡献！'
       },
       {
@@ -728,7 +728,7 @@ export const CH4_PROBLEMS: Problem[] = [
         },
         {
           formulaId: 'ch4-weak-quad',
-          whyWrong: '次简式也忽略了水电离项 K_w°/[H⁺]，同样会算出 pH = 7.15。'
+          whyWrong: '次简式也忽略了水电离项 $K_w^\\ominus/[H^+]$，同样会算出 pH = 7.15。'
         }
       ],
       decisionSummary: '由精确式略去分母中的 [H⁺] 而保留水项：得到 [H⁺] = √(c·Ka° + Kw°)。'
@@ -746,7 +746,7 @@ export const CH4_PROBLEMS: Problem[] = [
         clueIds: ['c1', 'c2']
       }
     ],
-    examSummary: '极稀酸/极弱酸保命常识检验：酸的 pH 一定 ≤ 7.00，只要算出来 > 7 立刻回头加回 K_w°！'
+    examSummary: '极稀酸/极弱酸保命常识检验：酸的 pH 一定 ≤ 7.00，只要算出来 > 7 立刻回头加回 $K_w^\\ominus$！'
   },
   {
     id: 'prob-ch4-6',
@@ -775,7 +775,7 @@ export const CH4_PROBLEMS: Problem[] = [
         ],
         correctIndex: 0,
         translation: '纯 H₂S 水溶液中 [S²⁻] ≈ Ka2° = 1.3×10⁻¹³ mol·L⁻¹（与浓度 0.10 无关！）',
-        explanation: '因为 H⁺ 和 HS⁻ 几乎全部来自第一步解离，两者浓度相等并在第二步 K_a2 表达式中约去。'
+        explanation: '因为 H⁺ 和 HS⁻ 几乎全部来自第一步解离，两者浓度相等并在第二步 $K_a2$ 表达式中约去。'
       },
       {
         id: 'c2',
@@ -786,7 +786,7 @@ export const CH4_PROBLEMS: Problem[] = [
           '分母中 [H⁺] 取一次方而不是平方'
         ],
         correctIndex: 0,
-        translation: '[H⁺] = 0.10 mol·L⁻¹，[H₂S] ≈ 0.10，用两步乘积 K_{a1}·K_{a2} 求解',
+        translation: '[H⁺] = 0.10 mol·L⁻¹，[H₂S] ≈ 0.10，用两步乘积 $K_{a1}\\cdot K_{a2}$ 求解',
         explanation: '把两步电离方程式相加得 H₂S ⇌ 2H⁺ + S²⁻，K° = Ka1°·Ka2° = [H⁺]²[S²⁻]/[H₂S]！'
       }
     ],
@@ -918,7 +918,7 @@ export const CH4_PROBLEMS: Problem[] = [
           'NH₄Cl 是共轭碱，NH₃ 是共轭酸'
         ],
         correctIndex: 0,
-        translation: 'pKa°(NH₄⁺) = 9.25；n_始(NH₃) = 10.0 mmol，n_始(NH₄⁺) = 10.0 mmol',
+        translation: 'pKa°(NH₄⁺) = 9.25；$n_{\\text{始}}(NH_3) = 10.0$ mmol，$n_{\\text{始}}(NH_4^+) = 10.0$ mmol',
         explanation: '超级高频陷阱！缓冲方程用 pKa° 时必须代入共轭酸 NH₄⁺ 的 pKa°（14 - 4.75 = 9.25），千万别拿 NH₃ 的 pKb° 直接代！'
       },
       {
@@ -930,7 +930,7 @@ export const CH4_PROBLEMS: Problem[] = [
           '加酸后比值仍为 10.0 / 10.0'
         ],
         correctIndex: 0,
-        translation: 'n_新(碱 NH₃) = 9.00 mmol，n_新(酸 NH₄⁺) = 11.00 mmol',
+        translation: '$n_{\\text{新}}$(碱 NH₃) = 9.00 mmol，$n_{\\text{新}}$(酸 NH₄⁺) = 11.00 mmol',
         explanation: '加酸吃掉碱、生成酸：分子减、分母加，pH 略微降低但几乎稳住！'
       }
     ],
@@ -985,7 +985,7 @@ export const CH4_PROBLEMS: Problem[] = [
         id: 'c1',
         phrase: 'pH = 4.80 的高效缓冲溶液',
         options: [
-          '选共轭酸 pKa° 最接近目标 pH = 4.80 的体系（HAc/Ac⁻, pKa°=4.76），此时 c_碱/c_酸 ≈ 1:1 缓冲容量最大',
+          '选共轭酸 pKa° 最接近目标 pH = 4.80 的体系（HAc/Ac⁻, pKa°=4.76），此时 $c_{\\text{碱}}/c_{\\text{酸}} \\approx 1$:1 缓冲容量最大',
           '选任意一对，只要调比例到 100:1 即可',
           '选 NH₃/NH₄⁺（pKa°=9.25）抗酸能力最强'
         ],
@@ -1019,7 +1019,7 @@ export const CH4_PROBLEMS: Problem[] = [
           whyWrong: '与多元弱酸分步近似无关。'
         }
       ],
-      decisionSummary: '由 H-H 方程 pH = pKa° + lg(n_碱/n_酸) 直接看出比值决定 pH，且 1:1 靠近 pKa° 时缓冲容量峰值最高。'
+      decisionSummary: '由 H-H 方程 pH = pKa° + lg($n_{\\text{碱}}/n_{\\text{酸}}$) 直接看出比值决定 pH，且 1:1 靠近 pKa° 时缓冲容量峰值最高。'
     },
     answerType: 'choice',
     choices: [

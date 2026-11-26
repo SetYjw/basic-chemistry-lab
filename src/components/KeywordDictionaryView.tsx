@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { AlertTriangle, BookMarked, Search, Sparkles } from 'lucide-react';
 import { CHAPTERS, CHAPTERS_BY_ID, KEYWORDS } from '../data';
 import type { ChapterId } from '../types/chemistry';
+import { stripLatexForPlainText } from '../utils/chemText';
 import { FormulaLinkPill, RichChemText } from './RichChemText';
 
 export const KeywordDictionaryView: React.FC = () => {
@@ -14,10 +15,10 @@ export const KeywordDictionaryView: React.FC = () => {
       if (chapterFilter !== 'all' && kw.chapterId !== chapterFilter) return false;
       if (!q) return true;
       return (
-        kw.phrase.toLowerCase().includes(q) ||
-        kw.aliases.some((a) => a.toLowerCase().includes(q)) ||
-        kw.mathTranslation.toLowerCase().includes(q) ||
-        kw.trapWarning.toLowerCase().includes(q)
+        stripLatexForPlainText(kw.phrase).toLowerCase().includes(q) ||
+        kw.aliases.some((a) => stripLatexForPlainText(a).toLowerCase().includes(q)) ||
+        stripLatexForPlainText(kw.mathTranslation).toLowerCase().includes(q) ||
+        stripLatexForPlainText(kw.trapWarning).toLowerCase().includes(q)
       );
     });
   }, [query, chapterFilter]);
@@ -73,14 +74,16 @@ export const KeywordDictionaryView: React.FC = () => {
               <div className="space-y-3">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
-                    <h2 className="text-base font-bold text-amber-200">“{kw.phrase}”</h2>
+                    <h2 className="text-base font-bold text-amber-200">
+                      “<RichChemText text={kw.phrase} />”
+                    </h2>
                     <div className="mt-1 flex flex-wrap gap-1.5">
                       {kw.aliases.map((a, idx) => (
                         <span
                           key={idx}
                           className="rounded bg-slate-800/90 px-2 py-0.5 text-[11px] text-slate-400"
                         >
-                          {a}
+                          <RichChemText text={a} />
                         </span>
                       ))}
                     </div>
@@ -99,13 +102,13 @@ export const KeywordDictionaryView: React.FC = () => {
                     <RichChemText text={kw.mathTranslation} />
                   </p>
                   <p className="mt-1 text-xs text-slate-400 leading-relaxed">
-                    隐含假设：{kw.hiddenAssumptions}
+                    隐含假设：<RichChemText text={kw.hiddenAssumptions} />
                   </p>
                 </div>
 
                 <div className="rounded-xl border border-rose-500/25 bg-rose-500/8 p-3 text-xs leading-relaxed text-rose-200 flex items-start gap-2">
                   <AlertTriangle className="h-4 w-4 text-rose-400 shrink-0 mt-0.5" />
-                  <span>{kw.trapWarning}</span>
+                  <span><RichChemText text={kw.trapWarning} /></span>
                 </div>
               </div>
 

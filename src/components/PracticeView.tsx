@@ -12,8 +12,10 @@ import {
 import { CHAPTERS, PROBLEMS } from '../data';
 import { useProgress } from '../context/ProgressContext';
 import type { ChapterId } from '../types/chemistry';
+import { stripLatexForPlainText } from '../utils/chemText';
 import { ExamProblemPlayer } from './ExamProblemPlayer';
 import { GuidedProblemPlayer } from './GuidedProblemPlayer';
+import { RichChemText } from './RichChemText';
 
 interface PracticeViewProps {
   initialChapterFilter?: ChapterId | 'all';
@@ -88,9 +90,10 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       if (statusFilter === 'wrong' && !progress.wrongProblemIds.includes(p.id)) return false;
       if (q) {
         const hit =
+          stripLatexForPlainText(p.title).toLowerCase().includes(q) ||
           p.title.toLowerCase().includes(q) ||
           p.angleTag.toLowerCase().includes(q) ||
-          p.stem.toLowerCase().includes(q);
+          stripLatexForPlainText(p.stem).toLowerCase().includes(q);
         if (!hit) return false;
       }
       return true;
@@ -308,7 +311,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                                 <ChevronRight className="h-3.5 w-3.5 text-slate-500 shrink-0" />
                               )}
                               <span className="text-[11px] font-semibold text-slate-200 truncate">
-                                {sec.title}
+                                <RichChemText text={sec.title} disableLinks />
                               </span>
                             </span>
                             <span className="text-[10px] text-slate-400 tabular-nums shrink-0">
@@ -352,7 +355,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                                       )}
                                     </div>
                                     <div className="mt-1 text-xs font-medium text-slate-100 line-clamp-2 leading-snug">
-                                      {p.title}
+                                      <RichChemText text={p.title} disableLinks />
                                     </div>
                                   </button>
                                 );

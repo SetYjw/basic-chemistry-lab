@@ -10,7 +10,7 @@ export const CONSTANTS: ChemistryConstant[] = [
     valueText: '8.314',
     numericValue: '8.314',
     unit: 'J·mol⁻¹·K⁻¹ (或 kPa·L·mol⁻¹·K⁻¹)',
-    note: '算 ΔH/ΔG/E_a 用 J；算渗透压 Π(kPa) 且 c 用 mol/L 时也直接代 8.314！'
+    note: '算 $\\Delta H/\\Delta G/E_a$ 用 J；算渗透压 Π(kPa) 且 c 用 mol/L 时也直接代 8.314！'
   },
   {
     id: 'const-f',

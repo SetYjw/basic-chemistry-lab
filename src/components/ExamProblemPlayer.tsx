@@ -105,13 +105,13 @@ export const ExamProblemPlayer: React.FC<ExamProblemPlayerProps> = ({
 
       {/* Stem (plain before submit; bidirectional clue highlights after submit) */}
       <div className="rounded-xl border border-slate-700/80 bg-[#0D1526] p-4 sm:p-5">
-        <h3 className="text-base font-bold text-slate-100 mb-3">{problem.title}</h3>
+        <h3 className="text-base font-bold text-slate-100 mb-3"><RichChemText text={problem.title} /></h3>
         <div className="text-sm sm:text-base leading-loose text-slate-100">
           {!submitted ? (
             <RichChemText text={problem.stem} />
           ) : (
             problem.stemSegments.map((seg, idx) => {
-              if (!seg.clueId) return <span key={idx}>{seg.text}</span>;
+              if (!seg.clueId) return <RichChemText key={idx} text={seg.text} />;
               const clueIndex = problem.clues.findIndex((c) => c.id === seg.clueId);
               const isActive = activeClueId === seg.clueId;
               return (
@@ -128,7 +128,7 @@ export const ExamProblemPlayer: React.FC<ExamProblemPlayerProps> = ({
                   }`}
                 >
                   <span className="mr-1 text-[11px] font-bold">[{clueIndex + 1}]</span>
-                  <span>{seg.text}</span>
+                  <span><RichChemText text={seg.text} disableLinks /></span>
                 </button>
               );
             })
@@ -179,7 +179,7 @@ export const ExamProblemPlayer: React.FC<ExamProblemPlayerProps> = ({
               className="w-full sm:w-72 rounded-lg border border-slate-700 bg-[#0A101D] px-3.5 py-2 text-sm text-slate-100 tabular-nums focus:border-sky-400 focus:outline-none"
             />
             {problem.answerUnit && (
-              <span className="text-sm text-slate-400">{problem.answerUnit}</span>
+              <span className="text-sm text-slate-400"><RichChemText text={problem.answerUnit} /></span>
             )}
           </div>
         )}
@@ -223,7 +223,8 @@ export const ExamProblemPlayer: React.FC<ExamProblemPlayerProps> = ({
                 </span>
                 {!isCorrect && problem.answerType === 'numeric' && (
                   <span className="ml-2 tabular-nums">
-                    参考答案：{problem.numericAnswer} {problem.answerUnit}
+                    参考答案：{problem.numericAnswer}{' '}
+                    {problem.answerUnit ? <RichChemText text={problem.answerUnit} /> : null}
                   </span>
                 )}
               </div>
@@ -263,7 +264,7 @@ export const ExamProblemPlayer: React.FC<ExamProblemPlayerProps> = ({
                     }`}
                   >
                     <span className="font-bold text-amber-300 mr-1">[{idx + 1}]</span>
-                    <span className="text-slate-200">{clue.translation}</span>
+                    <span className="text-slate-200"><RichChemText text={clue.translation} disableLinks /></span>
                   </button>
                 );
               })}
@@ -297,7 +298,7 @@ export const ExamProblemPlayer: React.FC<ExamProblemPlayerProps> = ({
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2 text-sm font-semibold text-slate-100">
                         <span>
-                          {idx + 1}. {step.title}
+                          {idx + 1}. <RichChemText text={step.title} />
                         </span>
                         {step.clueIds.map((cid) => {
                           const cIdx = problem.clues.findIndex((c) => c.id === cid);

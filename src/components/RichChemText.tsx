@@ -2,6 +2,7 @@ import React from 'react';
 import { BookOpen } from 'lucide-react';
 import { FORMULAS_BY_ID } from '../data';
 import { useFormulaDrawer } from '../context/FormulaDrawerContext';
+import { stripLatexForPlainText } from '../utils/chemText';
 import { MathBlock } from './MathBlock';
 
 interface FormulaLinkPillProps {
@@ -33,25 +34,75 @@ export const FormulaLinkPill: React.FC<FormulaLinkPillProps> = ({
     }
   };
 
+  const displayLabel = label || `${formula.code} ${formula.shortName}`;
+
   return (
     <button
       type="button"
       onClick={handleClick}
-      title={`溯源公式 ${formula.code}：${formula.name}`}
+      title={stripLatexForPlainText(`溯源公式 ${formula.code}：${formula.name}`)}
       className={`inline-flex items-center gap-1 rounded-md border border-sky-400/35 bg-sky-500/12 text-sky-300 hover:bg-sky-500/22 hover:border-sky-400/70 hover:text-sky-100 transition-colors cursor-pointer align-baseline ${
         compact ? 'px-1.5 py-0.5 text-xs' : 'px-2 py-0.5 text-xs font-medium'
       }`}
     >
       <BookOpen className="w-3 h-3 shrink-0 text-sky-400" />
-      <span>{label || `${formula.code} ${formula.shortName}`}</span>
+      <span>
+        <RichChemText text={displayLabel} disableLinks />
+      </span>
     </button>
   );
 };
+
+/**
+ * Fallback formatter for any stray un-delimited sub/superscripts inside plain text segments.
+ */
+function renderPlainWithSubSup(text: string): React.ReactNode {
+  const fallbackRegex = /([A-Za-z0-9ΔΠνραβγΘ⊖°′\)\]]+)([_^])(\{[^}]+\}|[A-Za-z0-9⊖°*+−\-′\u4e00-\u9fa5]+)/g;
+  if (!fallbackRegex.test(text)) {
+    return text;
+  }
+  fallbackRegex.lastIndex = 0;
+
+  const nodes: React.ReactNode[] = [];
+  let lastIdx = 0;
+  let match: RegExpExecArray | null;
+  let k = 0;
+
+  while ((match = fallbackRegex.exec(text)) !== null) {
+    if (match.index > lastIdx) {
+      nodes.push(text.slice(lastIdx, match.index));
+    }
+    const base = match[1];
+    const op = match[2];
+    let script = match[3];
+    if (script.startsWith('{') && script.endsWith('}')) {
+      script = script.slice(1, -1);
+    }
+    script = script.replace(/⊖/g, '°');
+    nodes.push(
+      <React.Fragment key={`fb-${k++}`}>
+        {base}
+        {op === '_' ? (
+          <sub className="text-[0.75em] leading-none">{script}</sub>
+        ) : (
+          <sup className="text-[0.75em] leading-none">{script}</sup>
+        )}
+      </React.Fragment>
+    );
+    lastIdx = match.index + match[0].length;
+  }
+
+  if (lastIdx < text.length) {
+    nodes.push(text.slice(lastIdx));
+  }
+  return nodes;
+}
 
 interface RichChemTextProps {
   text: string;
   className?: string;
   inDrawer?: boolean;
+  disableLinks?: boolean;
 }
 
 /**
@@ -64,8 +115,11 @@ interface RichChemTextProps {
 export const RichChemText: React.FC<RichChemTextProps> = ({
   text,
   className = '',
-  inDrawer = false
+  inDrawer = false,
+  disableLinks = false
 }) => {
+  if (!text) return null;
+
   const tokenRegex = /(\[\[formula:[^\]|]+(?:\|[^\]]+)?\]\]|\$\$[\s\S]+?\$\$|\$[^$]+?\$|\*\*[^*]+?\*\*)/g;
   const parts = text.split(tokenRegex);
 
@@ -77,6 +131,14 @@ export const RichChemText: React.FC<RichChemTextProps> = ({
         if (part.startsWith('[[formula:') && part.endsWith(']]')) {
           const inner = part.slice(10, -2);
           const [id, customLabel] = inner.split('|');
+          if (disableLinks) {
+            const f = FORMULAS_BY_ID[id.trim()];
+            return (
+              <React.Fragment key={idx}>
+                {customLabel?.trim() || (f ? `${f.code} ${f.shortName}` : id.trim())}
+              </React.Fragment>
+            );
+          }
           return (
             <span key={idx} className="mx-0.5 inline-block">
               <FormulaLinkPill formulaId={id.trim()} label={customLabel?.trim()} inDrawer={inDrawer} />
@@ -97,12 +159,12 @@ export const RichChemText: React.FC<RichChemTextProps> = ({
         if (part.startsWith('**') && part.endsWith('**')) {
           return (
             <strong key={idx} className="font-semibold text-slate-100">
-              {part.slice(2, -2)}
+              <RichChemText text={part.slice(2, -2)} inDrawer={inDrawer} disableLinks={disableLinks} />
             </strong>
           );
         }
 
-        return <React.Fragment key={idx}>{part}</React.Fragment>;
+        return <React.Fragment key={idx}>{renderPlainWithSubSup(part)}</React.Fragment>;
       })}
     </span>
   );

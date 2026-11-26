@@ -12,6 +12,7 @@ import {
 import { CHAPTERS, CHAPTERS_BY_ID, FORMULAS_BY_ID, PROBLEMS } from '../data';
 import { useFormulaDrawer } from '../context/FormulaDrawerContext';
 import { useProgress } from '../context/ProgressContext';
+import { RichChemText } from './RichChemText';
 
 interface MistakesViewProps {
   onRetryProblem: (problemId: string, mode: 'guided' | 'exam') => void;
@@ -240,7 +241,9 @@ export const MistakesView: React.FC<MistakesViewProps> = ({ onRetryProblem }) =>
                         移出错题本
                       </button>
                     </div>
-                    <div className="text-sm font-semibold text-slate-100">{p.title}</div>
+                    <div className="text-sm font-semibold text-slate-100">
+                      <RichChemText text={p.title} />
+                    </div>
                     <div className="flex flex-wrap gap-2 pt-1">
                       <button
                         type="button"
@@ -285,7 +288,7 @@ export const MistakesView: React.FC<MistakesViewProps> = ({ onRetryProblem }) =>
                   >
                     <div className="min-w-0">
                       <div className="text-xs font-semibold text-slate-100 truncate">
-                        {formula.code} {formula.name}
+                        {formula.code} <RichChemText text={formula.name} disableLinks />
                       </div>
                       <div className="text-[11px] text-slate-400 truncate mt-0.5">
                         {CHAPTERS_BY_ID[formula.chapterId]?.shortTitle}
@@ -320,10 +323,10 @@ export const MistakesView: React.FC<MistakesViewProps> = ({ onRetryProblem }) =>
                   >
                     <div className="min-w-0">
                       <div className="text-xs font-semibold text-amber-200 truncate">
-                        {f.code} {f.name}
+                        {f.code} <RichChemText text={f.name} disableLinks />
                       </div>
                       <div className="text-[11px] text-slate-400 truncate mt-0.5">
-                        {f.summary}
+                        <RichChemText text={f.summary} disableLinks />
                       </div>
                     </div>
                   </button>

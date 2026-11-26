@@ -219,12 +219,12 @@ export const GuidedProblemPlayer: React.FC<GuidedProblemPlayerProps> = ({
               ? '理工通用'
               : '综合高频'}
           </span>
-          <h3 className="text-base font-bold text-slate-100">{problem.title}</h3>
+          <h3 className="text-base font-bold text-slate-100"><RichChemText text={problem.title} /></h3>
         </div>
 
         <div className="text-sm sm:text-base leading-loose text-slate-100">
           {problem.stemSegments.map((seg, i) => {
-            if (!seg.clueId) return <span key={i}>{seg.text}</span>;
+            if (!seg.clueId) return <RichChemText key={i} text={seg.text} />;
             const clueIdx = problem.clues.findIndex((c) => c.id === seg.clueId);
             const isSolved = clueAnswers[seg.clueId] === problem.clues[clueIdx]?.correctIndex;
             const isSelected = activeClueId === seg.clueId;
@@ -242,7 +242,7 @@ export const GuidedProblemPlayer: React.FC<GuidedProblemPlayerProps> = ({
                 }`}
               >
                 <span className="mr-1 text-[11px] font-bold opacity-80">[{clueIdx + 1}]</span>
-                <span>{seg.text}</span>
+                <span><RichChemText text={seg.text} disableLinks /></span>
               </button>
             );
           })}
@@ -282,7 +282,7 @@ export const GuidedProblemPlayer: React.FC<GuidedProblemPlayerProps> = ({
               >
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <div className="text-xs sm:text-sm font-semibold text-amber-200">
-                    线索 [{idx + 1}]：“{clue.phrase}” 意味着什么？
+                    线索 [{idx + 1}]：“<RichChemText text={clue.phrase} disableLinks />” 意味着什么？
                   </div>
                   {solved && (
                     <span className="inline-flex items-center gap-1 text-xs text-emerald-300">
@@ -346,7 +346,7 @@ export const GuidedProblemPlayer: React.FC<GuidedProblemPlayerProps> = ({
             <Sparkles className="h-4 w-4" />
             <span>第 2 关：核对限定条件，选出唯一合法公式</span>
           </div>
-          <p className="text-sm text-slate-200">{problem.formulaDecision.prompt}</p>
+          <p className="text-sm text-slate-200"><RichChemText text={problem.formulaDecision.prompt} /></p>
 
           <div className="grid grid-cols-1 gap-3">
             {formulaOptions.map((opt) => {
@@ -373,7 +373,7 @@ export const GuidedProblemPlayer: React.FC<GuidedProblemPlayerProps> = ({
                       className="flex-1 text-left cursor-pointer"
                     >
                       <div className="text-sm font-semibold text-slate-100">
-                        {f.code} {f.name}
+                        {f.code} <RichChemText text={f.name} disableLinks />
                       </div>
                       <div className="mt-1.5 text-sky-100 overflow-x-auto">
                         <MathBlock latex={f.latex} />
@@ -462,7 +462,7 @@ export const GuidedProblemPlayer: React.FC<GuidedProblemPlayerProps> = ({
                   className="w-full sm:w-72 rounded-lg border border-slate-700 bg-[#0A101D] px-3.5 py-2 text-sm text-slate-100 tabular-nums focus:border-sky-400 focus:outline-none"
                 />
                 {problem.answerUnit && (
-                  <span className="text-sm text-slate-400">{problem.answerUnit}</span>
+                  <span className="text-sm text-slate-400"><RichChemText text={problem.answerUnit} /></span>
                 )}
               </div>
             )}
@@ -505,7 +505,8 @@ export const GuidedProblemPlayer: React.FC<GuidedProblemPlayerProps> = ({
                     </span>
                     {!isCorrect && problem.answerType === 'numeric' && (
                       <span className="ml-2 tabular-nums">
-                        参考答案：{problem.numericAnswer} {problem.answerUnit}
+                        参考答案：{problem.numericAnswer}{' '}
+                        {problem.answerUnit ? <RichChemText text={problem.answerUnit} /> : null}
                       </span>
                     )}
                   </div>
@@ -533,7 +534,7 @@ export const GuidedProblemPlayer: React.FC<GuidedProblemPlayerProps> = ({
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="text-sm font-semibold text-slate-100">
-                        {idx + 1}. {step.title}
+                        {idx + 1}. <RichChemText text={step.title} />
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {step.formulaIds.map((fid) => (

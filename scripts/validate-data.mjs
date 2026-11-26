@@ -234,6 +234,90 @@ for (const c of CONSTANTS) {
   checkLatex(c.symbolLatex, `constant.${c.id}.symbolLatex`);
 }
 
+// 6. Recursive audit of ALL strings across the entire dataset (balanced $, KaTeX, and zero raw _ / ^ outside math)
+const RAW_LATEX_PROPS = new Set(['latex', 'mapLatex', 'symbolLatex', 'calculationLatex']);
+const RAW_SKIP_PROPS = new Set([
+  'id',
+  'chapterId',
+  'sectionId',
+  'formulaIds',
+  'parentFormulaIds',
+  'refFormulaIds',
+  'correctFormulaId',
+  'formulaId',
+  'relatedFormulaIds',
+  'rootNodeId',
+  'nextNodeId',
+  'clueId',
+  'clueIds',
+  'domain',
+  'difficulty',
+  'answerType',
+  'tierLabel',
+  'category',
+  'code',
+  'angleTag'
+]);
+
+function auditAllStrings(val, pathStr, propName) {
+  if (typeof val === 'string') {
+    if (RAW_LATEX_PROPS.has(propName)) {
+      checkLatex(val, `${pathStr} (recursive)`, propName === 'latex' || propName === 'calculationLatex');
+      return;
+    }
+    if (RAW_SKIP_PROPS.has(propName)) return;
+
+    // Balanced $ check outside $$...$$
+    const withoutBlock = val.replace(/\$\$[\s\S]+?\$\$/g, '');
+    const dollarCount = (withoutBlock.match(/\$/g) || []).length;
+    if (dollarCount % 2 !== 0) {
+      errors.push(`[Unbalanced $] in ${pathStr}: "${val.slice(0, 120)}"`);
+    }
+
+    // Check inline/block math and formula links
+    checkRichText(val, `${pathStr} (recursive)`);
+
+    // Check for accidental ^\ominus C (deg C mistakenly turned into standard state)
+    if (/\^\\ominus\s*C\b/.test(val)) {
+      errors.push(`[DegC Mangled as Standard State] in ${pathStr}: "${val.slice(0, 120)}"`);
+    }
+
+    // Check for split or malformed inline math delimiters (empty $$, $ followed by decimal or unicode super/subscript)
+    if (/\$\s*\$|\$\.[0-9]|\$[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺₀-₉]/.test(val)) {
+      errors.push(`[Malformed Inline Math Delimiter] in ${pathStr}: "${val.slice(0, 140)}"`);
+    }
+
+    // Check for unrendered _ or ^ in prose outside $...$, $$...$$, and [[formula:...]]
+    const stripped = val
+      .replace(/\$\$[\s\S]+?\$\$/g, '')
+      .replace(/\$[^$]+?\$/g, '')
+      .replace(/\[\[formula:[^\]]+\]\]/g, '');
+    if (/[_^]/.test(stripped)) {
+      errors.push(`[Unrendered Inline Math (_/^)] in ${pathStr}: "${val.slice(0, 140)}"`);
+    }
+    return;
+  }
+
+  if (Array.isArray(val)) {
+    for (let i = 0; i < val.length; i++) {
+      auditAllStrings(val[i], `${pathStr}[${i}]`, propName);
+    }
+    return;
+  }
+
+  if (val && typeof val === 'object') {
+    for (const [k, v] of Object.entries(val)) {
+      auditAllStrings(v, `${pathStr}.${k}`, k);
+    }
+  }
+}
+
+auditAllStrings(
+  { CHAPTERS, FORMULAS, PROBLEMS, DECISION_TREES, COMPARISON_TABLES, KEYWORDS, CONSTANTS },
+  'data',
+  ''
+);
+
 if (errors.length > 0) {
   console.error(`Validation FAILED with ${errors.length} error(s):\n`);
   for (const err of errors) console.error('  -', err);

@@ -96,7 +96,7 @@ export const DECISION_TREES: DecisionTree[] = [
             label: '是（常见 0.05~0.5 mol·L⁻¹ 酸式盐均满足）',
             result: {
               formulaId: 'ch4-amphiprotic',
-              rationale: '直接使用最简均值式 pH ≈ (pKa_左 + pKa_右) / 2，与浓度几乎无关。',
+              rationale: '直接使用最简均值式 pH ≈ ($pKa_{\\text{左}} + pKa_{\\text{右}}$) / 2，与浓度几乎无关。',
               excluded: [
                 { formulaId: 'ch4-weak-simple', reason: '两性粒子同时存在质子给予与接受，不能只按单一解离或单向水解计算。' }
               ]
@@ -122,7 +122,7 @@ export const DECISION_TREES: DecisionTree[] = [
             label: '是（典型缓冲液，且总浓度不太稀）',
             result: {
               formulaId: 'ch4-buffer',
-              rationale: '直接使用 Henderson-Hasselbalch 方程：pH = pKa° + lg(c_碱 / c_酸)。若加了强酸/碱，先算中和反应后的新物质的量再代比值！',
+              rationale: '直接使用 Henderson-Hasselbalch 方程：pH = pKa° + lg($c_{\\text{碱}} / c_{\\text{酸}}$)。若加了强酸/碱，先算中和反应后的新物质的量再代比值！',
               excluded: [
                 { formulaId: 'ch4-weak-simple', reason: '存在大量共轭碱抑制解离，不能忽略同离子直接按纯弱酸算。' }
               ]
@@ -178,7 +178,7 @@ export const DECISION_TREES: DecisionTree[] = [
         id: 'q1',
         question: '题目要求解的是哪一个热力学量或方向判据？',
         options: [
-          { label: '反应热 Q_V、Q_p、内能变 ΔU 或焓变 ΔH 换算', nextNodeId: 'q-heat' },
+          { label: '反应热 $Q_V$、$Q_p$、内能变 ΔU 或焓变 ΔH 换算', nextNodeId: 'q-heat' },
           { label: '判断化学反应在当前条件下能否正向自发进行（或求转折温度）', nextNodeId: 'q-spont' }
         ]
       },
@@ -190,17 +190,17 @@ export const DECISION_TREES: DecisionTree[] = [
             label: '弹式量热计（密闭恒容）与敞口容器（恒压）热效应互转',
             result: {
               formulaId: 'ch2-dh-du',
-              rationale: '先由过程定性：恒容 Q_V = ΔU，恒压 Q_p = ΔH；再套用 Δ_r H_m° = Δ_r U_m° + Δν_g RT（切记只算气体计量数变化，且 RT 要化 kJ！）。',
+              rationale: '先由过程定性：恒容 $Q_V = \\Delta U$，恒压 $Q_p = \\Delta H$；再套用 $\\Delta_r H_m^\\ominus = \\Delta_r U_m^\\ominus + \\Delta \\nu_g$ RT（切记只算气体计量数变化，且 RT 要化 kJ！）。',
               excluded: [
                 { formulaId: 'ch2-gibbs', reason: '不涉及熵变和反应自发方向。' }
               ]
             }
           },
           {
-            label: '给定了各物质的标准摩尔生成焓 Δ_f H_m° 表',
+            label: '给定了各物质的标准摩尔生成焓 $\\Delta_f H_m^\\ominus$ 表',
             result: {
               formulaId: 'ch2-hess',
-              rationale: '用盖斯定律生成焓通式：产物总和减去反应物总和（稳定单质 Δ_f H_m° = 0）。',
+              rationale: '用盖斯定律生成焓通式：产物总和减去反应物总和（稳定单质 $\\Delta_f H_m^\\ominus = 0$）。',
               excluded: [
                 { formulaId: 'ch2-dh-du', reason: '这是直接算反应焓变，而非在 ΔH 与 ΔU 之间换算。' }
               ]
@@ -210,7 +210,7 @@ export const DECISION_TREES: DecisionTree[] = [
             label: '已知具体吸/放热量 Q 和体积变化 ΔV（求功 W 与 ΔU）',
             result: {
               formulaId: 'ch2-first-law',
-              rationale: '先用 W = -p_外 ΔV 算体积功（kPa·L = J，膨胀为负），再代入 ΔU = Q + W（注意 Q 与 W 单位统一）。',
+              rationale: '先用 W = -$p_{\\text{外}} \\Delta V$ 算体积功（kPa·L = J，膨胀为负），再代入 ΔU = Q + W（注意 Q 与 W 单位统一）。',
               excluded: [
                 { formulaId: 'ch2-enthalpy-qv-qp', reason: '非单纯恒容或恒压且直接问 W 与 ΔU 时，回归第一定律母式最安全。' }
               ]
@@ -223,10 +223,10 @@ export const DECISION_TREES: DecisionTree[] = [
         question: '题目所处的反应体系处于“标准态”还是给出了“具体的分压 p / 浓度 c”？',
         options: [
           {
-            label: '标准态（或只问某温度 T 下 ΔG° / 自发转折温度 T_转）',
+            label: '标准态（或只问某温度 T 下 ΔG° / 自发转折温度 $T_{\\text{转}}$）',
             result: {
               formulaId: 'ch2-gibbs',
-              rationale: '使用 Δ_r G_m°(T) ≈ Δ_r H_m° - T Δ_r S_m°（ΔS° 务必除以 1000 化 kJ！），令其为 0 即得 T_转 = ΔH°/ΔS°。',
+              rationale: '使用 $\\Delta_r G_m^\\ominus(T) \\approx \\Delta_r H_m^\\ominus - T \\Delta_r S_m^\\ominus$（ΔS° 务必除以 1000 化 kJ！），令其为 0 即得 $T_{\\text{转}} = \\Delta H^\\ominus/\\Delta S^\\ominus$。',
               excluded: [
                 { formulaId: 'ch2-isotherm', reason: '标准态下反应商 J = 1，ln J = 0，无需等温修正项。' }
               ]
@@ -236,7 +236,7 @@ export const DECISION_TREES: DecisionTree[] = [
             label: '非标准态（题干给出了各气体分压或溶液浓度）',
             result: {
               formulaId: 'ch2-isotherm',
-              rationale: '绝不可只看 ΔG° 正负！必须先写出不含纯固纯液的反应商 J，再代入化学反应等温方程 Δ_r G_m = Δ_r G_m° + RT ln J。',
+              rationale: '绝不可只看 ΔG° 正负！必须先写出不含纯固纯液的反应商 J，再代入化学反应等温方程 $\\Delta_r G_m = \\Delta_r G_m^\\ominus + RT$ ln J。',
               excluded: [
                 { formulaId: 'ch2-gibbs', reason: '只算 ΔG° 会错判非标准条件（如低压抽气、稀释或产物低浓度）下的真实自发方向。' }
               ]
@@ -256,19 +256,19 @@ export const DECISION_TREES: DecisionTree[] = [
         id: 'q1',
         question: '题干核心变量涉及的是“反应快慢（速率常数 k / 半衰期 / 活化能 Ea）”，还是“反应限度（平衡常数 K° / 电动势 E° / ΔG°）”？',
         options: [
-          { label: '反应快慢（k、t_{1/2}、Ea）', nextNodeId: 'q-kin' },
+          { label: '反应快慢（k、$t_{1/2}$、Ea）', nextNodeId: 'q-kin' },
           { label: '反应限度与跨章转化（ΔG°、K°、E°）', nextNodeId: 'q-eq' }
         ]
       },
       'q-kin': {
         id: 'q-kin',
-        question: '题干是否涉及“两个不同温度”下的速率常数 k₁、k₂ 或活化能 E_a？',
+        question: '题干是否涉及“两个不同温度”下的速率常数 k₁、k₂ 或活化能 $E_a$？',
         options: [
           {
-            label: '是（变温比较 k 或求活化能 E_a）',
+            label: '是（变温比较 k 或求活化能 $E_a$）',
             result: {
               formulaId: 'ch3-arrhenius',
-              rationale: '使用阿伦尼乌斯两点式 ln(k₂/k₁) = (E_a/R)(1/T₁ - 1/T₂)，注意 E_a 须化为 J·mol⁻¹（恒为正值）。',
+              rationale: '使用阿伦尼乌斯两点式 ln(k₂/k₁) = ($E_a/R$)(1/T₁ - 1/T₂)，注意 $E_a$ 须化为 J·mol⁻¹（恒为正值）。',
               excluded: [
                 { formulaId: 'ch3-vanthoff', reason: '极易混淆！范特霍夫方程求的是平衡常数 K°（代 ΔH°），不是速率常数 k！' }
               ]
@@ -278,7 +278,7 @@ export const DECISION_TREES: DecisionTree[] = [
             label: '否，同一温度下涉及浓度随时间消耗（半衰期）',
             result: {
               formulaId: 'ch3-first-order',
-              rationale: '若为一级反应，直接使用 ln(c₀/c_t) = kt 与 t_{1/2} = ln2 / k（注意 c_t 是剩余浓度！）。',
+              rationale: '若为一级反应，直接使用 $\\ln (c_0/c_t) = kt$ 与 $t_{1/2} = \\ln 2 / k$（注意 $c_t$ 是剩余浓度！）。',
               excluded: [
                 { formulaId: 'ch3-arrhenius', reason: '恒温演进无需阿伦尼乌斯方程。' }
               ]
@@ -294,17 +294,17 @@ export const DECISION_TREES: DecisionTree[] = [
             label: '已知温度改变（T₁ → T₂）及 ΔH°，求新的平衡常数 K₂°',
             result: {
               formulaId: 'ch3-vanthoff',
-              rationale: '使用范特霍夫方程 ln(K₂°/K₁°) = (Δ_r H_m°/R)(1/T₁ - 1/T₂)，特别注意放热反应 ΔH° 为负值且需化为 J·mol⁻¹。',
+              rationale: '使用范特霍夫方程 ln(K₂°/K₁°) = ($\\Delta_r H_m^\\ominus/R$)(1/T₁ - 1/T₂)，特别注意放热反应 ΔH° 为负值且需化为 J·mol⁻¹。',
               excluded: [
-                { formulaId: 'ch3-arrhenius', reason: 'E_a 无法决定平衡常数随温度的变化方向！' }
+                { formulaId: 'ch3-arrhenius', reason: '$E_a$ 无法决定平衡常数随温度的变化方向！' }
               ]
             }
           },
           {
-            label: '同一温度下：由 Δ_r G_m° 互推 K°',
+            label: '同一温度下：由 $\\Delta_r G_m^\\ominus$ 互推 K°',
             result: {
               formulaId: 'ch3-dg-k',
-              rationale: '套用热力学-平衡枢纽 Δ_r G_m° = -RT ln K°（298 K 时 ΔG°(kJ) = -5.708 lg K°）。',
+              rationale: '套用热力学-平衡枢纽 $\\Delta_r G_m^\\ominus$ = -RT ln K°（298 K 时 ΔG°(kJ) = -5.708 lg K°）。',
               excluded: [
                 { formulaId: 'ch2-isotherm', reason: '平衡态下 ΔG = 0，直接退化为 ΔG° 与 K° 关系。' }
               ]
@@ -314,7 +314,7 @@ export const DECISION_TREES: DecisionTree[] = [
             label: '涉及原电池标准电动势 E° 与 ΔG° / K° 互推',
             result: {
               formulaId: 'ch6-electro-thermo',
-              rationale: '套用总枢纽 Δ_r G_m° = -zFE° 及 298 K 下 lg K° = zE° / 0.0592（注意先找准配平总反应的电子转移数 z！）。',
+              rationale: '套用总枢纽 $\\Delta_r G_m^\\ominus$ = -zFE° 及 298 K 下 lg K° = zE° / 0.0592（注意先找准配平总反应的电子转移数 z！）。',
               excluded: [
                 { formulaId: 'ch6-latimer', reason: 'Latimer 图只在同元素多价态半反应间跨步使用。' }
               ]
@@ -335,7 +335,7 @@ export const DECISION_TREES: DecisionTree[] = [
         question: '目标求解的依数性物理量是哪一个？',
         options: [
           { label: '蒸气压 p 或蒸气压下降 Δp', nextNodeId: 'q-vp' },
-          { label: '沸点 T_b 或凝固点 T_f（或以此测摩尔质量 M_B）', nextNodeId: 'q-tb-tf' },
+          { label: '沸点 $T_b$ 或凝固点 $T_f$（或以此测摩尔质量 $M_B$）', nextNodeId: 'q-tb-tf' },
           { label: '渗透压 Π 或医学等渗/高渗/低渗判定', nextNodeId: 'q-osm' }
         ]
       },
@@ -347,7 +347,7 @@ export const DECISION_TREES: DecisionTree[] = [
             label: '难挥发非电解质（如蔗糖、尿素）',
             result: {
               formulaId: 'ch1-raoult',
-              rationale: '算溶液蒸气压用 p = p^* x_A，算蒸气压下降用 Δp = p^* x_B（摩尔分数尽量用 n_B/(n_A+n_B) 精确值）。',
+              rationale: '算溶液蒸气压用 $p = p^* x_A$，算蒸气压下降用 $\\Delta p = p^* x_B$（摩尔分数尽量用 $n_B$/($n_A+n_B$) 精确值）。',
               excluded: [
                 { formulaId: 'ch1-boiling', reason: '题求蒸气压而非沸点温度变化。' }
               ]
@@ -363,7 +363,7 @@ export const DECISION_TREES: DecisionTree[] = [
             label: '非电解质（如葡萄糖、尿素、未知分子有机物）',
             result: {
               formulaId: 'ch1-freezing',
-              rationale: '直接用 ΔT_f = K_f b_B（或 ΔT_b = K_b b_B）。注意 b_B 必须用纯溶剂质量（kg）作分母；最终温度 T_f = T_f^* - ΔT_f，T_b = T_b^* + ΔT_b！',
+              rationale: '直接用 $\\Delta T_f = K_f b_B$（或 $\\Delta T_b = K_b b_B$）。注意 $b_B$ 必须用纯溶剂质量（kg）作分母；最终温度 $T_f = T_f^* - \\Delta T_f$，$T_b = T_b^* + \\Delta T_b$！',
               excluded: [
                 { formulaId: 'ch1-osmotic', reason: '切忌把物质的量浓度 c 混作质量摩尔浓度 b（非水或较浓溶液必先用 ch1-molality 换算）。' }
               ]
@@ -373,9 +373,9 @@ export const DECISION_TREES: DecisionTree[] = [
             label: '强/弱电解质（如 NaCl、CaCl₂、HAc）',
             result: {
               formulaId: 'ch1-electrolyte-i',
-              rationale: '必须乘以范特霍夫因子 i：ΔT_f = i K_f b_B，极稀强电解质取 i ≈ 离子总数 ν。',
+              rationale: '必须乘以范特霍夫因子 i：$\\Delta T_f = i K_f b_B$，极稀强电解质取 i ≈ 离子总数 ν。',
               excluded: [
-                { formulaId: 'ch1-freezing', reason: '漏乘因子 i 会导致计算出的 ΔT_f 或粒子数少掉 2~3 倍！' }
+                { formulaId: 'ch1-freezing', reason: '漏乘因子 i 会导致计算出的 $\\Delta T_f$ 或粒子数少掉 2~3 倍！' }
               ]
             }
           }
@@ -389,9 +389,9 @@ export const DECISION_TREES: DecisionTree[] = [
             label: '非电解质（求 Π 或测蛋白质摩尔质量）',
             result: {
               formulaId: 'ch1-osmotic',
-              rationale: '使用 Π = c_B RT，其中 c_B 用 mol·L⁻¹，R = 8.314，T 化为 K，算出 Π 单位即为 kPa！',
+              rationale: '使用 $\\Pi = c_B$ RT，其中 $c_B$ 用 mol·L⁻¹，R = 8.314，T 化为 K，算出 Π 单位即为 kPa！',
               excluded: [
-                { formulaId: 'ch1-molality', reason: '渗透压公式使用体积摩尔浓度 c_B，不使用 b_B。' }
+                { formulaId: 'ch1-molality', reason: '渗透压公式使用体积摩尔浓度 $c_B$，不使用 $b_B$。' }
               ]
             }
           },
@@ -399,7 +399,7 @@ export const DECISION_TREES: DecisionTree[] = [
             label: '电解质或临床混合输液（等渗判定 280~320 mOsm·L⁻¹）',
             result: {
               formulaId: 'ch1-electrolyte-i',
-              rationale: '算出各组分渗透浓度之和 c_os,总 = Σ i_j c_j，再用 Π = c_os,总 RT；或对照血浆 280~320 mmol·L⁻¹ 判定等渗！',
+              rationale: '算出各组分渗透浓度之和 $c_{\\text{os}}$,总 = Σ $i_j c_j$，再用 $\\Pi = c_{\\text{os}}$,总 RT；或对照血浆 280~320 mmol·L⁻¹ 判定等渗！',
               excluded: [
                 { formulaId: 'ch1-osmotic', reason: '对电解质直接代名义浓度 c 会漏算解离出的全部渗透活性粒子。' }
               ]
@@ -421,16 +421,16 @@ export const COMPARISON_TABLES: ComparisonTable[] = [
         formulaId: 'ch3-arrhenius',
         name: '阿伦尼乌斯方程（动力学）',
         latex: '\\ln\\frac{k_2}{k_1} = \\frac{E_a}{R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right)',
-        strictConditions: 'A 与 E_a 在所考察温区不随 T 变；无新催化剂改变机理。',
-        approximationRule: 'E_a 恒为正值（> 0），因此升温必定使所有反应 k 增大。',
-        typicalTrap: 'E_a 常给 kJ·mol⁻¹，必须 ×1000 化为 J·mol⁻¹；误把速率常数 k 当成平衡常数 K°。'
+        strictConditions: 'A 与 $E_a$ 在所考察温区不随 T 变；无新催化剂改变机理。',
+        approximationRule: '$E_a$ 恒为正值（> 0），因此升温必定使所有反应 k 增大。',
+        typicalTrap: '$E_a$ 常给 kJ·mol⁻¹，必须 ×1000 化为 J·mol⁻¹；误把速率常数 k 当成平衡常数 K°。'
       },
       {
         formulaId: 'ch3-vanthoff',
         name: '范特霍夫方程（化学平衡）',
         latex: '\\ln\\frac{K_2^\\ominus}{K_1^\\ominus} = \\frac{\\Delta_r H_m^\\ominus}{R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right)',
-        strictConditions: 'Δ_r H_m° 与 Δ_r S_m° 在所考察温区近似不变。',
-        approximationRule: 'Δ_r H_m° 可正可负：吸热升温 K° 增大，放热升温 K° 减小！',
+        strictConditions: '$\\Delta_r H_m^\\ominus$ 与 $\\Delta_r S_m^\\ominus$ 在所考察温区近似不变。',
+        approximationRule: '$\\Delta_r H_m^\\ominus$ 可正可负：吸热升温 K° 增大，放热升温 K° 减小！',
         typicalTrap: '放热反应忘带负号；或把 ΔH°(kJ) 忘了乘 1000 化为 J·mol⁻¹。'
       }
     ]
@@ -460,7 +460,7 @@ export const COMPARISON_TABLES: ComparisonTable[] = [
         formulaId: 'ch3-dg-k',
         name: '热力学-平衡平衡态关系',
         latex: '\\Delta_r G_m^\\ominus = -R T \\ln K^\\ominus',
-        strictConditions: '反应已达平衡（Δ_r G_m = 0, J = K°），联系该温度标准态 ΔG° 与 K°。',
+        strictConditions: '反应已达平衡（$\\Delta_r G_m = 0$, J = K°），联系该温度标准态 ΔG° 与 K°。',
         approximationRule: '298.15 K 时 2.303 RT = 5.708 kJ·mol⁻¹。',
         typicalTrap: 'ΔG°(kJ) 忘乘 1000 导致算出的 K° 数量级完全错误。'
       }
