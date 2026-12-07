@@ -151,26 +151,26 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   return (
     <div className="space-y-5">
       {/* Top Mode & Filters Bar */}
-      <div className="rounded-2xl border border-slate-800 bg-[#111A2E] p-4 sm:p-5 space-y-4">
+      <div className="rounded-2xl border border-line bg-surface p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-50">
+            <h1 className="font-display text-2xl sm:text-[28px] leading-tight text-ink">
               分节题库目录与应试测试中心
             </h1>
-            <p className="mt-1 text-xs sm:text-sm text-slate-400">
+            <p className="mt-1 text-xs sm:text-sm text-ink-4">
               按教材「章 → 小节」目录编排，每小节配备多角度真题（正向换算 / 逆向反求 / 概念陷阱 / 临床与工程应用），共 {PROBLEMS.length} 题（已掌握 {solvedTotal}/{PROBLEMS.length}）。
             </p>
           </div>
 
           {/* Mode Toggle */}
-          <div className="inline-flex rounded-xl border border-slate-700 bg-[#0A101D] p-1">
+          <div className="inline-flex rounded-xl border border-line-2 bg-well p-1">
             <button
               type="button"
               onClick={() => setMode('guided')}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                 mode === 'guided'
-                  ? 'bg-sky-500 text-slate-950 font-semibold'
-                  : 'text-slate-300 hover:text-white'
+                  ? 'bg-brand text-on-solid font-semibold'
+                  : 'text-ink-3 hover:text-ink'
               }`}
             >
               <Puzzle className="h-4 w-4" />
@@ -181,8 +181,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               onClick={() => setMode('exam')}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                 mode === 'exam'
-                  ? 'bg-indigo-500 text-white font-semibold'
-                  : 'text-slate-300 hover:text-white'
+                  ? 'bg-iris text-on-solid font-semibold'
+                  : 'text-ink-3 hover:text-ink'
               }`}
             >
               <GraduationCap className="h-4 w-4" />
@@ -192,15 +192,15 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         </div>
 
         {/* Search & Filters */}
-        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800/80 text-xs">
+        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-line/80 text-xs">
           <div className="relative flex-1 min-w-[180px] max-w-xs">
-            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-ink-4" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="搜题目标题、考向标签（如 陷阱/等渗）..."
-              className="w-full rounded-lg border border-slate-700 bg-[#0A101D] pl-8 pr-2.5 py-1.5 text-slate-200 placeholder:text-slate-500 focus:border-sky-400 focus:outline-none"
+              className="w-full rounded-lg border border-line-2 bg-well pl-8 pr-2.5 py-1.5 text-ink-2 placeholder:text-ink0 focus:border-brand focus:outline-none"
             />
           </div>
 
@@ -209,7 +209,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             onChange={(e) =>
               setDomainFilter(e.target.value as 'all' | 'medical' | 'engineering' | 'general')
             }
-            className="rounded-lg border border-slate-700 bg-[#0A101D] px-2.5 py-1.5 text-slate-200 focus:border-sky-400 focus:outline-none"
+            className="rounded-lg border border-line-2 bg-well px-2.5 py-1.5 text-ink-2 focus:border-brand focus:outline-none"
           >
             <option value="all">全部专业倾向</option>
             <option value="medical">医学 / 生命科学向</option>
@@ -220,7 +220,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as 'all' | 'unsolved' | 'wrong')}
-            className="rounded-lg border border-slate-700 bg-[#0A101D] px-2.5 py-1.5 text-slate-200 focus:border-sky-400 focus:outline-none"
+            className="rounded-lg border border-line-2 bg-well px-2.5 py-1.5 text-ink-2 focus:border-brand focus:outline-none"
           >
             <option value="all">全部题目状态</option>
             <option value="unsolved">仅看未通过</option>
@@ -231,14 +231,14 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             <button
               type="button"
               onClick={handleExpandAll}
-              className="rounded-lg border border-slate-700 bg-[#0A101D] px-2.5 py-1.5 text-slate-300 hover:border-sky-400/60 hover:text-sky-200 cursor-pointer"
+              className="rounded-lg border border-line-2 bg-well px-2.5 py-1.5 text-ink-3 hover:border-brand/60 hover:text-brand-fg cursor-pointer"
             >
               全部展开
             </button>
             <button
               type="button"
               onClick={handleFocusActive}
-              className="rounded-lg border border-slate-700 bg-[#0A101D] px-2.5 py-1.5 text-slate-300 hover:border-sky-400/60 hover:text-sky-200 cursor-pointer"
+              className="rounded-lg border border-line-2 bg-well px-2.5 py-1.5 text-ink-3 hover:border-brand/60 hover:text-brand-fg cursor-pointer"
             >
               仅展当前
             </button>
@@ -249,10 +249,10 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       {/* Layout: Collapsible Chapter -> Section Directory Tree + Active Player */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Directory Tree Panel */}
-        <aside className="lg:col-span-4 rounded-2xl border border-slate-800 bg-[#111A2E] p-3 space-y-2 max-h-[680px] overflow-y-auto">
-          <div className="flex items-center justify-between px-2 py-1 text-xs text-slate-400 border-b border-slate-800/80">
-            <span className="inline-flex items-center gap-1.5 font-semibold text-slate-200">
-              <FolderOpen className="h-3.5 w-3.5 text-sky-400" />
+        <aside className="lg:col-span-4 rounded-2xl border border-line bg-surface p-3 space-y-2 max-h-[680px] overflow-y-auto">
+          <div className="flex items-center justify-between px-2 py-1 text-xs text-ink-4 border-b border-line/80">
+            <span className="inline-flex items-center gap-1.5 font-semibold text-ink-2">
+              <FolderOpen className="h-3.5 w-3.5 text-brand-icon" />
               <span>题库目录树</span>
             </span>
             <span className="tabular-nums">匹配 {filteredProblems.length} 题</span>
@@ -266,31 +266,31 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             const isChOpen = isFiltering || Boolean(expandedChapters[ch.id]);
 
             return (
-              <div key={ch.id} className="rounded-xl border border-slate-800/90 bg-[#0D1526] overflow-hidden">
+              <div key={ch.id} className="rounded-xl border border-line/90 bg-sunken overflow-hidden">
                 {/* Chapter Node */}
                 <button
                   type="button"
                   onClick={() => toggleChapter(ch.id)}
-                  className="w-full flex items-center justify-between gap-2 px-3 py-2.5 text-left hover:bg-slate-800/50 transition-colors cursor-pointer"
+                  className="w-full flex items-center justify-between gap-2 px-3 py-2.5 text-left hover:bg-muted/50 transition-colors cursor-pointer"
                 >
                   <span className="flex items-center gap-1.5 min-w-0">
                     {isChOpen ? (
-                      <ChevronDown className="h-4 w-4 text-sky-400 shrink-0" />
+                      <ChevronDown className="h-4 w-4 text-brand-icon shrink-0" />
                     ) : (
-                      <ChevronRight className="h-4 w-4 text-slate-500 shrink-0" />
+                      <ChevronRight className="h-4 w-4 text-ink0 shrink-0" />
                     )}
-                    <span className="text-xs font-bold text-slate-100 truncate">
+                    <span className="text-xs font-bold text-ink truncate">
                       {ch.title}
                     </span>
                   </span>
-                  <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-300 tabular-nums shrink-0">
+                  <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] text-ink-3 tabular-nums shrink-0">
                     {chDone}/{chProblems.length}
                   </span>
                 </button>
 
                 {/* Sections inside Chapter */}
                 {isChOpen && (
-                  <div className="border-t border-slate-800/80 px-2 py-1.5 space-y-1.5">
+                  <div className="border-t border-line/80 px-2 py-1.5 space-y-1.5">
                     {ch.sections.map((sec) => {
                       const secProblems = chProblems.filter((p) => p.sectionId === sec.id);
                       if (secProblems.length === 0) return null;
@@ -298,30 +298,30 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                       const isSecOpen = isFiltering || Boolean(expandedSections[sec.id]);
 
                       return (
-                        <div key={sec.id} className="rounded-lg bg-[#0A101D]/70 border border-slate-800/60">
+                        <div key={sec.id} className="rounded-lg bg-well/70 border border-line/60">
                           <button
                             type="button"
                             onClick={() => toggleSection(sec.id)}
-                            className="w-full flex items-center justify-between gap-2 px-2.5 py-2 text-left hover:bg-slate-800/40 cursor-pointer"
+                            className="w-full flex items-center justify-between gap-2 px-2.5 py-2 text-left hover:bg-muted/40 cursor-pointer"
                           >
                             <span className="flex items-center gap-1.5 min-w-0">
                               {isSecOpen ? (
-                                <ChevronDown className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+                                <ChevronDown className="h-3.5 w-3.5 text-warn-icon shrink-0" />
                               ) : (
-                                <ChevronRight className="h-3.5 w-3.5 text-slate-500 shrink-0" />
+                                <ChevronRight className="h-3.5 w-3.5 text-ink0 shrink-0" />
                               )}
-                              <span className="text-[11px] font-semibold text-slate-200 truncate">
+                              <span className="text-[11px] font-semibold text-ink-2 truncate">
                                 <RichChemText text={sec.title} disableLinks />
                               </span>
                             </span>
-                            <span className="text-[10px] text-slate-400 tabular-nums shrink-0">
+                            <span className="text-[10px] text-ink-4 tabular-nums shrink-0">
                               {secDone}/{secProblems.length}
                             </span>
                           </button>
 
                           {/* Problem Leaves */}
                           {isSecOpen && (
-                            <div className="border-t border-slate-800/60 p-1.5 space-y-1">
+                            <div className="border-t border-line/60 p-1.5 space-y-1">
                               {secProblems.map((p) => {
                                 const isSelected = activeProblem?.id === p.id;
                                 const attempt = progress.attempts[p.id];
@@ -333,28 +333,28 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                                     onClick={() => handleSelectProblem(p.id, ch.id, sec.id)}
                                     className={`w-full rounded-lg border px-2.5 py-2 text-left transition-all cursor-pointer ${
                                       isSelected
-                                        ? 'border-sky-400 bg-[#17233B] shadow-sm shadow-sky-500/10'
-                                        : 'border-transparent hover:border-slate-700 hover:bg-slate-900/60'
+                                        ? 'border-brand bg-raised shadow-sm shadow-brand/10'
+                                        : 'border-transparent hover:border-line-2 hover:bg-muted/60'
                                     }`}
                                   >
                                     <div className="flex items-center justify-between gap-1.5">
                                       <div className="flex items-center gap-1.5 min-w-0">
-                                        <span className="rounded bg-sky-500/15 border border-sky-400/30 px-1.5 py-0.5 text-[10px] font-medium text-sky-300 shrink-0">
+                                        <span className="rounded bg-brand/15 border border-brand/30 px-1.5 py-0.5 text-[10px] font-medium text-brand-fg shrink-0">
                                           {p.angleTag}
                                         </span>
-                                        <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-400 shrink-0">
+                                        <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] text-ink-4 shrink-0">
                                           {p.difficulty}
                                         </span>
                                       </div>
                                       {attempt && (
                                         attempt.correct ? (
-                                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                                          <CheckCircle2 className="h-3.5 w-3.5 text-ok-icon shrink-0" />
                                         ) : (
-                                          <XCircle className="h-3.5 w-3.5 text-rose-400 shrink-0" />
+                                          <XCircle className="h-3.5 w-3.5 text-danger-icon shrink-0" />
                                         )
                                       )}
                                     </div>
-                                    <div className="mt-1 text-xs font-medium text-slate-100 line-clamp-2 leading-snug">
+                                    <div className="mt-1 text-xs font-medium text-ink line-clamp-2 leading-snug">
                                       <RichChemText text={p.title} disableLinks />
                                     </div>
                                   </button>
@@ -372,7 +372,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           })}
 
           {filteredProblems.length === 0 && (
-            <div className="p-6 text-center text-xs text-slate-400">
+            <div className="p-6 text-center text-xs text-ink-4">
               当前筛选条件下暂无匹配题目，请清空搜索或切换状态筛选。
             </div>
           )}
@@ -393,7 +393,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               />
             )
           ) : (
-            <div className="rounded-2xl border border-slate-800 bg-[#111A2E] p-8 text-center text-sm text-slate-400">
+            <div className="rounded-2xl border border-line bg-surface p-8 text-center text-sm text-ink-4">
               请在左侧目录树中选择一道题目开始练习。
             </div>
           )}

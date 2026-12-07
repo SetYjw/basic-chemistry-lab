@@ -83,20 +83,20 @@ export const ExamProblemPlayer: React.FC<ExamProblemPlayerProps> = ({
   return (
     <div className="space-y-5">
       {/* Exam Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-[#0D1526] px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-sunken px-4 py-3">
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="rounded bg-indigo-500/20 border border-indigo-400/35 px-2 py-0.5 font-semibold text-indigo-300">
+          <span className="rounded bg-iris/20 border border-iris/35 px-2 py-0.5 font-semibold text-iris-fg">
             应试自测模式
           </span>
-          <span className="rounded bg-slate-800 px-2 py-0.5 text-slate-300">
+          <span className="rounded bg-muted px-2 py-0.5 text-ink-3">
             {problem.difficulty}
           </span>
-          <span className="text-slate-400">独立读题并作答，交卷后解锁“题干线索 ↔ 演算步骤”联动映射</span>
+          <span className="text-ink-4">独立读题并作答，交卷后解锁“题干线索 ↔ 演算步骤”联动映射</span>
         </div>
         <button
           type="button"
           onClick={handleReset}
-          className="inline-flex items-center gap-1 rounded-md border border-slate-700 bg-slate-800/70 px-2.5 py-1 text-xs text-slate-300 hover:text-white cursor-pointer"
+          className="inline-flex items-center gap-1 rounded-md border border-line-2 bg-muted/70 px-2.5 py-1 text-xs text-ink-3 hover:text-ink cursor-pointer"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           <span>重做</span>
@@ -104,9 +104,9 @@ export const ExamProblemPlayer: React.FC<ExamProblemPlayerProps> = ({
       </div>
 
       {/* Stem (plain before submit; bidirectional clue highlights after submit) */}
-      <div className="rounded-xl border border-slate-700/80 bg-[#0D1526] p-4 sm:p-5">
-        <h3 className="text-base font-bold text-slate-100 mb-3"><RichChemText text={problem.title} /></h3>
-        <div className="text-sm sm:text-base leading-loose text-slate-100">
+      <div className="rounded-xl border border-line-2/80 bg-sunken p-4 sm:p-5">
+        <h3 className="text-base font-bold text-ink mb-3"><RichChemText text={problem.title} /></h3>
+        <div className="text-sm sm:text-base leading-loose text-ink">
           {!submitted ? (
             <RichChemText text={problem.stem} />
           ) : (
@@ -123,8 +123,8 @@ export const ExamProblemPlayer: React.FC<ExamProblemPlayerProps> = ({
                   onClick={() => setActiveClueId(isActive ? null : seg.clueId!)}
                   className={`mx-0.5 inline rounded-md border px-1.5 py-0.5 transition-all cursor-pointer ${
                     isActive
-                      ? 'border-amber-400 bg-amber-500/28 text-amber-100 shadow-sm shadow-amber-500/20'
-                      : 'border-amber-500/35 bg-amber-500/10 text-amber-200 hover:bg-amber-500/20'
+                      ? 'border-warn bg-warn/28 text-warn-fg shadow-sm shadow-warn/20'
+                      : 'border-warn/35 bg-warn/10 text-warn-fg hover:bg-warn/20'
                   }`}
                 >
                   <span className="mr-1 text-[11px] font-bold">[{clueIndex + 1}]</span>
@@ -139,7 +139,7 @@ export const ExamProblemPlayer: React.FC<ExamProblemPlayerProps> = ({
       {/* Direct Answer Box */}
       <form
         onSubmit={handleSubmit}
-        className="rounded-xl border border-slate-800 bg-[#111A2E] p-4 sm:p-5 space-y-4"
+        className="rounded-xl border border-line bg-surface p-4 sm:p-5 space-y-4"
       >
         {problem.answerType === 'choice' && problem.choices ? (
           <div className="grid grid-cols-1 gap-2">
@@ -155,12 +155,12 @@ export const ExamProblemPlayer: React.FC<ExamProblemPlayerProps> = ({
                   onClick={() => setSelectedChoice(idx)}
                   className={`rounded-lg border px-3.5 py-2.5 text-left text-sm transition-colors cursor-pointer ${
                     showRight
-                      ? 'border-emerald-400 bg-emerald-500/15 text-emerald-100'
+                      ? 'border-ok bg-ok/15 text-ok-fg'
                       : showWrong
-                      ? 'border-rose-400 bg-rose-500/15 text-rose-100'
+                      ? 'border-danger bg-danger/15 text-danger-fg'
                       : active
-                      ? 'border-sky-400 bg-sky-500/18 text-sky-100'
-                      : 'border-slate-700 bg-[#0D1526] text-slate-200 hover:border-slate-500'
+                      ? 'border-brand bg-brand/18 text-brand-fg'
+                      : 'border-line-2 bg-sunken text-ink-2 hover:border-line-3'
                   }`}
                 >
                   <RichChemText text={choice} />
@@ -176,16 +176,16 @@ export const ExamProblemPlayer: React.FC<ExamProblemPlayerProps> = ({
               disabled={submitted}
               onChange={(e) => setNumericInput(e.target.value)}
               placeholder="输入最终计算结果（支持如 1.15e-7）"
-              className="w-full sm:w-72 rounded-lg border border-slate-700 bg-[#0A101D] px-3.5 py-2 text-sm text-slate-100 tabular-nums focus:border-sky-400 focus:outline-none"
+              className="w-full sm:w-72 rounded-lg border border-line-2 bg-well px-3.5 py-2 text-sm text-ink tabular-nums focus:border-brand focus:outline-none"
             />
             {problem.answerUnit && (
-              <span className="text-sm text-slate-400"><RichChemText text={problem.answerUnit} /></span>
+              <span className="text-sm text-ink-4"><RichChemText text={problem.answerUnit} /></span>
             )}
           </div>
         )}
 
         {inputError && (
-          <div className="flex items-center gap-1.5 text-xs text-rose-300">
+          <div className="flex items-center gap-1.5 text-xs text-danger-fg">
             <AlertCircle className="h-3.5 w-3.5" />
             <span>{inputError}</span>
           </div>
@@ -194,7 +194,7 @@ export const ExamProblemPlayer: React.FC<ExamProblemPlayerProps> = ({
         {!submitted && (
           <button
             type="submit"
-            className="rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-400 transition-colors cursor-pointer"
+            className="rounded-lg bg-iris px-4 py-2 text-sm font-semibold text-on-solid hover:bg-iris-strong transition-colors cursor-pointer"
           >
             提交答卷
           </button>
@@ -207,15 +207,15 @@ export const ExamProblemPlayer: React.FC<ExamProblemPlayerProps> = ({
           <div
             className={`rounded-xl border p-4 text-sm flex flex-wrap items-center justify-between gap-3 ${
               isCorrect
-                ? 'border-emerald-500/40 bg-emerald-500/12 text-emerald-200'
-                : 'border-rose-500/40 bg-rose-500/12 text-rose-200'
+                ? 'border-ok/40 bg-ok/12 text-ok-fg'
+                : 'border-danger/40 bg-danger/12 text-danger-fg'
             }`}
           >
             <div className="flex items-center gap-2">
               {isCorrect ? (
-                <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0" />
+                <CheckCircle2 className="h-5 w-5 text-ok-icon shrink-0" />
               ) : (
-                <XCircle className="h-5 w-5 text-rose-400 shrink-0" />
+                <XCircle className="h-5 w-5 text-danger-icon shrink-0" />
               )}
               <div>
                 <span className="font-semibold">
@@ -234,7 +234,7 @@ export const ExamProblemPlayer: React.FC<ExamProblemPlayerProps> = ({
               <button
                 type="button"
                 onClick={onNextProblem}
-                className="rounded-lg bg-slate-800 border border-slate-600 px-3 py-1.5 text-xs text-slate-100 hover:border-sky-400 cursor-pointer"
+                className="rounded-lg bg-muted border border-line-3 px-3 py-1.5 text-xs text-ink hover:border-brand cursor-pointer"
               >
                 下一题 →
               </button>
@@ -242,8 +242,8 @@ export const ExamProblemPlayer: React.FC<ExamProblemPlayerProps> = ({
           </div>
 
           {/* Clue Translation Reference Strip */}
-          <div className="rounded-xl border border-slate-800 bg-[#111A2E] p-4 space-y-2.5">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-300">
+          <div className="rounded-xl border border-line bg-surface p-4 space-y-2.5">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-warn-fg">
               <Link2 className="h-3.5 w-3.5" />
               <span>题干线索 ↔ 演算步骤双向映射（悬停或点击任意线索查看对应步骤）</span>
             </div>
@@ -259,12 +259,12 @@ export const ExamProblemPlayer: React.FC<ExamProblemPlayerProps> = ({
                     onClick={() => setActiveClueId(isActive ? null : clue.id)}
                     className={`rounded-lg border px-2.5 py-1.5 text-left text-xs transition-all cursor-pointer ${
                       isActive
-                        ? 'border-amber-400 bg-amber-500/20 text-amber-100'
-                        : 'border-slate-700 bg-[#0D1526] text-slate-300 hover:border-amber-400/50'
+                        ? 'border-warn bg-warn/20 text-warn-fg'
+                        : 'border-line-2 bg-sunken text-ink-3 hover:border-warn/50'
                     }`}
                   >
-                    <span className="font-bold text-amber-300 mr-1">[{idx + 1}]</span>
-                    <span className="text-slate-200"><RichChemText text={clue.translation} disableLinks /></span>
+                    <span className="font-bold text-warn-fg mr-1">[{idx + 1}]</span>
+                    <span className="text-ink-2"><RichChemText text={clue.translation} disableLinks /></span>
                   </button>
                 );
               })}
@@ -272,12 +272,12 @@ export const ExamProblemPlayer: React.FC<ExamProblemPlayerProps> = ({
           </div>
 
           {/* Formula Selection Rationale + Steps */}
-          <div className="rounded-xl border border-slate-800 bg-[#111A2E] p-4 space-y-3">
+          <div className="rounded-xl border border-line bg-surface p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-              <span className="font-semibold text-sky-300">核心用式决策：</span>
+              <span className="font-semibold text-brand-fg">核心用式决策：</span>
               <FormulaLinkPill formulaId={problem.formulaDecision.correctFormulaId} />
             </div>
-            <p className="text-xs sm:text-sm text-slate-300">
+            <p className="text-xs sm:text-sm text-ink-3">
               <RichChemText text={problem.formulaDecision.decisionSummary} />
             </p>
 
@@ -291,12 +291,12 @@ export const ExamProblemPlayer: React.FC<ExamProblemPlayerProps> = ({
                     key={idx}
                     className={`rounded-xl border p-3.5 transition-all ${
                       isHighlighted
-                        ? 'border-amber-400 bg-amber-500/12 shadow-md shadow-amber-500/10'
-                        : 'border-slate-800 bg-[#0D1526]'
+                        ? 'border-warn bg-warn/12 shadow-md shadow-warn/10'
+                        : 'border-line bg-sunken'
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 text-sm font-semibold text-slate-100">
+                      <div className="flex items-center gap-2 text-sm font-semibold text-ink">
                         <span>
                           {idx + 1}. <RichChemText text={step.title} />
                         </span>
@@ -309,7 +309,7 @@ export const ExamProblemPlayer: React.FC<ExamProblemPlayerProps> = ({
                               onMouseEnter={() => setActiveClueId(cid)}
                               onMouseLeave={() => setActiveClueId(null)}
                               onClick={() => setActiveClueId(activeClueId === cid ? null : cid)}
-                              className="rounded bg-amber-500/15 border border-amber-400/35 px-1.5 py-0.5 text-[10px] text-amber-300 cursor-pointer"
+                              className="rounded bg-warn/15 border border-warn/35 px-1.5 py-0.5 text-[10px] text-warn-fg cursor-pointer"
                             >
                               线索[{cIdx + 1}]
                             </button>
@@ -322,11 +322,11 @@ export const ExamProblemPlayer: React.FC<ExamProblemPlayerProps> = ({
                         ))}
                       </div>
                     </div>
-                    <p className="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    <p className="mt-1.5 text-xs sm:text-sm text-ink-3 leading-relaxed">
                       <RichChemText text={step.description} />
                     </p>
                     {step.calculationLatex && (
-                      <div className="mt-2 rounded-lg bg-[#0A101D] border border-slate-800/80 px-3 py-2 text-sky-100">
+                      <div className="mt-2 rounded-lg bg-well border border-line/80 px-3 py-2 text-brand-fg">
                         <MathBlock latex={step.calculationLatex} displayMode />
                       </div>
                     )}
@@ -335,10 +335,10 @@ export const ExamProblemPlayer: React.FC<ExamProblemPlayerProps> = ({
               })}
             </div>
 
-            <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/8 p-3.5 text-xs sm:text-sm text-emerald-100 flex items-start gap-2">
-              <Lightbulb className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+            <div className="rounded-xl border border-ok/25 bg-ok/8 p-3.5 text-xs sm:text-sm text-ok-fg flex items-start gap-2">
+              <Lightbulb className="h-4 w-4 text-ok-icon shrink-0 mt-0.5" />
               <div>
-                <span className="font-semibold text-emerald-300">应试复盘：</span>
+                <span className="font-semibold text-ok-fg">应试复盘：</span>
                 <RichChemText text={problem.examSummary} />
               </div>
             </div>

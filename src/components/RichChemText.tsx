@@ -22,7 +22,7 @@ export const FormulaLinkPill: React.FC<FormulaLinkPillProps> = ({
   const formula = FORMULAS_BY_ID[formulaId];
 
   if (!formula) {
-    return <span className="text-rose-400 text-xs">[未知公式: {formulaId}]</span>;
+    return <span className="text-danger-icon text-xs">[未知公式: {formulaId}]</span>;
   }
 
   const handleClick = (e: React.MouseEvent) => {
@@ -41,11 +41,11 @@ export const FormulaLinkPill: React.FC<FormulaLinkPillProps> = ({
       type="button"
       onClick={handleClick}
       title={stripLatexForPlainText(`溯源公式 ${formula.code}：${formula.name}`)}
-      className={`inline-flex items-center gap-1 rounded-md border border-sky-400/35 bg-sky-500/12 text-sky-300 hover:bg-sky-500/22 hover:border-sky-400/70 hover:text-sky-100 transition-colors cursor-pointer align-baseline ${
+      className={`inline-flex items-center gap-1 rounded-md border border-brand/35 bg-brand/12 text-brand-fg hover:bg-brand/22 hover:border-brand/70 hover:text-brand-fg transition-colors cursor-pointer align-baseline ${
         compact ? 'px-1.5 py-0.5 text-xs' : 'px-2 py-0.5 text-xs font-medium'
       }`}
     >
-      <BookOpen className="w-3 h-3 shrink-0 text-sky-400" />
+      <BookOpen className="w-3 h-3 shrink-0 text-brand-icon" />
       <span>
         <RichChemText text={displayLabel} disableLinks />
       </span>
@@ -153,12 +153,12 @@ export const RichChemText: React.FC<RichChemTextProps> = ({
 
         if (part.startsWith('$') && part.endsWith('$')) {
           const latex = part.slice(1, -1).trim();
-          return <MathBlock key={idx} latex={latex} className="mx-0.5 text-sky-100" />;
+          return <MathBlock key={idx} latex={latex} className="mx-0.5 text-brand-fg" />;
         }
 
         if (part.startsWith('**') && part.endsWith('**')) {
           return (
-            <strong key={idx} className="font-semibold text-slate-100">
+            <strong key={idx} className="font-semibold text-ink">
               <RichChemText text={part.slice(2, -2)} inDrawer={inDrawer} disableLinks={disableLinks} />
             </strong>
           );
