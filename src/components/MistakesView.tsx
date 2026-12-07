@@ -76,13 +76,13 @@ export const MistakesView: React.FC<MistakesViewProps> = ({ onRetryProblem }) =>
   return (
     <div className="space-y-6">
       {/* Summary & Backup Header */}
-      <div className="rounded-2xl border border-slate-800 bg-[#111A2E] p-5 space-y-4">
+      <div className="rounded-2xl border border-line bg-surface p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-50">
+            <h1 className="font-display text-2xl sm:text-[28px] leading-tight text-ink">
               错题本与薄弱公式追踪
             </h1>
-            <p className="mt-1 text-xs sm:text-sm text-slate-400">
+            <p className="mt-1 text-xs sm:text-sm text-ink-4">
               所有练习进度、错题与误用公式计数均自动保存在当前浏览器本地存储，可随时导出备份。
             </p>
           </div>
@@ -91,7 +91,7 @@ export const MistakesView: React.FC<MistakesViewProps> = ({ onRetryProblem }) =>
             <button
               type="button"
               onClick={handleExport}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs text-slate-200 hover:border-sky-400 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line-2 bg-muted px-3 py-1.5 text-xs text-ink-2 hover:border-brand cursor-pointer"
             >
               <Download className="h-3.5 w-3.5" />
               <span>导出 JSON</span>
@@ -99,7 +99,7 @@ export const MistakesView: React.FC<MistakesViewProps> = ({ onRetryProblem }) =>
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs text-slate-200 hover:border-sky-400 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line-2 bg-muted px-3 py-1.5 text-xs text-ink-2 hover:border-brand cursor-pointer"
             >
               <Upload className="h-3.5 w-3.5" />
               <span>导入恢复</span>
@@ -115,7 +115,7 @@ export const MistakesView: React.FC<MistakesViewProps> = ({ onRetryProblem }) =>
               <button
                 type="button"
                 onClick={() => setConfirmReset(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/35 bg-rose-500/10 px-3 py-1.5 text-xs text-rose-300 hover:bg-rose-500/20 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-danger/35 bg-danger/10 px-3 py-1.5 text-xs text-danger-fg hover:bg-danger/20 cursor-pointer"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 <span>清空记录</span>
@@ -129,14 +129,14 @@ export const MistakesView: React.FC<MistakesViewProps> = ({ onRetryProblem }) =>
                     setConfirmReset(false);
                     setStatusMsg('已清空全部本地进度');
                   }}
-                  className="rounded-lg bg-rose-500 px-2.5 py-1 text-xs font-semibold text-white cursor-pointer"
+                  className="rounded-lg bg-danger px-2.5 py-1 text-xs font-semibold text-on-solid cursor-pointer"
                 >
                   确认清空
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmReset(false)}
-                  className="rounded-lg bg-slate-800 px-2.5 py-1 text-xs text-slate-300 cursor-pointer"
+                  className="rounded-lg bg-muted px-2.5 py-1 text-xs text-ink-3 cursor-pointer"
                 >
                   取消
                 </button>
@@ -146,34 +146,34 @@ export const MistakesView: React.FC<MistakesViewProps> = ({ onRetryProblem }) =>
         </div>
 
         {statusMsg && (
-          <div className="rounded-lg border border-sky-500/30 bg-sky-500/10 px-3 py-2 text-xs text-sky-200">
+          <div className="rounded-lg border border-brand/30 bg-brand/10 px-3 py-2 text-xs text-brand-fg">
             {statusMsg}
           </div>
         )}
 
         {/* Stats Row */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
-          <div className="rounded-xl border border-slate-800 bg-[#0D1526] p-3">
-            <div className="text-xs text-slate-400">已挑战题目</div>
-            <div className="mt-1 text-xl font-bold text-slate-100 tabular-nums">
+          <div className="rounded-xl border border-line bg-sunken p-3">
+            <div className="text-xs text-ink-4">已挑战题目</div>
+            <div className="mt-1 text-xl font-bold text-ink tabular-nums">
               {totalAttempts} / {PROBLEMS.length}
             </div>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-[#0D1526] p-3">
-            <div className="text-xs text-slate-400">一次通过 / 已纠正</div>
-            <div className="mt-1 text-xl font-bold text-emerald-400 tabular-nums">
+          <div className="rounded-xl border border-line bg-sunken p-3">
+            <div className="text-xs text-ink-4">一次通过 / 已纠正</div>
+            <div className="mt-1 text-xl font-bold text-ok-icon tabular-nums">
               {correctAttempts} 题
             </div>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-[#0D1526] p-3">
-            <div className="text-xs text-slate-400">待攻克错题</div>
-            <div className="mt-1 text-xl font-bold text-rose-400 tabular-nums">
+          <div className="rounded-xl border border-line bg-sunken p-3">
+            <div className="text-xs text-ink-4">待攻克错题</div>
+            <div className="mt-1 text-xl font-bold text-danger-icon tabular-nums">
               {wrongProblems.length} 题
             </div>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-[#0D1526] p-3">
-            <div className="text-xs text-slate-400">收藏重点公式</div>
-            <div className="mt-1 text-xl font-bold text-amber-300 tabular-nums">
+          <div className="rounded-xl border border-line bg-sunken p-3">
+            <div className="text-xs text-ink-4">收藏重点公式</div>
+            <div className="mt-1 text-xl font-bold text-warn-fg tabular-nums">
               {bookmarkedFormulas.length} 条
             </div>
           </div>
@@ -188,16 +188,16 @@ export const MistakesView: React.FC<MistakesViewProps> = ({ onRetryProblem }) =>
             const total = ch.sections.length;
             const pct = total > 0 ? Math.round((done / total) * 100) : 0;
             return (
-              <div key={ch.id} className="rounded-xl border border-slate-800 bg-[#0D1526] p-3">
+              <div key={ch.id} className="rounded-xl border border-line bg-sunken p-3">
                 <div className="flex items-center justify-between text-xs mb-1.5">
-                  <span className="font-medium text-slate-200">{ch.shortTitle}</span>
-                  <span className="text-slate-400 tabular-nums">
+                  <span className="font-medium text-ink-2">{ch.shortTitle}</span>
+                  <span className="text-ink-4 tabular-nums">
                     {done}/{total} 节 ({pct}%)
                   </span>
                 </div>
-                <div className="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+                <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-sky-400 transition-all"
+                    className="h-full rounded-full bg-brand-strong transition-all"
                     style={{ width: `${pct}%` }}
                   />
                 </div>
@@ -209,15 +209,15 @@ export const MistakesView: React.FC<MistakesViewProps> = ({ onRetryProblem }) =>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Wrong Problems */}
-        <section className="lg:col-span-7 rounded-2xl border border-slate-800 bg-[#111A2E] p-5 space-y-3">
-          <h2 className="text-base font-bold text-slate-100 flex items-center gap-2">
-            <AlertOctagon className="h-4 w-4 text-rose-400" />
+        <section className="lg:col-span-7 rounded-2xl border border-line bg-surface p-5 space-y-3">
+          <h2 className="font-display text-base text-ink flex items-center gap-2">
+            <AlertOctagon className="h-4 w-4 text-danger-icon" />
             <span>待重做错题本（{wrongProblems.length}）</span>
           </h2>
 
           {wrongProblems.length === 0 ? (
-            <div className="rounded-xl border border-slate-800 bg-[#0D1526] p-6 text-center text-sm text-slate-400">
-              <CheckCircle2 className="h-8 w-8 text-emerald-400/70 mx-auto mb-2" />
+            <div className="rounded-xl border border-line bg-sunken p-6 text-center text-sm text-ink-4">
+              <CheckCircle2 className="h-8 w-8 text-ok-icon/70 mx-auto mb-2" />
               暂无待攻克的错题！去测试中心挑战更多高难度计算题吧。
             </div>
           ) : (
@@ -227,28 +227,28 @@ export const MistakesView: React.FC<MistakesViewProps> = ({ onRetryProblem }) =>
                 return (
                   <div
                     key={p.id}
-                    className="rounded-xl border border-rose-500/25 bg-[#0D1526] p-4 space-y-2.5"
+                    className="rounded-xl border border-danger/25 bg-sunken p-4 space-y-2.5"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="text-xs text-sky-300 font-medium">
+                      <div className="text-xs text-brand-fg font-medium">
                         {ch?.shortTitle} · {p.difficulty}
                       </div>
                       <button
                         type="button"
                         onClick={() => removeWrongProblem(p.id)}
-                        className="text-xs text-slate-400 hover:text-emerald-300 cursor-pointer"
+                        className="text-xs text-ink-4 hover:text-ok-fg cursor-pointer"
                       >
                         移出错题本
                       </button>
                     </div>
-                    <div className="text-sm font-semibold text-slate-100">
+                    <div className="text-sm font-semibold text-ink">
                       <RichChemText text={p.title} />
                     </div>
                     <div className="flex flex-wrap gap-2 pt-1">
                       <button
                         type="button"
                         onClick={() => onRetryProblem(p.id, 'guided')}
-                        className="inline-flex items-center gap-1 rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-sky-400 cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-on-solid hover:bg-brand-strong cursor-pointer"
                       >
                         <Play className="h-3.5 w-3.5" />
                         <span>用 3 关破题模式重练</span>
@@ -256,7 +256,7 @@ export const MistakesView: React.FC<MistakesViewProps> = ({ onRetryProblem }) =>
                       <button
                         type="button"
                         onClick={() => onRetryProblem(p.id, 'exam')}
-                        className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs text-slate-200 hover:border-indigo-400 cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-lg border border-line-2 bg-muted px-3 py-1.5 text-xs text-ink-2 hover:border-iris cursor-pointer"
                       >
                         <RotateCcw className="h-3.5 w-3.5" />
                         <span>用应试模式重测</span>
@@ -271,10 +271,10 @@ export const MistakesView: React.FC<MistakesViewProps> = ({ onRetryProblem }) =>
 
         {/* Weak Formulas & Bookmarks */}
         <div className="lg:col-span-5 space-y-5">
-          <section className="rounded-2xl border border-slate-800 bg-[#111A2E] p-5 space-y-3">
-            <h2 className="text-base font-bold text-slate-100">薄弱公式排行（误用次数）</h2>
+          <section className="rounded-2xl border border-line bg-surface p-5 space-y-3">
+            <h2 className="font-display text-base text-ink">薄弱公式排行（误用次数）</h2>
             {weakFormulas.length === 0 ? (
-              <p className="text-xs sm:text-sm text-slate-400">
+              <p className="text-xs sm:text-sm text-ink-4">
                 做题时若选错干扰公式或算错对应题目，系统会自动在这里标出你的薄弱公式。
               </p>
             ) : (
@@ -284,17 +284,17 @@ export const MistakesView: React.FC<MistakesViewProps> = ({ onRetryProblem }) =>
                     key={formula.id}
                     type="button"
                     onClick={() => openFormula(formula.id)}
-                    className="w-full flex items-center justify-between rounded-xl border border-slate-800 bg-[#0D1526] px-3.5 py-2.5 text-left hover:border-sky-400/60 cursor-pointer"
+                    className="w-full flex items-center justify-between rounded-xl border border-line bg-sunken px-3.5 py-2.5 text-left hover:border-brand/60 cursor-pointer"
                   >
                     <div className="min-w-0">
-                      <div className="text-xs font-semibold text-slate-100 truncate">
+                      <div className="text-xs font-semibold text-ink truncate">
                         {formula.code} <RichChemText text={formula.name} disableLinks />
                       </div>
-                      <div className="text-[11px] text-slate-400 truncate mt-0.5">
+                      <div className="text-[11px] text-ink-4 truncate mt-0.5">
                         {CHAPTERS_BY_ID[formula.chapterId]?.shortTitle}
                       </div>
                     </div>
-                    <span className="ml-2 rounded-md bg-rose-500/15 border border-rose-500/30 px-2 py-0.5 text-xs font-semibold text-rose-300 tabular-nums shrink-0">
+                    <span className="ml-2 rounded-md bg-danger/15 border border-danger/30 px-2 py-0.5 text-xs font-semibold text-danger-fg tabular-nums shrink-0">
                       {count} 次
                     </span>
                   </button>
@@ -303,13 +303,13 @@ export const MistakesView: React.FC<MistakesViewProps> = ({ onRetryProblem }) =>
             )}
           </section>
 
-          <section className="rounded-2xl border border-slate-800 bg-[#111A2E] p-5 space-y-3">
-            <h2 className="text-base font-bold text-slate-100 flex items-center gap-1.5">
-              <Bookmark className="h-4 w-4 text-amber-300" />
+          <section className="rounded-2xl border border-line bg-surface p-5 space-y-3">
+            <h2 className="font-display text-base text-ink flex items-center gap-1.5">
+              <Bookmark className="h-4 w-4 text-warn-fg" />
               <span>收藏夹公式（{bookmarkedFormulas.length}）</span>
             </h2>
             {bookmarkedFormulas.length === 0 ? (
-              <p className="text-xs sm:text-sm text-slate-400">
+              <p className="text-xs sm:text-sm text-ink-4">
                 在公式卡片或右侧抽屉点击“收藏”，考前可在此集中速览。
               </p>
             ) : (
@@ -319,13 +319,13 @@ export const MistakesView: React.FC<MistakesViewProps> = ({ onRetryProblem }) =>
                     key={f.id}
                     type="button"
                     onClick={() => openFormula(f.id)}
-                    className="w-full flex items-center justify-between rounded-xl border border-slate-800 bg-[#0D1526] px-3.5 py-2.5 text-left hover:border-amber-400/60 cursor-pointer"
+                    className="w-full flex items-center justify-between rounded-xl border border-line bg-sunken px-3.5 py-2.5 text-left hover:border-warn/60 cursor-pointer"
                   >
                     <div className="min-w-0">
-                      <div className="text-xs font-semibold text-amber-200 truncate">
+                      <div className="text-xs font-semibold text-warn-fg truncate">
                         {f.code} <RichChemText text={f.name} disableLinks />
                       </div>
-                      <div className="text-[11px] text-slate-400 truncate mt-0.5">
+                      <div className="text-[11px] text-ink-4 truncate mt-0.5">
                         <RichChemText text={f.summary} disableLinks />
                       </div>
                     </div>

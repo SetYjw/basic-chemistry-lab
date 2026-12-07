@@ -25,7 +25,7 @@ export const MathBlock: React.FC<MathBlockProps> = ({
   }, [latex, displayMode]);
 
   if (!html) {
-    return <code className={`text-sky-300 font-mono text-sm ${className}`}>{latex}</code>;
+    return <code className={`text-brand-fg font-mono text-sm ${className}`}>{latex}</code>;
   }
 
   return (

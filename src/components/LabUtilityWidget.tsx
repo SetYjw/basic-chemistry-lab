@@ -252,9 +252,9 @@ export const LabUtilityWidget: React.FC = () => {
             setRect((prev) => clampRect(prev));
             setOpen(true);
           }}
-          className="inline-flex items-center gap-2 rounded-full border border-sky-400/50 bg-[#111A2E] px-4 py-2.5 text-xs sm:text-sm font-semibold text-sky-200 shadow-xl shadow-slate-950/80 hover:bg-[#17233B] hover:border-sky-400 transition-all cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2.5 text-xs sm:text-sm font-semibold text-on-solid shadow-pop hover:bg-brand-strong transition-colors cursor-pointer"
         >
-          <Calculator className="h-4 w-4 text-sky-400" />
+          <Calculator className="h-4 w-4" aria-hidden="true" />
           <span>化学常数 & 计算器</span>
         </button>
       </div>
@@ -269,7 +269,7 @@ export const LabUtilityWidget: React.FC = () => {
         width: `${rect.width}px`,
         height: `${rect.height}px`
       }}
-      className="fixed z-40 flex flex-col rounded-2xl border border-slate-700 bg-[#0F172A] shadow-2xl overflow-hidden"
+      className="fixed z-40 flex flex-col rounded-2xl border border-line-2 bg-sunken shadow-pop overflow-hidden"
     >
       {/* Edge & Corner Resize Handles */}
       <div onPointerDown={startResize('n')} className="absolute top-0 left-2 right-2 h-1.5 cursor-ns-resize z-20" />
@@ -282,7 +282,7 @@ export const LabUtilityWidget: React.FC = () => {
       <div
         onPointerDown={startResize('se')}
         title="拖动调整大小"
-        className="absolute bottom-0 right-0 h-4 w-4 cursor-nwse-resize z-30 flex items-end justify-end p-0.5 text-slate-500 hover:text-sky-400"
+        className="absolute bottom-0 right-0 h-4 w-4 cursor-nwse-resize z-30 flex items-end justify-end p-0.5 text-ink0 hover:text-brand-icon"
       >
         <svg viewBox="0 0 12 12" className="h-3 w-3">
           <path d="M11 3L3 11M11 7L7 11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -293,10 +293,10 @@ export const LabUtilityWidget: React.FC = () => {
       <div
         onPointerDown={startMove}
         title="按住拖动工具箱位置"
-        className="flex items-center justify-between border-b border-slate-800 bg-[#111A2E] px-4 py-2.5 cursor-grab active:cursor-grabbing select-none shrink-0"
+        className="flex items-center justify-between border-b border-line bg-surface px-4 py-2.5 cursor-grab active:cursor-grabbing select-none shrink-0"
       >
-        <div className="flex items-center gap-2 text-xs font-semibold text-sky-300">
-          <GripHorizontal className="h-4 w-4 text-slate-500" />
+        <div className="flex items-center gap-2 text-xs font-semibold text-brand-fg">
+          <GripHorizontal className="h-4 w-4 text-ink0" />
           <Calculator className="h-4 w-4" />
           <span>实验室随身工具箱</span>
         </div>
@@ -305,7 +305,7 @@ export const LabUtilityWidget: React.FC = () => {
             type="button"
             onClick={() => setRect(getDefaultRect())}
             title="重置位置与大小"
-            className="rounded p-1 text-slate-400 hover:bg-slate-800 hover:text-sky-300 cursor-pointer"
+            className="rounded p-1 text-ink-4 hover:bg-muted hover:text-brand-fg cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" />
           </button>
@@ -313,7 +313,7 @@ export const LabUtilityWidget: React.FC = () => {
             type="button"
             onClick={() => setOpen(false)}
             aria-label="收起工具箱"
-            className="rounded p-1 text-slate-400 hover:bg-slate-800 hover:text-white cursor-pointer"
+            className="rounded p-1 text-ink-4 hover:bg-muted hover:text-ink cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -321,14 +321,14 @@ export const LabUtilityWidget: React.FC = () => {
       </div>
 
       {/* Tabs */}
-      <div className="grid grid-cols-3 border-b border-slate-800 bg-[#0A101D] text-xs shrink-0">
+      <div className="grid grid-cols-3 border-b border-line bg-well text-xs shrink-0">
         <button
           type="button"
           onClick={() => setTab('calc')}
           className={`py-2 flex items-center justify-center gap-1 cursor-pointer ${
             tab === 'calc'
-              ? 'border-b-2 border-sky-400 text-sky-300 font-semibold bg-[#111A2E]/60'
-              : 'text-slate-400 hover:text-slate-200'
+              ? 'border-b-2 border-brand text-brand-fg font-semibold bg-surface/60'
+              : 'text-ink-4 hover:text-ink-2'
           }`}
         >
           <Calculator className="h-3.5 w-3.5" />
@@ -339,8 +339,8 @@ export const LabUtilityWidget: React.FC = () => {
           onClick={() => setTab('unit')}
           className={`py-2 flex items-center justify-center gap-1 cursor-pointer ${
             tab === 'unit'
-              ? 'border-b-2 border-sky-400 text-sky-300 font-semibold bg-[#111A2E]/60'
-              : 'text-slate-400 hover:text-slate-200'
+              ? 'border-b-2 border-brand text-brand-fg font-semibold bg-surface/60'
+              : 'text-ink-4 hover:text-ink-2'
           }`}
         >
           <ArrowRightLeft className="h-3.5 w-3.5" />
@@ -351,8 +351,8 @@ export const LabUtilityWidget: React.FC = () => {
           onClick={() => setTab('const')}
           className={`py-2 flex items-center justify-center gap-1 cursor-pointer ${
             tab === 'const'
-              ? 'border-b-2 border-sky-400 text-sky-300 font-semibold bg-[#111A2E]/60'
-              : 'text-slate-400 hover:text-slate-200'
+              ? 'border-b-2 border-brand text-brand-fg font-semibold bg-surface/60'
+              : 'text-ink-4 hover:text-ink-2'
           }`}
         >
           <Database className="h-3.5 w-3.5" />
@@ -370,18 +370,18 @@ export const LabUtilityWidget: React.FC = () => {
                 value={expr}
                 onChange={(e) => setExpr(e.target.value)}
                 placeholder="如: -lg(2.74e-2) 或 8.314*298.15*ln(0.01)"
-                className="w-full rounded-lg border border-slate-700 bg-[#0A101D] px-3 py-2 text-sm text-slate-100 tabular-nums focus:border-sky-400 focus:outline-none"
+                className="w-full rounded-lg border border-line-2 bg-well px-3 py-2 text-sm text-ink tabular-nums focus:border-brand focus:outline-none"
               />
-              <div className="flex items-center justify-between rounded-lg bg-[#111A2E] border border-slate-800 px-3 py-2">
-                <span className="text-xs text-slate-400">结果 Ans:</span>
-                <span className="text-base font-bold text-sky-300 tabular-nums">{lastAns}</span>
+              <div className="flex items-center justify-between rounded-lg bg-surface border border-line px-3 py-2">
+                <span className="text-xs text-ink-4">结果 Ans:</span>
+                <span className="text-base font-bold text-brand-fg tabular-nums">{lastAns}</span>
               </div>
-              {calcError && <div className="text-xs text-rose-300">{calcError}</div>}
+              {calcError && <div className="text-xs text-danger-fg">{calcError}</div>}
             </form>
 
             {/* Quick Chemistry Constants */}
             <div className="space-y-1">
-              <div className="text-[11px] text-slate-400">一键插入化学常数 / 函数:</div>
+              <div className="text-[11px] text-ink-4">一键插入化学常数 / 函数:</div>
               <div className="flex flex-wrap gap-1.5 text-xs">
                 {[
                   { label: 'R=8.314', val: '8.314' },
@@ -395,7 +395,7 @@ export const LabUtilityWidget: React.FC = () => {
                     key={item.label}
                     type="button"
                     onClick={() => appendToken(item.val)}
-                    className="rounded border border-sky-500/30 bg-sky-500/10 px-2 py-1 text-sky-200 hover:bg-sky-500/20 cursor-pointer tabular-nums"
+                    className="rounded border border-brand/30 bg-brand/10 px-2 py-1 text-brand-fg hover:bg-brand/20 cursor-pointer tabular-nums"
                   >
                     {item.label}
                   </button>
@@ -417,7 +417,7 @@ export const LabUtilityWidget: React.FC = () => {
                   key={key}
                   type="button"
                   onClick={() => appendToken(key)}
-                  className="rounded-lg border border-slate-800 bg-[#111A2E] py-2 text-slate-200 hover:border-sky-400/50 hover:text-white cursor-pointer"
+                  className="rounded-lg border border-line bg-surface py-2 text-ink-2 hover:border-brand/50 hover:text-ink cursor-pointer"
                 >
                   {key}
                 </button>
@@ -428,14 +428,14 @@ export const LabUtilityWidget: React.FC = () => {
                   setExpr('');
                   setCalcError(null);
                 }}
-                className="col-span-2 rounded-lg border border-rose-500/30 bg-rose-500/10 py-2 text-rose-200 hover:bg-rose-500/20 cursor-pointer"
+                className="col-span-2 rounded-lg border border-danger/30 bg-danger/10 py-2 text-danger-fg hover:bg-danger/20 cursor-pointer"
               >
                 清空 (AC)
               </button>
               <button
                 type="button"
                 onClick={() => handleEval()}
-                className="col-span-2 rounded-lg bg-sky-500 py-2 font-bold text-slate-950 hover:bg-sky-400 cursor-pointer"
+                className="col-span-2 rounded-lg bg-brand py-2 font-bold text-on-solid hover:bg-brand-strong cursor-pointer"
               >
                 计算 (=)
               </button>
@@ -457,8 +457,8 @@ export const LabUtilityWidget: React.FC = () => {
                   onClick={() => setUnitType(u.id as 'temp' | 'energy' | 'pressure')}
                   className={`flex-1 rounded-lg border py-1.5 cursor-pointer ${
                     unitType === u.id
-                      ? 'border-sky-400 bg-sky-500/15 text-sky-200 font-semibold'
-                      : 'border-slate-800 bg-[#111A2E] text-slate-400'
+                      ? 'border-brand bg-brand/15 text-brand-fg font-semibold'
+                      : 'border-line bg-surface text-ink-4'
                   }`}
                 >
                   {u.label}
@@ -472,20 +472,20 @@ export const LabUtilityWidget: React.FC = () => {
               value={unitInput}
               onChange={(e) => setUnitInput(e.target.value)}
               placeholder="输入数值..."
-              className="w-full rounded-lg border border-slate-700 bg-[#0A101D] px-3 py-2 text-sm text-slate-100 tabular-nums focus:border-sky-400 focus:outline-none"
+              className="w-full rounded-lg border border-line-2 bg-well px-3 py-2 text-sm text-ink tabular-nums focus:border-brand focus:outline-none"
             />
 
             {validNum && unitType === 'temp' && (
-              <div className="space-y-2 rounded-xl border border-slate-800 bg-[#111A2E] p-3 tabular-nums">
+              <div className="space-y-2 rounded-xl border border-line bg-surface p-3 tabular-nums">
                 <div className="flex justify-between">
-                  <span className="text-slate-400">{numInput} °C → 热力学温度:</span>
-                  <span className="font-semibold text-sky-300">
+                  <span className="text-ink-4">{numInput} °C → 热力学温度:</span>
+                  <span className="font-semibold text-brand-fg">
                     {(numInput + 273.15).toFixed(2)} K
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">{numInput} K → 摄氏温度:</span>
-                  <span className="font-semibold text-emerald-300">
+                  <span className="text-ink-4">{numInput} K → 摄氏温度:</span>
+                  <span className="font-semibold text-ok-fg">
                     {(numInput - 273.15).toFixed(2)} °C
                   </span>
                 </div>
@@ -493,37 +493,37 @@ export const LabUtilityWidget: React.FC = () => {
             )}
 
             {validNum && unitType === 'energy' && (
-              <div className="space-y-2 rounded-xl border border-slate-800 bg-[#111A2E] p-3 tabular-nums">
+              <div className="space-y-2 rounded-xl border border-line bg-surface p-3 tabular-nums">
                 <div className="flex justify-between">
-                  <span className="text-slate-400">{numInput} kJ → 焦耳:</span>
-                  <span className="font-semibold text-sky-300">{numInput * 1000} J</span>
+                  <span className="text-ink-4">{numInput} kJ → 焦耳:</span>
+                  <span className="font-semibold text-brand-fg">{numInput * 1000} J</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">{numInput} J → 千焦:</span>
-                  <span className="font-semibold text-emerald-300">{numInput / 1000} kJ</span>
+                  <span className="text-ink-4">{numInput} J → 千焦:</span>
+                  <span className="font-semibold text-ok-fg">{numInput / 1000} kJ</span>
                 </div>
               </div>
             )}
 
             {validNum && unitType === 'pressure' && (
-              <div className="space-y-2 rounded-xl border border-slate-800 bg-[#111A2E] p-3 tabular-nums">
+              <div className="space-y-2 rounded-xl border border-line bg-surface p-3 tabular-nums">
                 <div className="flex justify-between">
-                  <span className="text-slate-400">{numInput} atm → kPa:</span>
-                  <span className="font-semibold text-sky-300">
+                  <span className="text-ink-4">{numInput} atm → kPa:</span>
+                  <span className="font-semibold text-brand-fg">
                     {(numInput * 101.325).toFixed(3)} kPa
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">{numInput} mmHg → kPa:</span>
-                  <span className="font-semibold text-amber-300">
+                  <span className="text-ink-4">{numInput} mmHg → kPa:</span>
+                  <span className="font-semibold text-warn-fg">
                     {((numInput / 760) * 101.325).toFixed(3)} kPa
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">
+                  <span className="text-ink-4">
                     {numInput} kPa → <MathBlock latex="p/p^\ominus" /> (100 kPa):
                   </span>
-                  <span className="font-semibold text-emerald-300">
+                  <span className="font-semibold text-ok-fg">
                     {(numInput / 100).toFixed(4)}
                   </span>
                 </div>
@@ -539,23 +539,23 @@ export const LabUtilityWidget: React.FC = () => {
               value={constQuery}
               onChange={(e) => setConstQuery(e.target.value)}
               placeholder="搜索常数（如 R、HAc、AgCl、MnO4）..."
-              className="w-full rounded-lg border border-slate-700 bg-[#0A101D] px-3 py-1.5 text-slate-100 focus:border-sky-400 focus:outline-none"
+              className="w-full rounded-lg border border-line-2 bg-well px-3 py-1.5 text-ink focus:border-brand focus:outline-none"
             />
             <div className="space-y-1.5">
               {filteredConstants.map((c) => (
                 <div
                   key={c.id}
-                  className="rounded-lg border border-slate-800 bg-[#111A2E] p-2.5 flex items-start justify-between gap-2"
+                  className="rounded-lg border border-line bg-surface p-2.5 flex items-start justify-between gap-2"
                 >
                   <div className="min-w-0">
-                    <div className="font-semibold text-slate-200"><RichChemText text={c.name} /></div>
-                    <div className="text-sky-200 mt-0.5">
+                    <div className="font-semibold text-ink-2"><RichChemText text={c.name} /></div>
+                    <div className="text-brand-fg mt-0.5">
                       <MathBlock latex={c.symbolLatex} /> ={' '}
                       <span className="font-semibold tabular-nums">{c.valueText}</span>{' '}
-                      <span className="text-slate-400"><RichChemText text={c.unit} /></span>
+                      <span className="text-ink-4"><RichChemText text={c.unit} /></span>
                     </div>
                     {c.note && (
-                      <div className="text-[11px] text-amber-300/90 mt-0.5">
+                      <div className="text-[11px] text-warn-fg/90 mt-0.5">
                         <RichChemText text={c.note} />
                       </div>
                     )}
@@ -567,7 +567,7 @@ export const LabUtilityWidget: React.FC = () => {
                         appendToken(c.numericValue!);
                         setTab('calc');
                       }}
-                      className="rounded bg-sky-500/15 border border-sky-400/30 px-2 py-1 text-[11px] text-sky-300 hover:bg-sky-500/25 cursor-pointer shrink-0"
+                      className="rounded bg-brand/15 border border-brand/30 px-2 py-1 text-[11px] text-brand-fg hover:bg-brand/25 cursor-pointer shrink-0"
                     >
                       代入计算
                     </button>

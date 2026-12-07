@@ -12,10 +12,10 @@ interface ChapterMapProps {
 }
 
 const TIERS: { tier: FormulaTier; label: string; colorClass: string }[] = [
-  { tier: 1, label: '基本定义', colorClass: 'border-slate-600/70 text-slate-300 bg-slate-800/60' },
-  { tier: 2, label: '核心定律', colorClass: 'border-sky-500/50 text-sky-300 bg-sky-500/12' },
-  { tier: 3, label: '推导变体', colorClass: 'border-indigo-400/50 text-indigo-300 bg-indigo-500/12' },
-  { tier: 4, label: '近似速算', colorClass: 'border-amber-500/50 text-amber-300 bg-amber-500/12' }
+  { tier: 1, label: '基本定义', colorClass: 'border-line-3/70 text-ink-3 bg-muted/60' },
+  { tier: 2, label: '核心定律', colorClass: 'border-brand/50 text-brand-fg bg-brand/12' },
+  { tier: 3, label: '推导变体', colorClass: 'border-iris/50 text-iris-fg bg-iris/12' },
+  { tier: 4, label: '近似速算', colorClass: 'border-warn/50 text-warn-fg bg-warn/12' }
 ];
 
 export const ChapterMap: React.FC<ChapterMapProps> = ({ chapterId, formulas }) => {
@@ -102,16 +102,16 @@ export const ChapterMap: React.FC<ChapterMapProps> = ({ chapterId, formulas }) =
   }, [formulas]);
 
   return (
-    <div className="rounded-2xl border border-slate-800 bg-[#111A2E] p-4 sm:p-5">
+    <div className="rounded-2xl border border-line bg-surface p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div className="flex items-center gap-2">
-          <GitFork className="h-4 w-4 text-sky-400" />
-          <h3 className="text-sm sm:text-base font-semibold text-slate-100">
+          <GitFork className="h-4 w-4 text-brand-icon" />
+          <h3 className="text-sm sm:text-base font-semibold text-ink">
             本章公式演化脉络图
           </h3>
         </div>
-        <div className="flex items-center gap-2 text-xs text-slate-400">
-          <Layers className="h-3.5 w-3.5 text-slate-500" />
+        <div className="flex items-center gap-2 text-xs text-ink-4">
+          <Layers className="h-3.5 w-3.5 text-ink0" />
           <span>悬停节点高亮上下游推导链 · 点击任意节点打开详情抽屉</span>
         </div>
       </div>
@@ -130,10 +130,10 @@ export const ChapterMap: React.FC<ChapterMapProps> = ({ chapterId, formulas }) =
                 left: `${layout.padX + idx * (layout.colWidth + layout.colGap)}px`,
                 width: `${layout.colWidth}px`
               }}
-              className="absolute top-0 flex items-center justify-between px-2 py-1 text-xs font-medium text-slate-400 border-b border-slate-800/80"
+              className="absolute top-0 flex items-center justify-between px-2 py-1 text-xs font-medium text-ink-4 border-b border-line/80"
             >
               <span>{t.label}</span>
-              <span className="text-[11px] text-slate-500">Tier {t.tier}</span>
+              <span className="text-[11px] text-ink0">Tier {t.tier}</span>
             </div>
           ))}
 
@@ -153,7 +153,7 @@ export const ChapterMap: React.FC<ChapterMapProps> = ({ chapterId, formulas }) =
                 markerHeight="6"
                 orient="auto-start-reverse"
               >
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+                <path d="M 0 1 L 10 5 L 0 9 z" style={{ fill: 'var(--line-3)' }} />
               </marker>
               <marker
                 id={`arrow-active-${chapterId}`}
@@ -164,7 +164,7 @@ export const ChapterMap: React.FC<ChapterMapProps> = ({ chapterId, formulas }) =
                 markerHeight="6"
                 orient="auto-start-reverse"
               >
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8" />
+                <path d="M 0 1 L 10 5 L 0 9 z" style={{ fill: 'var(--brand)' }} />
               </marker>
             </defs>
 
@@ -188,7 +188,7 @@ export const ChapterMap: React.FC<ChapterMapProps> = ({ chapterId, formulas }) =
                   key={key}
                   d={d}
                   fill="none"
-                  stroke={isActive ? '#38BDF8' : '#475569'}
+                  style={{ stroke: isActive ? 'var(--brand)' : 'var(--line-3)' }}
                   strokeWidth={isActive ? 2.2 : 1.4}
                   strokeOpacity={isDimmed ? 0.2 : isActive ? 0.95 : 0.6}
                   markerEnd={`url(#${isActive ? `arrow-active-${chapterId}` : `arrow-dim-${chapterId}`})`}
@@ -223,10 +223,10 @@ export const ChapterMap: React.FC<ChapterMapProps> = ({ chapterId, formulas }) =
                 }}
                 className={`absolute flex flex-col justify-between rounded-xl border p-2.5 text-left transition-all cursor-pointer ${
                   isHovered
-                    ? 'border-sky-400 bg-[#17233B] shadow-lg shadow-sky-500/15 scale-[1.02] z-10'
+                    ? 'border-brand bg-raised shadow-pop scale-[1.02] z-10'
                     : isHighlighted
-                    ? 'border-slate-700/90 bg-[#0D1526] hover:border-sky-400/70'
-                    : 'border-slate-800/60 bg-[#0D1526]/50 opacity-35'
+                    ? 'border-line-2/90 bg-sunken hover:border-brand/70'
+                    : 'border-line/60 bg-sunken/50 opacity-35'
                 }`}
               >
                 <div className="flex items-center justify-between gap-1">
@@ -234,15 +234,15 @@ export const ChapterMap: React.FC<ChapterMapProps> = ({ chapterId, formulas }) =
                     {f.code}
                   </span>
                   {crossParents.length > 0 && (
-                    <span className="rounded bg-amber-500/15 border border-amber-500/30 px-1.5 py-0.5 text-[10px] text-amber-300">
+                    <span className="rounded bg-warn/15 border border-warn/30 px-1.5 py-0.5 text-[10px] text-warn-fg">
                       跨章衍生
                     </span>
                   )}
                 </div>
-                <div className="text-xs font-semibold text-slate-100 truncate">
+                <div className="text-xs font-semibold text-ink truncate">
                   <RichChemText text={f.shortName} disableLinks />
                 </div>
-                <div className="text-[11px] text-sky-200/95 overflow-x-hidden whitespace-nowrap">
+                <div className="text-[11px] text-brand-fg/95 overflow-x-hidden whitespace-nowrap">
                   <MathBlock latex={f.mapLatex || f.latex} />
                 </div>
               </button>
@@ -258,7 +258,7 @@ export const ChapterMap: React.FC<ChapterMapProps> = ({ chapterId, formulas }) =
           if (items.length === 0) return null;
           return (
             <div key={t.tier} className="space-y-1.5">
-              <div className="text-xs font-medium text-slate-400 flex items-center gap-1.5">
+              <div className="text-xs font-medium text-ink-4 flex items-center gap-1.5">
                 <span className={`rounded px-1.5 py-0.5 border text-[10px] ${t.colorClass}`}>
                   {t.label}
                 </span>
@@ -269,17 +269,17 @@ export const ChapterMap: React.FC<ChapterMapProps> = ({ chapterId, formulas }) =
                     key={f.id}
                     type="button"
                     onClick={() => openFormula(f.id)}
-                    className="flex items-center justify-between rounded-xl border border-slate-800 bg-[#0D1526] px-3 py-2.5 text-left hover:border-sky-400/60 cursor-pointer"
+                    className="flex items-center justify-between rounded-xl border border-line bg-sunken px-3 py-2.5 text-left hover:border-brand/60 cursor-pointer"
                   >
                     <div className="min-w-0">
-                      <div className="text-xs font-semibold text-slate-100">
+                      <div className="text-xs font-semibold text-ink">
                         {f.code} <RichChemText text={f.shortName} disableLinks />
                       </div>
-                      <div className="text-[11px] text-sky-200/90 mt-1 overflow-x-auto">
+                      <div className="text-[11px] text-brand-fg/90 mt-1 overflow-x-auto">
                         <MathBlock latex={f.mapLatex || f.latex} />
                       </div>
                     </div>
-                    <ArrowRight className="h-4 w-4 text-sky-400 shrink-0 ml-2" />
+                    <ArrowRight className="h-4 w-4 text-brand-icon shrink-0 ml-2" />
                   </button>
                 ))}
               </div>
